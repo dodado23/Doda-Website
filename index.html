@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="&#8203;" />
-<meta property="og:title" content="&#8203;" />
-<meta property="og:description" content="&#8203;" />
-<meta name="twitter:title" content="&#8203;" />
-<meta name="twitter:description" content="&#8203;" />
+<meta name="description" content="" />
+<meta property="og:title" content="" />
+<meta property="og:description" content="" />
+<meta property="og:image" content="https://dodamusic.com/logo-white.png" />
+<meta name="twitter:title" content="" />
+<meta name="twitter:description" content="" />
+<meta name="twitter:image" content="https://dodamusic.com/logo-white.png" />
 <link rel="icon" type="image/png" href="logo-white.png?v=3" />
 <title>&#8203;</title>
 <style>
@@ -110,11 +112,29 @@
   .orders-form .orders-instructions { width:100%; max-width:none; margin:0; color:#444; font-size:15px; line-height:1.5 }
   .orders-form button[type="submit"] { justify-self:center; margin-top:4px; padding:12px 25px; border:1px solid #111; border-radius:10px; background:#111; color:#fff; font:inherit; cursor:pointer }
   .orders-form-status { width:100%; max-width:none; min-height:1.4em; justify-self:stretch; margin:0; color:#333; text-align:center }
-  .work-portfolio-page { width:min(560px,88vw); height:auto; min-height:220px; display:grid; align-content:center; justify-items:center; gap:24px; text-align:center }
+  .work-portfolio-page { width:min(1080px,92vw); height:min(86vh,900px); display:flex; flex-direction:column; align-items:stretch; gap:22px; text-align:left }
   .work-portfolio-page h1 { margin:0; font-size:clamp(2rem,5vw,3.5rem); line-height:1; letter-spacing:-.06em }
-  .work-portfolio-spotify { width:68px; height:68px; display:grid; place-items:center; padding:12px; border-radius:18px; background:#111; transition:transform .2s ease }
-  .work-portfolio-spotify img { width:100%; height:100%; object-fit:contain }
-  .work-portfolio-spotify:hover { transform:scale(1.08) }
+  .work-portfolio-controls { display:flex; align-items:center; gap:12px; margin-top:-8px }
+  .work-portfolio-controls label { color:#555; font-size:.9rem }
+  .work-portfolio-controls select { max-width:100%; padding:9px 34px 9px 12px; border:1px solid rgba(17,17,17,.25); border-radius:999px; background:#fff; color:#111; font:inherit; font-size:.9rem }
+  .work-portfolio-controls select:focus-visible { outline:2px solid #111; outline-offset:3px }
+  .work-portfolio-grid { min-height:0; flex:1; display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr)); grid-auto-rows:415px; align-items:stretch; align-content:start; gap:clamp(14px,2vw,24px); overflow-x:hidden; overflow-y:auto; padding:2px 8px 4px 2px; scrollbar-gutter:stable }
+  .work-portfolio-card { box-sizing:border-box; min-width:0; height:100%; min-height:0; aspect-ratio:auto; align-self:stretch; display:flex; flex-direction:column; overflow:hidden; border:1px solid rgba(17,17,17,.12); border-radius:16px; background:rgba(255,255,255,.76); box-shadow:0 8px 24px rgba(0,0,0,.07); opacity:1; transform:translateY(0) scale(1); transition:opacity .24s ease,transform .24s ease }
+  .work-portfolio-card[hidden] { display:none }
+  .work-portfolio-card.is-filter-hidden { opacity:0; transform:translateY(10px) scale(.985); pointer-events:none }
+  .work-portfolio-card-art { display:block; flex:0 0 auto; width:100%; aspect-ratio:1; object-fit:cover }
+  .work-portfolio-card-info { display:flex; flex:0 0 auto; flex-direction:column; gap:4px; min-height:0; overflow:hidden; padding:10px }
+  .work-portfolio-card-info h2 { display:-webkit-box; overflow:hidden; -webkit-box-orient:vertical; -webkit-line-clamp:2; margin:0; font-size:1.2rem; line-height:1.1; letter-spacing:-.03em }
+  .work-portfolio-card-artist { display:-webkit-box; overflow:hidden; -webkit-box-orient:vertical; -webkit-line-clamp:2; margin:0; color:#222; font-size:.95rem; line-height:1.2; font-weight:600 }
+  .work-portfolio-card-credit { margin:-5px 0 0; color:#666; font-size:.88rem }
+  .work-portfolio-page .work-portfolio-platforms { position:relative; z-index:2; display:flex !important; flex:0 0 auto; flex-wrap:wrap; align-content:flex-start; align-items:center; gap:8px; margin-top:0; padding:0 10px 8px; opacity:1; visibility:visible; overflow:visible }
+  .work-portfolio-page .work-portfolio-platforms a { display:inline-flex !important; flex:0 0 auto; min-height:36px; padding:6px 9px; visibility:visible; opacity:1 }
+  .work-portfolio-platforms a { min-height:40px; display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:8px 11px; border:1px solid #111; border-radius:999px; background:#111; color:#fff; font:inherit; font-size:.85rem; line-height:1; text-decoration:none; transition:background .2s ease,color .2s ease,transform .2s ease }
+  .work-portfolio-platforms a:hover { transform:translateY(-2px); background:#fff; color:#111 }
+  .work-portfolio-platforms img { width:17px; height:17px; object-fit:contain }
+  .work-portfolio-platforms a:hover img { filter:invert(1) }
+  .work-portfolio-platforms a:focus-visible { outline:2px solid #111; outline-offset:3px }
+  @media(prefers-reduced-motion:reduce) { .work-portfolio-card { transition:none } }
   .work-info-page h1,.work-tos-page h1 { position:static; max-width:none; margin:0 0 24px; font-size:clamp(2rem,5vw,3.5rem); line-height:1; letter-spacing:-.06em }
   .work-info-page h2,.work-tos-page h2 { margin:34px 0 12px; font-size:clamp(1.35rem,3vw,2rem); line-height:1.1; letter-spacing:-.04em }
   .work-info-page h3,.work-tos-page h3 { margin:24px 0 8px; font-size:1.1rem }
@@ -365,7 +385,15 @@
     .work-nav button { padding:9px 12px; font-size:14px }
     .work-info-page,.work-tos-page { width:94vw; height:88dvh; padding:22px 18px }
     .work-orders-page { width:94vw; height:auto; max-height:88dvh; padding:22px 18px }
-    .work-portfolio-page { width:88vw; min-height:200px; padding:24px }
+    .work-portfolio-page { width:94vw; height:84dvh; min-height:0; padding:22px 18px }
+    .work-portfolio-grid { grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:370px; gap:12px; padding-right:2px }
+    .work-portfolio-card-info { padding:12px }
+    .work-portfolio-card-info h2 { font-size:1rem }
+    .work-portfolio-card-artist { font-size:.8rem }
+    .work-portfolio-card-credit { font-size:.75rem }
+    .work-portfolio-page .work-portfolio-platforms { gap:6px; padding:0 8px 8px }
+    .work-portfolio-page .work-portfolio-platforms a { width:100%; min-height:34px; gap:5px; padding:6px 4px; font-size:.68rem }
+    .work-portfolio-platforms img { width:15px; height:15px }
     .work-tos-brand { gap:12px; margin-bottom:22px }
     .work-panel-back { position:absolute; z-index:2; top:12px; right:12px; display:block; padding:9px 15px; border:1px solid rgba(17,17,17,.22); border-radius:999px; background:rgba(255,255,255,.9); color:#111; font:inherit; font-size:15px; line-height:1.2; cursor:pointer }
   }
@@ -491,12 +519,299 @@ document.querySelectorAll('#home-page-audio, #home-page-audio-secondary').forEac
   <p>We reserve the right to modify these Terms at any time. Updates will be posted on this page with the effective date. Continued use of the Services after changes constitutes acceptance.</p>
   <h2>11. Contact</h2>
   <p>For questions or concerns, contact:</p>
-  <p><strong>Doda</strong><br /><strong>Email: mgmt@dodamusic.com</strong></p>
+  <p><strong>Email: mgmt@dodamusic.com</strong></p>
 </section>
 <section class="work-portfolio-page" aria-label="Portfolio" aria-hidden="true">
   <button class="work-panel-back" type="button" aria-label="Close tab">← Back</button>
   <h1>Portfolio</h1>
-  <a class="work-portfolio-spotify" href="https://open.spotify.com/playlist/4mXnr7Oibv2f8Y1Cy7tRvb?si=00354e355f1a485d" target="_blank" rel="noopener noreferrer" aria-label="Open portfolio playlist on Spotify" title="Spotify"><img src="spotify-logo-white.png" alt="" /></a>
+  <div class="work-portfolio-controls">
+    <label for="work-portfolio-credit-filter">Filter by role</label>
+    <select id="work-portfolio-credit-filter">
+      <option value="all">All credits</option>
+      <option value="mix">Mix</option>
+      <option value="master">Master</option>
+      <option value="production">Production</option>
+    </select>
+  </div>
+  <div class="work-portfolio-grid" aria-label="Selected songs">
+    <article class="work-portfolio-card" data-credits="mix master">
+      <img class="work-portfolio-card-art" src="portfolio-starkids-u-me.jpg" alt="STARKIDS U&amp;Me single artwork" />
+      <div class="work-portfolio-card-info">
+        <h2>U&amp;Me</h2>
+        <p class="work-portfolio-card-artist">STARKIDS</p>
+        <p class="work-portfolio-card-credit">Mix/Master</p>
+      </div>
+      <div class="work-portfolio-platforms" role="group" aria-label="Listen to U&amp;Me">
+          <a href="https://open.spotify.com/track/4Ng4JMlg97GYcW7eDZ0ij0?si=91be052b06b54ca6" target="_blank" rel="noopener noreferrer"><img src="spotify-logo-white.png" alt="" />Spotify</a>
+          <a href="https://music.apple.com/au/album/u-me-single/6778739115" target="_blank" rel="noopener noreferrer"><img src="apple-music-logo-white.png" alt="" />Apple Music</a>
+      </div>
+    </article>
+    <article class="work-portfolio-card" data-credits="mix master">
+      <img class="work-portfolio-card-art" src="portfolio-starkids-u-let-me-down.jpg" alt="STARKIDS U Let Me Down single artwork" />
+      <div class="work-portfolio-card-info">
+        <h2>U Let Me Down</h2>
+        <p class="work-portfolio-card-artist">STARKIDS</p>
+        <p class="work-portfolio-card-credit">Mix/Master</p>
+      </div>
+      <div class="work-portfolio-platforms" role="group" aria-label="Listen to U Let Me Down">
+          <a href="https://open.spotify.com/track/0ZXX57QyfJNNrIN2zK73YG?si=b6f53377100049d6" target="_blank" rel="noopener noreferrer"><img src="spotify-logo-white.png" alt="" />Spotify</a>
+          <a href="https://music.apple.com/au/album/u-let-me-down-single/6797702619" target="_blank" rel="noopener noreferrer"><img src="apple-music-logo-white.png" alt="" />Apple Music</a>
+      </div>
+    </article>
+    <article class="work-portfolio-card" data-credits="production mix master">
+      <img class="work-portfolio-card-art" src="portfolio-rinahamu-if-u-stay.jpg" alt="Rinahamu If U Stay single artwork" />
+      <div class="work-portfolio-card-info">
+        <h2>If U Stay</h2>
+        <p class="work-portfolio-card-artist">Rinahamu</p>
+        <p class="work-portfolio-card-credit">Production/Mix/Master</p>
+      </div>
+      <div class="work-portfolio-platforms" role="group" aria-label="Listen to If U Stay">
+          <a href="https://open.spotify.com/track/49lRjcMgOOaRAHLyuW707y?si=8a62f4b0822a49fc" target="_blank" rel="noopener noreferrer"><img src="spotify-logo-white.png" alt="" />Spotify</a>
+          <a href="https://music.apple.com/au/album/if-u-stay/6831578883?i=6831579306" target="_blank" rel="noopener noreferrer"><img src="apple-music-logo-white.png" alt="" />Apple Music</a>
+      </div>
+    </article>
+    <article class="work-portfolio-card" data-credits="production mix master">
+      <img class="work-portfolio-card-art" src="portfolio-shai-waterproof.jpg" alt="Shai waterproof single artwork" />
+      <div class="work-portfolio-card-info">
+        <h2>waterproof</h2>
+        <p class="work-portfolio-card-artist">Shai</p>
+        <p class="work-portfolio-card-credit">Production/Mix/Master</p>
+      </div>
+      <div class="work-portfolio-platforms" role="group" aria-label="Listen to waterproof">
+          <a href="https://open.spotify.com/track/4GN7fVgHuu0U6iocTJBKDp?si=1757389a80c04169" target="_blank" rel="noopener noreferrer"><img src="spotify-logo-white.png" alt="" />Spotify</a>
+          <a href="https://music.apple.com/au/album/waterproof/6779712748?i=6779712753" target="_blank" rel="noopener noreferrer"><img src="apple-music-logo-white.png" alt="" />Apple Music</a>
+      </div>
+    </article>
+    <article class="work-portfolio-card" data-credits="master">
+      <img class="work-portfolio-card-art" src="portfolio-n33t-whatever.jpg" alt="N33T whatever single artwork" />
+      <div class="work-portfolio-card-info">
+        <h2>whatever</h2>
+        <p class="work-portfolio-card-artist">N33T</p>
+        <p class="work-portfolio-card-credit">Master</p>
+      </div>
+      <div class="work-portfolio-platforms" role="group" aria-label="Listen to whatever">
+          <a href="https://open.spotify.com/track/0YbYjwXnlOyyfH6Y4n7gEu?si=f257097af12d43cd" target="_blank" rel="noopener noreferrer"><img src="spotify-logo-white.png" alt="" />Spotify</a>
+          <a href="https://music.apple.com/au/album/whatever-single/6808004623" target="_blank" rel="noopener noreferrer"><img src="apple-music-logo-white.png" alt="" />Apple Music</a>
+      </div>
+    </article>
+    <article class="work-portfolio-card" data-credits="mix master">
+      <img class="work-portfolio-card-art" src="https://i.scdn.co/image/ab67616d0000b2737c144817b7c6033cbce1529b" alt="Yash Bansal, N33T IWANTUUU single artwork" loading="lazy" decoding="async" />
+      <div class="work-portfolio-card-info">
+        <h2>IWANTUUU</h2>
+        <p class="work-portfolio-card-artist">Yash Bansal, N33T</p>
+        <p class="work-portfolio-card-credit">Mix/Master</p>
+      </div>
+      <div class="work-portfolio-platforms" role="group" aria-label="Listen to IWANTUUU">
+        <a href="https://open.spotify.com/track/3xMi4uCtgsGpwKIiGjnETn" target="_blank" rel="noopener noreferrer"><img src="spotify-logo-white.png" alt="" />Spotify</a>
+        <a href="https://music.apple.com/search?term=IWANTUUU%20Yash%20Bansal%2C%20N33T" target="_blank" rel="noopener noreferrer"><img src="apple-music-logo-white.png" alt="" />Apple Music</a>
+      </div>
+    </article>
+    <article class="work-portfolio-card" data-credits="master">
+      <img class="work-portfolio-card-art" src="https://i.scdn.co/image/ab67616d0000b273e53bb9e32f29810cc8e90b1c" alt="N33T, holy bambi dressupgame.mp3 single artwork" loading="lazy" decoding="async" />
+      <div class="work-portfolio-card-info">
+        <h2>dressupgame.mp3</h2>
+        <p class="work-portfolio-card-artist">N33T, holy bambi</p>
+        <p class="work-portfolio-card-credit">Master</p>
+      </div>
+      <div class="work-portfolio-platforms" role="group" aria-label="Listen to dressupgame.mp3">
+        <a href="https://open.spotify.com/track/7i8T85spubtRNadfgBhvBQ" target="_blank" rel="noopener noreferrer"><img src="spotify-logo-white.png" alt="" />Spotify</a>
+        <a href="https://music.apple.com/search?term=dressupgame.mp3%20N33T%2C%20holy%20bambi" target="_blank" rel="noopener noreferrer"><img src="apple-music-logo-white.png" alt="" />Apple Music</a>
+      </div>
+    </article>
+    <article class="work-portfolio-card" data-credits="master">
+      <img class="work-portfolio-card-art" src="https://i.scdn.co/image/ab67616d0000b2739e7e737f9d4256cd050de499" alt="Taylr, Duckwrth twenty four single artwork" loading="lazy" decoding="async" />
+      <div class="work-portfolio-card-info">
+        <h2>twenty four</h2>
+        <p class="work-portfolio-card-artist">Taylr, Duckwrth</p>
+        <p class="work-portfolio-card-credit">Master</p>
+      </div>
+      <div class="work-portfolio-platforms" role="group" aria-label="Listen to twenty four">
+        <a href="https://open.spotify.com/track/6AUtLIZhas25QbUrkV9qhM" target="_blank" rel="noopener noreferrer"><img src="spotify-logo-white.png" alt="" />Spotify</a>
+        <a href="https://music.apple.com/search?term=twenty%20four%20Taylr%2C%20Duckwrth" target="_blank" rel="noopener noreferrer"><img src="apple-music-logo-white.png" alt="" />Apple Music</a>
+      </div>
+    </article>
+    <article class="work-portfolio-card" data-credits="master">
+      <img class="work-portfolio-card-art" src="https://i.scdn.co/image/ab67616d0000b273175cf0331ab48a2a7eff591e" alt="Squid the Kid, Taylr On Sight single artwork" loading="lazy" decoding="async" />
+      <div class="work-portfolio-card-info">
+        <h2>On Sight</h2>
+        <p class="work-portfolio-card-artist">Squid the Kid, Taylr</p>
+        <p class="work-portfolio-card-credit">Master</p>
+      </div>
+      <div class="work-portfolio-platforms" role="group" aria-label="Listen to On Sight">
+        <a href="https://open.spotify.com/track/4c5E62kOUx9UWmbcLRFeAu" target="_blank" rel="noopener noreferrer"><img src="spotify-logo-white.png" alt="" />Spotify</a>
+        <a href="https://music.apple.com/search?term=On%20Sight%20Squid%20the%20Kid%2C%20Taylr" target="_blank" rel="noopener noreferrer"><img src="apple-music-logo-white.png" alt="" />Apple Music</a>
+      </div>
+    </article>
+    <article class="work-portfolio-card" data-credits="master">
+      <img class="work-portfolio-card-art" src="https://i.scdn.co/image/ab67616d0000b273eae2aec8062923674cc19394" alt="Taylr all at once single artwork" loading="lazy" decoding="async" />
+      <div class="work-portfolio-card-info">
+        <h2>all at once</h2>
+        <p class="work-portfolio-card-artist">Taylr</p>
+        <p class="work-portfolio-card-credit">Master</p>
+      </div>
+      <div class="work-portfolio-platforms" role="group" aria-label="Listen to all at once">
+        <a href="https://open.spotify.com/track/5ZCJLkZrqH9mLw2NpRsy42" target="_blank" rel="noopener noreferrer"><img src="spotify-logo-white.png" alt="" />Spotify</a>
+        <a href="https://music.apple.com/search?term=all%20at%20once%20Taylr" target="_blank" rel="noopener noreferrer"><img src="apple-music-logo-white.png" alt="" />Apple Music</a>
+      </div>
+    </article>
+    <article class="work-portfolio-card" data-credits="master">
+      <img class="work-portfolio-card-art" src="https://i.scdn.co/image/ab67616d0000b27354ba9a54ccf49032feb7051f" alt="Taylr lie to you single artwork" loading="lazy" decoding="async" />
+      <div class="work-portfolio-card-info">
+        <h2>lie to you</h2>
+        <p class="work-portfolio-card-artist">Taylr</p>
+        <p class="work-portfolio-card-credit">Master</p>
+      </div>
+      <div class="work-portfolio-platforms" role="group" aria-label="Listen to lie to you">
+        <a href="https://open.spotify.com/track/37lB8KmyoYxcddsmLEJDym" target="_blank" rel="noopener noreferrer"><img src="spotify-logo-white.png" alt="" />Spotify</a>
+        <a href="https://music.apple.com/search?term=lie%20to%20you%20Taylr" target="_blank" rel="noopener noreferrer"><img src="apple-music-logo-white.png" alt="" />Apple Music</a>
+      </div>
+    </article>
+    <article class="work-portfolio-card" data-credits="master">
+      <img class="work-portfolio-card-art" src="https://i.scdn.co/image/ab67616d0000b273952303faa2b49341e875ecb2" alt="Taylr 0626 freestyle single artwork" loading="lazy" decoding="async" />
+      <div class="work-portfolio-card-info">
+        <h2>0626 freestyle</h2>
+        <p class="work-portfolio-card-artist">Taylr</p>
+        <p class="work-portfolio-card-credit">Master</p>
+      </div>
+      <div class="work-portfolio-platforms" role="group" aria-label="Listen to 0626 freestyle">
+        <a href="https://open.spotify.com/track/63vM3cEVpR6POZv9LR0GPu" target="_blank" rel="noopener noreferrer"><img src="spotify-logo-white.png" alt="" />Spotify</a>
+        <a href="https://music.apple.com/search?term=0626%20freestyle%20Taylr" target="_blank" rel="noopener noreferrer"><img src="apple-music-logo-white.png" alt="" />Apple Music</a>
+      </div>
+    </article>
+    <article class="work-portfolio-card" data-credits="master">
+      <img class="work-portfolio-card-art" src="https://i.scdn.co/image/ab67616d0000b2739ff39d45d7d416be5076cddb" alt="Taylr, Kojey Radical, KEZA, Flozigg impala single artwork" loading="lazy" decoding="async" />
+      <div class="work-portfolio-card-info">
+        <h2>impala</h2>
+        <p class="work-portfolio-card-artist">Taylr, Kojey Radical, KEZA, Flozigg</p>
+        <p class="work-portfolio-card-credit">Master</p>
+      </div>
+      <div class="work-portfolio-platforms" role="group" aria-label="Listen to impala">
+        <a href="https://open.spotify.com/track/6o9YrhmG9HjKw9JB78LDCE" target="_blank" rel="noopener noreferrer"><img src="spotify-logo-white.png" alt="" />Spotify</a>
+        <a href="https://music.apple.com/search?term=impala%20Taylr%2C%20Kojey%20Radical%2C%20KEZA%2C%20Flozigg" target="_blank" rel="noopener noreferrer"><img src="apple-music-logo-white.png" alt="" />Apple Music</a>
+      </div>
+    </article>
+    <article class="work-portfolio-card" data-credits="master">
+      <img class="work-portfolio-card-art" src="https://i.scdn.co/image/ab67616d0000b2730a328a940a42d34f7b007a9e" alt="Taylr, jev. right now single artwork" loading="lazy" decoding="async" />
+      <div class="work-portfolio-card-info">
+        <h2>right now</h2>
+        <p class="work-portfolio-card-artist">Taylr, jev.</p>
+        <p class="work-portfolio-card-credit">Master</p>
+      </div>
+      <div class="work-portfolio-platforms" role="group" aria-label="Listen to right now">
+        <a href="https://open.spotify.com/track/2vbkVt9sbyqLFZY6ibSiCX" target="_blank" rel="noopener noreferrer"><img src="spotify-logo-white.png" alt="" />Spotify</a>
+        <a href="https://music.apple.com/search?term=right%20now%20Taylr%2C%20jev." target="_blank" rel="noopener noreferrer"><img src="apple-music-logo-white.png" alt="" />Apple Music</a>
+      </div>
+    </article>
+    <article class="work-portfolio-card" data-credits="mix master">
+      <img class="work-portfolio-card-art" src="https://i.scdn.co/image/ab67616d0000b2734c603271e0f7141a6020253f" alt="Squid the Kid, Alisya Rae Know You Better single artwork" loading="lazy" decoding="async" />
+      <div class="work-portfolio-card-info">
+        <h2>Know You Better</h2>
+        <p class="work-portfolio-card-artist">Squid the Kid, Alisya Rae</p>
+        <p class="work-portfolio-card-credit">Mix/Master</p>
+      </div>
+      <div class="work-portfolio-platforms" role="group" aria-label="Listen to Know You Better">
+        <a href="https://open.spotify.com/track/5keOZY88ST6O6yHREsjcrF" target="_blank" rel="noopener noreferrer"><img src="spotify-logo-white.png" alt="" />Spotify</a>
+        <a href="https://music.apple.com/search?term=Know%20You%20Better%20Squid%20the%20Kid%2C%20Alisya%20Rae" target="_blank" rel="noopener noreferrer"><img src="apple-music-logo-white.png" alt="" />Apple Music</a>
+      </div>
+    </article>
+    <article class="work-portfolio-card" data-credits="mix master">
+      <img class="work-portfolio-card-art" src="https://i.scdn.co/image/ab67616d0000b2734c603271e0f7141a6020253f" alt="Squid the Kid Stay single artwork" loading="lazy" decoding="async" />
+      <div class="work-portfolio-card-info">
+        <h2>Stay</h2>
+        <p class="work-portfolio-card-artist">Squid the Kid</p>
+        <p class="work-portfolio-card-credit">Mix/Master</p>
+      </div>
+      <div class="work-portfolio-platforms" role="group" aria-label="Listen to Stay">
+        <a href="https://open.spotify.com/track/6X6uMJKF31oqcaYIilP2jv" target="_blank" rel="noopener noreferrer"><img src="spotify-logo-white.png" alt="" />Spotify</a>
+        <a href="https://music.apple.com/search?term=Stay%20Squid%20the%20Kid" target="_blank" rel="noopener noreferrer"><img src="apple-music-logo-white.png" alt="" />Apple Music</a>
+      </div>
+    </article>
+    <article class="work-portfolio-card" data-credits="mix master">
+      <img class="work-portfolio-card-art" src="https://i.scdn.co/image/ab67616d0000b273af6872e7a80961da44897ef0" alt="Squid the Kid Stuck single artwork" loading="lazy" decoding="async" />
+      <div class="work-portfolio-card-info">
+        <h2>Stuck</h2>
+        <p class="work-portfolio-card-artist">Squid the Kid</p>
+        <p class="work-portfolio-card-credit">Mix/Master</p>
+      </div>
+      <div class="work-portfolio-platforms" role="group" aria-label="Listen to Stuck">
+        <a href="https://open.spotify.com/track/57fVgDFWkyy2pksvAy7BzR" target="_blank" rel="noopener noreferrer"><img src="spotify-logo-white.png" alt="" />Spotify</a>
+        <a href="https://music.apple.com/search?term=Stuck%20Squid%20the%20Kid" target="_blank" rel="noopener noreferrer"><img src="apple-music-logo-white.png" alt="" />Apple Music</a>
+      </div>
+    </article>
+    <article class="work-portfolio-card" data-credits="mix master">
+      <img class="work-portfolio-card-art" src="https://i.scdn.co/image/ab67616d0000b27319dc9fdb50cbc96986f6e930" alt="Squid the Kid WHATCHU SAY? single artwork" loading="lazy" decoding="async" />
+      <div class="work-portfolio-card-info">
+        <h2>WHATCHU SAY?</h2>
+        <p class="work-portfolio-card-artist">Squid the Kid</p>
+        <p class="work-portfolio-card-credit">Mix/Master</p>
+      </div>
+      <div class="work-portfolio-platforms" role="group" aria-label="Listen to WHATCHU SAY?">
+        <a href="https://open.spotify.com/track/3vG0fL07Y6LS3t88MOqrfx" target="_blank" rel="noopener noreferrer"><img src="spotify-logo-white.png" alt="" />Spotify</a>
+        <a href="https://music.apple.com/search?term=WHATCHU%20SAY%3F%20Squid%20the%20Kid" target="_blank" rel="noopener noreferrer"><img src="apple-music-logo-white.png" alt="" />Apple Music</a>
+      </div>
+    </article>
+    <article class="work-portfolio-card" data-credits="mix master">
+      <img class="work-portfolio-card-art" src="https://i.scdn.co/image/ab67616d0000b27318ac30127c5a50608443663e" alt="Alisya Rae Curious single artwork" loading="lazy" decoding="async" />
+      <div class="work-portfolio-card-info">
+        <h2>Curious</h2>
+        <p class="work-portfolio-card-artist">Alisya Rae</p>
+        <p class="work-portfolio-card-credit">Mix/Master</p>
+      </div>
+      <div class="work-portfolio-platforms" role="group" aria-label="Listen to Curious">
+        <a href="https://open.spotify.com/track/4OLAbo4w06k5YrFCZPmBfr" target="_blank" rel="noopener noreferrer"><img src="spotify-logo-white.png" alt="" />Spotify</a>
+        <a href="https://music.apple.com/search?term=Curious%20Alisya%20Rae" target="_blank" rel="noopener noreferrer"><img src="apple-music-logo-white.png" alt="" />Apple Music</a>
+      </div>
+    </article>
+    <article class="work-portfolio-card" data-credits="mix master">
+      <img class="work-portfolio-card-art" src="https://i.scdn.co/image/ab67616d0000b273c4af37556867011ba162a281" alt="Dann Dib, Infuschia COME THRU single artwork" loading="lazy" decoding="async" />
+      <div class="work-portfolio-card-info">
+        <h2>COME THRU</h2>
+        <p class="work-portfolio-card-artist">Dann Dib, Infuschia</p>
+        <p class="work-portfolio-card-credit">Mix/Master</p>
+      </div>
+      <div class="work-portfolio-platforms" role="group" aria-label="Listen to COME THRU">
+        <a href="https://open.spotify.com/track/4Wesf3tOzI8fy3dzJSURAx" target="_blank" rel="noopener noreferrer"><img src="spotify-logo-white.png" alt="" />Spotify</a>
+        <a href="https://music.apple.com/search?term=COME%20THRU%20Dann%20Dib%2C%20Infuschia" target="_blank" rel="noopener noreferrer"><img src="apple-music-logo-white.png" alt="" />Apple Music</a>
+      </div>
+    </article>
+    <article class="work-portfolio-card" data-credits="mix master">
+      <img class="work-portfolio-card-art" src="https://i.scdn.co/image/ab67616d0000b273dcb69ea4b1f326bc1adf7551" alt="Alisya Rae Holding Out Hope single artwork" loading="lazy" decoding="async" />
+      <div class="work-portfolio-card-info">
+        <h2>Holding Out Hope</h2>
+        <p class="work-portfolio-card-artist">Alisya Rae</p>
+        <p class="work-portfolio-card-credit">Mix/Master</p>
+      </div>
+      <div class="work-portfolio-platforms" role="group" aria-label="Listen to Holding Out Hope">
+        <a href="https://open.spotify.com/track/4yHPkMtJy8xqUwgA57p7wK" target="_blank" rel="noopener noreferrer"><img src="spotify-logo-white.png" alt="" />Spotify</a>
+        <a href="https://music.apple.com/search?term=Holding%20Out%20Hope%20Alisya%20Rae" target="_blank" rel="noopener noreferrer"><img src="apple-music-logo-white.png" alt="" />Apple Music</a>
+      </div>
+    </article>
+    <article class="work-portfolio-card" data-credits="mix master">
+      <img class="work-portfolio-card-art" src="https://i.scdn.co/image/ab67616d0000b2738836c7b0e68bb78786180292" alt="THE LUV BUGS, higma, 星宮とと PAPERMOON single artwork" loading="lazy" decoding="async" />
+      <div class="work-portfolio-card-info">
+        <h2>PAPERMOON</h2>
+        <p class="work-portfolio-card-artist">THE LUV BUGS, higma, 星宮とと</p>
+        <p class="work-portfolio-card-credit">Mix/Master</p>
+      </div>
+      <div class="work-portfolio-platforms" role="group" aria-label="Listen to PAPERMOON">
+        <a href="https://open.spotify.com/track/1PuCt4jeT6wQiMNZtWCReb" target="_blank" rel="noopener noreferrer"><img src="spotify-logo-white.png" alt="" />Spotify</a>
+        <a href="https://music.apple.com/search?term=PAPERMOON%20THE%20LUV%20BUGS%2C%20higma%2C%20%E6%98%9F%E5%AE%AE%E3%81%A8%E3%81%A8" target="_blank" rel="noopener noreferrer"><img src="apple-music-logo-white.png" alt="" />Apple Music</a>
+      </div>
+    </article>
+
+    <article class="work-portfolio-card" data-credits="mix master">
+      <img class="work-portfolio-card-art" src="https://i.scdn.co/image/ab67616d0000b273f555809e6d2c5fc328ce1870" alt="Dann Dib, Tom Wigley BOUNCE single artwork" loading="lazy" decoding="async" />
+      <div class="work-portfolio-card-info">
+        <h2>BOUNCE</h2>
+        <p class="work-portfolio-card-artist">Dann Dib, Tom Wigley</p>
+        <p class="work-portfolio-card-credit">Mix/Master</p>
+      </div>
+      <div class="work-portfolio-platforms" role="group" aria-label="Listen to BOUNCE">
+        <a href="https://open.spotify.com/track/0Mv4QKoheh3FSHqkee4pYN" target="_blank" rel="noopener noreferrer"><img src="spotify-logo-white.png" alt="" />Spotify</a>
+        <a href="https://music.apple.com/search?term=BOUNCE%20Dann%20Dib%2C%20Tom%20Wigley" target="_blank" rel="noopener noreferrer"><img src="apple-music-logo-white.png" alt="" />Apple Music</a>
+      </div>
+    </article>
+  </div>
 </section>
 <section class="work-orders-page" aria-label="Commission order form" aria-hidden="true">
   <button class="work-panel-back" type="button" aria-label="Close tab">← Back</button>
@@ -4955,6 +5270,38 @@ document.querySelector('.work-portfolio-button').addEventListener('click',event=
   document.body.classList.add('work-portfolio-screen');
   workPortfolioPage.setAttribute('aria-hidden','false');
 });
+const workPortfolioCreditFilter=document.querySelector('#work-portfolio-credit-filter');
+const workPortfolioCards=[...workPortfolioPage.querySelectorAll('.work-portfolio-card')];
+const workPortfolioReducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+workPortfolioCreditFilter.addEventListener('change',()=>{
+  const selectedCredit=workPortfolioCreditFilter.value;
+  workPortfolioCards.forEach(card=>{
+    const matches=selectedCredit==='all'||card.dataset.credits.split(/\s+/).includes(selectedCredit);
+    clearTimeout(card.portfolioFilterTimer);
+    if(matches){
+      const wasHidden=card.hidden;
+      card.hidden=false;
+      card.classList.remove('is-filter-hidden');
+      if(wasHidden&&!workPortfolioReducedMotion){
+        card.classList.add('is-filter-hidden');
+        requestAnimationFrame(()=>requestAnimationFrame(()=>card.classList.remove('is-filter-hidden')));
+      }
+    }else if(!card.hidden){
+      if(workPortfolioReducedMotion){
+        card.hidden=true;
+        card.classList.remove('is-filter-hidden');
+      }else{
+        card.classList.add('is-filter-hidden');
+        card.portfolioFilterTimer=setTimeout(()=>{
+          const latestCredit=workPortfolioCreditFilter.value;
+          const stillFiltered=latestCredit!=='all'&&!card.dataset.credits.split(/\s+/).includes(latestCredit);
+          if(stillFiltered)card.hidden=true;
+          card.classList.remove('is-filter-hidden');
+        },250);
+      }
+    }
+  });
+});
 document.querySelector('.work-orders-button').addEventListener('click',event=>{
   event.stopPropagation();
   document.body.classList.add('work-orders-screen');
@@ -5053,7 +5400,7 @@ document.querySelector('.brand-logo').addEventListener('click',event=>{
     document.body.classList.remove('releases-screen');
     document.body.classList.remove('sidequest-guestform-screen');
     sidequestGuestPage.setAttribute('aria-hidden','true');
-    document.title='Doda - Official Website';
+    document.title='\u200B';
     clearTimeout(forYouArtworkTimer);
     if(document.body.classList.contains('for-you-screen')||document.body.classList.contains('sidequest-guestform-screen'))fadeOutForYouAudio();
     document.body.classList.remove('for-you-screen','for-you-artwork-visible');
@@ -5208,7 +5555,7 @@ sidequestGuestRouteButton.addEventListener('click',()=>{
   forYouMotionActive=false;
   eventsMotionActive=false;
   document.body.classList.add('sidequest-guestform-screen');
-  document.title='Sidequest Guest List Form | Doda';
+  document.title='\u200B';
   sidequestGuestPage.setAttribute('aria-hidden','false');
   setForYouWireframe(false);
   syncSidequestGuestAccess();
