@@ -91,6 +91,7 @@ if (location.protocol === 'file:') {
   modelLoader.load('models/Practice.glb', showModel, undefined, reportModelError);
 }
 
+const transitionRumble = document.querySelector('#ep-rumble');
 const paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
 requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.remove('home-model-booting')));
 let groupBaseX=0,viewportModelStartX=0,leftProgress=0,leftTarget=0,leftStartProgress=0,leftElapsed=0,socialsMotionActive=false,forYouMotionActive=false,eventsMotionActive=false,eventsSpinElapsed=0,frostedGlassProgress=0,frostedGlassBlending=false;
@@ -363,7 +364,13 @@ document.querySelectorAll('.home-intro-row .test-button, .home-actions .test-but
     homeButtonAudio.play().catch(error=>console.warn('Home button sound could not start:',error));
   });
 });
+function playTransitionRumble() {
+  if (paused || siteAudioMuted || leftProgress >= 1) return;
+  transitionRumble.currentTime = 0;
+  transitionRumble.play().catch(error => console.warn('Transition sound could not start:', error));
+}
 document.querySelector('.ep-button').addEventListener('click',()=>{
+  playTransitionRumble();
   socialsMotionActive=false;
   document.body.classList.add('white-screen');
   clearInterval(obfuscationTimer);
@@ -441,6 +448,7 @@ function collapseReleaseCards(){
   });
 }
 document.querySelector('.socials-button').addEventListener('click',()=>{
+  playTransitionRumble();
   socialsMotionActive=true;
   document.body.classList.add('socials-screen');
   leftStartProgress=leftProgress;
@@ -449,6 +457,7 @@ document.querySelector('.socials-button').addEventListener('click',()=>{
   if(paused){leftProgress=1;camera.zoom=8.1*3.2;camera.updateProjectionMatrix();group.position.set(modelXAtProgress(leftProgress),modelYForCurrentPage(innerWidth/innerHeight<.8),0);}
 });
 document.querySelector('.work-button').addEventListener('click',()=>{
+  playTransitionRumble();
   socialsMotionActive=true;
   document.body.classList.add('work-screen');
   setForYouWireframe(false);
@@ -590,6 +599,7 @@ ordersForm.addEventListener('submit',event=>{
 document.querySelector('.brand-logo').addEventListener('click',event=>{
   if(document.body.classList.contains('sidequest-guestform-screen'))return;
   if(document.body.classList.contains('white-screen')||document.body.classList.contains('socials-screen')||document.body.classList.contains('work-screen')||document.body.classList.contains('for-you-screen')||document.body.classList.contains('events-screen')||document.body.classList.contains('releases-screen')||document.body.classList.contains('sidequest-guestform-screen')){
+    transitionRumble.pause();
     setHomeAudioCreditsMode(false);
     socialsMotionActive=document.body.classList.contains('socials-screen')||document.body.classList.contains('work-screen');
     forYouMotionActive=document.body.classList.contains('for-you-screen');
