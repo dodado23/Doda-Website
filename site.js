@@ -1013,7 +1013,8 @@ function startHomePageAudioLoopMonitor(){
   },100);
 }
 function syncHomePageAudio(){
-  const shouldPlay=isMainHomeScreen();
+  const eventsOpen = document.body.classList.contains('events-screen') && !document.body.classList.contains('demo-locked');
+  const shouldPlay = isMainHomeScreen() || eventsOpen;
   if(shouldPlay===homePageAudioWanted&&(!shouldPlay||homePageAudioDecks.some(audio=>!audio.paused)||homePageAudioStarting))return;
   homePageAudioWanted=shouldPlay;
   cancelAnimationFrame(homePageAudioFadeFrame);
