@@ -912,6 +912,31 @@ const homePageAudio=document.querySelector('#home-page-audio');
 const homePageAudioSecondary=document.querySelector('#home-page-audio-secondary');
 const homePageAudioDecks=[homePageAudio,homePageAudioSecondary];
 const homePageAudioVolume=0.6;
+const workLinksAudio = document.querySelector('#work-links-audio');
+workLinksAudio.volume = homePageAudioVolume;
+
+function syncWorkLinksAudio() {
+  const screens = document.body.classList;
+  const active = screens.contains('work-screen') || screens.contains('socials-screen');
+  if (active && !screens.contains('demo-locked')) {
+    if (workLinksAudio.paused) {
+      workLinksAudio.play().catch(error => {
+        if (error.name !== 'NotAllowedError' && error.name !== 'AbortError') {
+          console.warn('Work and Links soundtrack could not start:', error);
+        }
+      });
+    }
+  } else if (!workLinksAudio.paused) {
+    workLinksAudio.pause();
+    workLinksAudio.currentTime = 0;
+  }
+}
+
+new MutationObserver(syncWorkLinksAudio).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+// A direct visit may need the first user gesture to unlock browser audio.
+window.addEventListener('click', syncWorkLinksAudio);
+window.addEventListener('keydown', syncWorkLinksAudio);
+syncWorkLinksAudio();
 let homePageAudioFadeFrame=0;
 let homePageAudioGeneration=0;
 let homePageAudioStarting=false;
