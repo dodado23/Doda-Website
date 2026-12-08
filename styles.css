@@ -389,3 +389,30 @@
     .copy { padding-top:8vh }
     body.white-screen .track-list { max-height:55vh }
   }
+
+body.playground-screen::after{opacity:1;background:#000}
+body.playground-screen #scene{filter:invert(1)}
+body.playground-screen .copy{opacity:0;pointer-events:none}
+body.playground-screen .brand-logo{display:none}
+.playground-route{display:none}
+.playground-page{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#000;color:#fff}
+.playground-page[hidden]{display:none}
+.playground-password-form h1{position:static;left:auto;width:100%;margin:0;text-align:center}
+.playground-password-form input{padding:13px 15px}
+.playground-password-form button{padding:11px 25px}
+.playground-error{min-height:1em;margin:0}
+
+body.playground-screen .site-audio-toggle{display:none}
+.playground-controls{display:none;position:fixed;z-index:15;top:24px;right:24px;width:min(280px,calc(100vw - 48px));box-sizing:border-box;padding:20px;border:1px solid rgba(255,255,255,.35);border-radius:18px;background:rgba(16,16,16,.85);backdrop-filter:blur(12px);color:#fff;max-height:calc(100dvh - 48px);overflow:auto}
+body.playground-screen.playground-unlocked .playground-controls{display:grid;gap:16px}
+.playground-controls.is-collapsed{width:auto;padding:10px}
+.playground-controls.is-collapsed .playground-controls-toggle{margin:0}
+.playground-controls.is-collapsed label{display:none}
+.playground-controls-toggle{padding:8px 12px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:transparent;color:#fff;font:inherit;font-size:13px;cursor:pointer}
+.playground-controls-toggle:hover{background:#fff;color:#111}
+.playground-controls label{display:grid;grid-template-columns:1fr auto;gap:8px;font-size:14px}
+.playground-controls output{font-variant-numeric:tabular-nums;opacity:.7}
+.playground-controls input{grid-column:1/-1;width:100%;margin:0;accent-color:#fff;cursor:pointer}
+.playground-appearance-control{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.playground-appearance-control select{min-width:126px;padding:6px 8px;border:1px solid rgba(255,255,255,.45);border-radius:7px;background:#111;color:#fff;font:inherit;font-size:13px}
+.playground-appearance-control input[type=color]{width:42px;height:28px;padding:2px;border:1px solid rgba(255,255,255,.45);border-radius:6px;background:#111}

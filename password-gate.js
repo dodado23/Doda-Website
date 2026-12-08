@@ -10,6 +10,12 @@
       document.querySelector('.sidequest-guestform-route').click();
     }else if(location.hash)window.dispatchEvent(new Event('hashchange'));
   };
+  if(decodeURIComponent(location.hash.slice(1)).toLowerCase()==='playground'){
+    document.body.classList.remove('demo-locked');
+    gate.remove();
+    document.querySelector('.playground-route').click();
+    return;
+  }
   if(decodeURIComponent(location.hash.slice(1)).toLowerCase()==='sidequest_guestform'){
     unlock();
     return;

@@ -25,8 +25,24 @@ function setForYouWireframe(enabled){
     wireframe.visible=enabled;
   });
 }
+function updatePlaygroundAppearance(variation,color){
+  const isWire=variation==='wireframe';
+  forYouWireframeMeshes.forEach(({surface,outline,edges,wireframe})=>{
+    surface.color.set(color);
+    surface.colorWrite=!isWire;
+    surface.needsUpdate=true;
+    outline.visible=variation==='outline';
+    edges.visible=variation==='outline' || variation==='faceted';
+    wireframe.visible=isWire;
+    outline.material.color.set(variation==='outline'?color:0x000000);
+    edges.material.color.set(variation==='faceted'?color:0x000000);
+    wireframe.material.color.set(color);
+  });
+}
 const clock=new THREE.Clock();
 const spinAxis=new THREE.Vector3(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize();
+const playgroundSettings={speed:1,x:spinAxis.x,y:spinAxis.y,z:spinAxis.z,scale:1,zoom:1};
+const playgroundAxis=new THREE.Vector3();
 const eventsSpinAxis=new THREE.Vector3().crossVectors(spinAxis,new THREE.Vector3(0,1,0));
 if(eventsSpinAxis.lengthSq()<1e-4)eventsSpinAxis.set(1,0,0).cross(spinAxis);
 eventsSpinAxis.normalize();
@@ -100,11 +116,13 @@ function modelXAtProgress(progress){
   const trackListX=Math.max(-innerWidth*0.25+200,innerWidth*0.28-3300);
   const epMobile=document.body.classList.contains('white-screen')&&innerWidth/innerHeight<.8;
   const workMobile=document.body.classList.contains('work-screen')&&innerWidth/innerHeight<.8;
-  const targetX=epMobile?innerWidth*.30:(workMobile?innerWidth*.2:((forYouMotionActive||eventsMotionActive)?innerWidth*0.5:(socialsMotionActive?innerWidth*0.5-100:trackListX)));
+  const playground=document.body.classList.contains('playground-screen');
+  const targetX=playground?innerWidth*0.5:epMobile?innerWidth*.30:(workMobile?innerWidth*.2:((forYouMotionActive||eventsMotionActive)?innerWidth*0.5:(socialsMotionActive?innerWidth*0.5-100:trackListX)));
   const screenX=viewportModelStartX+(targetX-viewportModelStartX)*progress;
   return (screenX-innerWidth/2)/pixelsPerWorld;
 }
 function modelYForCurrentPage(mobile){
+  if(document.body.classList.contains('playground-screen'))return 0;
   if((document.body.classList.contains('white-screen')||socialsMotionActive)&&mobile){
     const pixelsPerWorld=innerHeight*camera.zoom/(2*camera.position.z*Math.tan(camera.fov*Math.PI/360));
     const topThirdY=innerHeight/(6*pixelsPerWorld);
@@ -119,7 +137,7 @@ function layout(){
   const mobile=aspect<.8;
   camera.position.z=mobile?13:12;
   const workMobile=innerWidth/innerHeight<.8&&document.body.classList.contains('work-screen');
-  camera.zoom=8.1*(1+((workMobile?0.7:(socialsMotionActive?2.2:(eventsMotionActive?0.8:(forYouMotionActive?0:0.6)))))*leftProgress);
+  camera.zoom=(document.body.classList.contains('playground-screen')?8.1*0.5333333333:8.1*(1+((workMobile?0.7:(socialsMotionActive?2.2:(eventsMotionActive?0.8:(forYouMotionActive?0:0.6)))))*leftProgress));
   camera.updateProjectionMatrix();
   viewportModelStartX=w*0.70;
   const basePixelsPerWorld=h*8.1/(2*camera.position.z*Math.tan(camera.fov*Math.PI/360));
@@ -159,7 +177,11 @@ function frame(){
     const eventMoveProgress=eventsMotionActive&&leftTarget===1?Math.min(eventsSpinElapsed/2.4,1):1;
     const spinSlowdown=eventMoveProgress*eventMoveProgress*eventMoveProgress*(eventMoveProgress*(eventMoveProgress*6-15)+10);
     const spinSpeed=.132+9*(1-spinSlowdown);
-    group.rotateOnAxis(eventsMotionActive?eventsSpinAxis:spinAxis,delta*spinSpeed);
+    const inPlayground=document.body.classList.contains('playground-screen');
+    if(inPlayground){
+      playgroundAxis.set(playgroundSettings.x,playgroundSettings.y,playgroundSettings.z);
+      if(playgroundAxis.lengthSq()>0)group.rotateOnAxis(playgroundAxis.normalize(),delta*.132*playgroundSettings.speed);
+    }else group.rotateOnAxis(eventsMotionActive?eventsSpinAxis:spinAxis,delta*spinSpeed);
     const follow=1-Math.exp(-5*delta);
     cursorFollow.rotation.x+=( -pointerY*.055-cursorFollow.rotation.x)*follow;
     cursorFollow.rotation.y+=( pointerX*.075-cursorFollow.rotation.y)*follow;
@@ -169,12 +191,13 @@ function frame(){
       const eased=t*t*t*(t*(t*6-15)+10);
       leftProgress=leftStartProgress+(leftTarget-leftStartProgress)*eased;
     }
-    const targetZoom=8.1*(1+(socialsMotionActive?2.2:(eventsMotionActive?0.8:(forYouMotionActive?0:0.6)))*leftProgress);
+    const targetZoom=inPlayground?4.32*playgroundSettings.zoom:8.1*(1+(socialsMotionActive?2.2:(eventsMotionActive?0.8:(forYouMotionActive?0:0.6)))*leftProgress);
     if(Math.abs(camera.zoom-targetZoom)>0.0001){camera.zoom=targetZoom;camera.updateProjectionMatrix();}
     const mobile=innerWidth/innerHeight<.8;
     group.position.set(modelXAtProgress(leftProgress),modelYForCurrentPage(mobile),0);
     const epMobile=document.body.classList.contains('white-screen')&&mobile;
     group.scale.setScalar((epMobile?0.58:(mobile ? 0.9 : 1.0))*(forYouMotionActive ? 1-0.5515*leftProgress : (eventsMotionActive ? 1+0.12*leftProgress : 1)));
+    if(inPlayground)group.scale.multiplyScalar(playgroundSettings.scale);
     if(leftTarget===0&&leftProgress===0){socialsMotionActive=false;forYouMotionActive=false;eventsMotionActive=false;group.position.set(modelXAtProgress(0),modelYForCurrentPage(mobile),0);}
   }
   renderer.render(scene,camera);
@@ -858,7 +881,8 @@ const homeRoutes={
   events:'.events-button',
   links:'.socials-button',
   work:'.work-button',
-  sidequest_guestform:'.sidequest-guestform-route'
+  sidequest_guestform:'.sidequest-guestform-route',
+  playground:'.playground-route'
 };
 const pageHashButtons=Object.fromEntries(Object.entries(homeRoutes).map(([key,selector])=>[key,document.querySelector(selector)]));
 function activeHomeRoute(){
@@ -869,6 +893,7 @@ function activeHomeRoute(){
   if(document.body.classList.contains('socials-screen'))return 'links';
   if(document.body.classList.contains('work-screen'))return 'work';
   if(document.body.classList.contains('sidequest-guestform-screen'))return 'sidequest_guestform';
+  if(document.body.classList.contains('playground-screen'))return 'playground';
   return '';
 }
 function currentHashRoute(){return decodeURIComponent(location.hash.slice(1)).toLowerCase();}
@@ -907,7 +932,6 @@ document.querySelector('.brand-logo').addEventListener('click',()=>{
   if(!hashRouteTransition&&location.hash)history.replaceState(null,'',`${location.pathname}${location.search}`);
 });
 window.addEventListener('hashchange',syncPageFromHash);
-syncPageFromHash();
 const homePageAudio=document.querySelector('#home-page-audio');
 const homePageAudioSecondary=document.querySelector('#home-page-audio-secondary');
 const homePageAudioDecks=[homePageAudio,homePageAudioSecondary];
@@ -955,7 +979,7 @@ function applyHomePageAudioMix(){
   homePageAudioDecks.forEach((audio,index)=>audio.volume=homePageAudioMasterVolume*homePageAudioMix[index]);
 }
 function isMainHomeScreen(){
-  return !['white-screen','socials-screen','work-screen','for-you-screen','events-screen','sidequest-guestform-screen','demo-locked'].some(screen=>document.body.classList.contains(screen));
+  return !['white-screen','socials-screen','work-screen','for-you-screen','events-screen','sidequest-guestform-screen','playground-screen','demo-locked'].some(screen=>document.body.classList.contains(screen));
 }
 const homeControlSections=[document.querySelector('.home-intro-row'),document.querySelector('.home-actions')];
 function syncHomeControlAvailability(){
@@ -1081,3 +1105,72 @@ document.addEventListener('visibilitychange',()=>{
 });
 syncHomePageAudio();
 
+
+const playgroundPage=document.querySelector('.playground-page');
+const playgroundRouteButton=document.querySelector('.playground-route');
+function openPlayground(){
+  document.body.classList.remove('playground-unlocked');
+  socialsMotionActive=false;
+  leftStartProgress=leftProgress;leftElapsed=0;leftTarget=1;
+  document.body.classList.add('playground-screen');
+  playgroundPage.hidden=false;
+  playgroundPage.setAttribute('aria-hidden','false');
+  playgroundPage.hidden=false;
+}
+playgroundRouteButton.addEventListener('click',openPlayground);
+if(currentHashRoute()==='playground')openPlayground();
+document.querySelector('.playground-password-form').addEventListener('submit',event=>{
+  event.preventDefault();
+  const passwordInput=document.querySelector('#playground-password');
+  if(passwordInput.value==='dodaplayground'){
+    passwordInput.value='';
+    playgroundPage.hidden=true;
+    playgroundPage.setAttribute('aria-hidden','true');
+    document.body.classList.add('playground-unlocked');
+  }else{
+    document.querySelector('.playground-error').textContent='Incorrect password.';
+    passwordInput.select();
+  }
+});
+
+const playgroundControls=document.createElement('section');
+playgroundControls.className='playground-controls';
+playgroundControls.setAttribute('aria-label','Model controls');
+const playgroundControlsToggle=document.createElement('button');
+playgroundControlsToggle.type='button';
+playgroundControlsToggle.className='playground-controls-toggle';
+playgroundControlsToggle.textContent='Hide controls';
+playgroundControlsToggle.addEventListener('click',()=>{
+  playgroundControls.classList.toggle('is-collapsed');
+  const collapsed=playgroundControls.classList.contains('is-collapsed');
+  playgroundControlsToggle.textContent=collapsed?'Show controls':'Hide controls';
+  playgroundControlsToggle.setAttribute('aria-expanded',String(!collapsed));
+});
+playgroundControlsToggle.setAttribute('aria-expanded','true');
+playgroundControls.append(playgroundControlsToggle);
+const appearanceRow=document.createElement('label');
+appearanceRow.className='playground-appearance-control';
+const appearanceCaption=document.createElement('span');appearanceCaption.textContent='Shader';
+const appearanceSelect=document.createElement('select');
+[['standard','Standard'],['faceted','Faceted edges'],['outline','Outline'],['wireframe','Wireframe']].forEach(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;appearanceSelect.append(option);});
+appearanceRow.append(appearanceCaption,appearanceSelect);playgroundControls.append(appearanceRow);
+const colorRow=document.createElement('label');colorRow.className='playground-appearance-control';
+const colorCaption=document.createElement('span');colorCaption.textContent='Model colour';
+const colorInput=document.createElement('input');colorInput.type='color';colorInput.value='#ffffff';colorInput.title='Model colour';
+colorRow.append(colorCaption,colorInput);playgroundControls.append(colorRow);
+const updateAppearance=()=>updatePlaygroundAppearance(appearanceSelect.value,colorInput.value);
+appearanceSelect.addEventListener('input',updateAppearance);colorInput.addEventListener('input',updateAppearance);
+const controlDefinitions=[['speed','Rotation speed',0,10,.05],['x','X direction',-1,1,.01],['y','Y direction',-1,1,.01],['z','Z direction',-1,1,.01],['scale','Scale',.1,3,.05],['zoom','Zoom',.25,3,.05]];
+controlDefinitions.forEach(([key,label,min,max,step])=>{
+  const row=document.createElement('label');
+  const caption=document.createElement('span');
+  caption.textContent=label;
+  const output=document.createElement('output');
+  const input=document.createElement('input');
+  input.type='range';input.min=min;input.max=max;input.step=step;input.value=playgroundSettings[key];
+  const update=()=>{playgroundSettings[key]=Number(input.value);output.value=Number(input.value).toFixed(2);};
+  input.addEventListener('input',update);update();
+  row.append(caption,output,input);playgroundControls.append(row);
+});
+document.body.append(playgroundControls);
+syncPageFromHash();
