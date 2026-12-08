@@ -21,7 +21,7 @@
   .site-audio-toggle .mute-mark { display:none }
   .site-audio-toggle.is-muted .sound-wave { display:none }
   .site-audio-toggle.is-muted .mute-mark { display:block }
-  #for-you-video { position:fixed; inset:-20px; width:calc(100% + 40px); height:calc(100% + 40px); z-index:2; object-fit:cover; filter:blur(2px); opacity:0; pointer-events:none; transition:opacity .55s ease }
+  #for-you-video { position:fixed; inset:-20px; width:calc(100% + 40px); height:calc(100% + 40px); z-index:2; object-fit:cover; opacity:0; pointer-events:none; transition:opacity .55s ease }
   body.for-you-hover #for-you-video { opacity:1 }
   #real-life-background { position:fixed; inset:0; z-index:2; width:100%; height:100%; object-fit:cover; opacity:0; pointer-events:none; transition:opacity .55s ease }
   body.real-life-hover #real-life-background { opacity:1 }
