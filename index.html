@@ -289,6 +289,22 @@ document.querySelectorAll('#home-page-audio, #home-page-audio-secondary').forEac
 <section class="releases-page" aria-label="Past releases">
   <h2>Releases</h2>
   <ol class="release-list" aria-label="Releases, newest first">
+    <li class="release-card" data-release="for-you">
+      <button class="release-toggle" type="button" aria-expanded="false" aria-controls="for-you-details" style="--release-artwork:url('for-you-song-artwork.png')">
+        <span class="release-title">For You</span>
+        <span class="release-artists">w/ levi &amp; N33T</span>
+        <span class="release-disclosure" aria-hidden="true">+</span>
+      </button>
+      <div class="release-panel" id="for-you-details" aria-hidden="true" inert>
+        <div class="release-panel-inner">
+          <img class="release-artwork" src="for-you-song-artwork.png" alt="For You cover artwork" />
+          <div class="release-details">
+            <h3>For You</h3>
+            <div class="release-artists">w/ levi &amp; N33T</div>
+          </div>
+        </div>
+      </div>
+    </li>
     <li class="release-card" data-release="wanna-go-crazy">
       <button class="release-toggle" type="button" aria-expanded="false" aria-controls="wanna-go-crazy-details" style="--release-artwork:url('wanna-go-crazy-artwork.jpg')">
         <span class="release-title">Wanna Go Crazy</span>
