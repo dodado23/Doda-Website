@@ -283,7 +283,7 @@
   .track-entry.expanded .track-toggle::after { content:"−" }
   .track-links { display:flex; gap:8px; max-height:0; padding-top:0; overflow:hidden; opacity:0; pointer-events:none; transition:max-height .35s cubic-bezier(.2,.8,.2,1),padding .35s ease,opacity .25s ease }
   .track-entry.expanded .track-links { max-height:56px; padding-top:8px; opacity:1; pointer-events:auto }
-  .track-links a, .track-links button { flex:0 0 40px; width:40px; height:40px; padding:0; display:grid; place-items:center; border:1px solid #111; border-radius:8px; background:#111; cursor:pointer; transition:transform .2s ease }
+  .track-links a, .track-list .track-links button { flex:0 0 40px; width:40px; height:40px; min-height:40px; padding:0; display:grid; place-items:center; border:1px solid #111; border-radius:8px; background:#111; cursor:pointer; transition:transform .2s ease }
   .track-links button { min-height:40px; border-radius:8px }
   .track-links a:hover, .track-links button:hover { transform:scale(1.08) }
   .track-links a:focus-visible, .track-links button:focus-visible { outline:2px solid #111; outline-offset:3px }
