@@ -415,11 +415,13 @@ body.playground-screen .site-audio-toggle{display:none}
   .release-toggle .release-disclosure{grid-column:2;grid-row:1/3;align-self:center}
   body.white-screen .track-list{bottom:calc(14px + env(safe-area-inset-bottom,0px));max-height:46dvh}
   .track-list .track-toggle{white-space:normal;overflow-wrap:anywhere;padding-right:32px}
-  .work-portfolio-grid{grid-auto-rows:1fr;scrollbar-gutter:auto}
-  .work-portfolio-card{height:auto;min-height:min-content}
+  .work-portfolio-grid{grid-auto-rows:max-content;scrollbar-gutter:auto}
+  .work-portfolio-card{height:auto;min-height:0}
   .work-portfolio-card-info{padding:10px 8px}
   .work-portfolio-card-info h2,.work-portfolio-card-artist,.work-portfolio-card-credit{overflow-wrap:anywhere}
-  .work-portfolio-card-credit{margin:0}
+  .work-portfolio-card-info h2{min-height:2.2em}
+  .work-portfolio-card-artist{min-height:2.4em}
+  .work-portfolio-card-credit{min-height:2.8em;margin:0}
   .work-portfolio-page .work-portfolio-platforms{margin-top:auto}
   .work-portfolio-controls{flex-wrap:wrap;gap:8px}
   .work-info-page,.work-tos-page,.work-portfolio-page,.work-orders-page{max-height:calc(100dvh - 32px);padding-top:56px;overflow-x:hidden;overflow-wrap:anywhere}
