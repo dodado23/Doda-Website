@@ -14,17 +14,8 @@
 <title>&#8203;</title>
 <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="home-booting home-model-booting demo-locked">
+<body class="home-booting home-model-booting">
 
-<div class="demo-password-gate" id="demo-password-gate">
-  <form class="demo-password-card" id="demo-password-form">
-    <h1><span>Under</span><span>Construction</span></h1>
-    <label for="demo-password-input">Enter the site password to continue</label>
-    <input id="demo-password-input" name="password" type="password" autocomplete="current-password" required />
-    <button type="submit">Enter</button>
-    <p class="demo-password-error" id="demo-password-error" aria-live="polite"></p>
-  </form>
-</div>
 <video id="background-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
   <source src="site-background.mp4" type="video/mp4" />
 </video>
@@ -301,6 +292,11 @@ document.querySelectorAll('#home-page-audio, #home-page-audio-secondary').forEac
           <div class="release-details">
             <h3>For You</h3>
             <div class="release-artists">w/ levi &amp; N33T</div>
+            <nav class="release-streaming" aria-label="Listen to For You">
+              <a href="https://open.spotify.com/artist/22uK3GrfLaqObCezHSJgoH?si=tV_A8ONISjKCm5PLIT5gDA" target="_blank" rel="noopener noreferrer" aria-label="Spotify" title="Spotify"><img src="spotify-logo-white.png" alt="" /></a>
+              <a href="https://music.apple.com/au/artist/doda/1555371971" target="_blank" rel="noopener noreferrer" aria-label="Apple Music" title="Apple Music"><img src="apple-music-logo-white.png" alt="" /></a>
+              <a href="https://soundcloud.com/dodado1" target="_blank" rel="noopener noreferrer" aria-label="SoundCloud" title="SoundCloud"><img src="soundcloud-logo-white.webp" alt="" /></a>
+            </nav>
           </div>
         </div>
       </div>
@@ -521,6 +517,5 @@ document.querySelectorAll('#home-page-audio, #home-page-audio-secondary').forEac
 <script src="portfolio.js"></script>
 <script src="site.js"></script>
 
-<script src="password-gate.js"></script>
 </body>
 </html>

@@ -1,7 +1,5 @@
   :root { --bg:#fff; }
 
-  body.demo-locked { background:#000 }
-  .demo-password-gate { position:fixed; z-index:1000; inset:0; display:grid; place-items:center; padding:24px; background:#000; color:#fff }
   .demo-password-card { width:min(390px,90vw); display:grid; justify-items:center; gap:16px; padding:34px 28px; border:1px solid rgba(255,255,255,.35); border-radius:18px; background:rgba(255,255,255,.06); text-align:center; box-shadow:0 20px 70px rgba(0,0,0,.38) }
   .demo-password-card h1 { position:static; left:auto; z-index:auto; width:100%; max-width:none; display:flex; flex-direction:column; align-items:center; margin:0; text-align:center; font-size:clamp(2rem,8vw,3.4rem); line-height:.95; letter-spacing:-.06em }
   .demo-password-card h1 span { display:block; width:100%; text-align:center }
@@ -9,7 +7,6 @@
   .demo-password-card input { width:100%; padding:13px 15px; border:1px solid rgba(255,255,255,.5); border-radius:10px; background:#fff; color:#111; font:inherit }
   .demo-password-card button { padding:11px 25px; border:1px solid #fff; border-radius:10px; background:#fff; color:#111; font:inherit; cursor:pointer }
   .demo-password-card button:hover { background:#ddd }
-  .demo-password-error { min-height:1.4em; margin:0; color:#ffb5b5; font-size:13px }
   * { box-sizing:border-box }
   html,body { margin:0; width:100%; height:100%; overflow:hidden; background:var(--bg); color:#111; font:14px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif; font-weight:400 }
   #background-video { position:fixed; inset:-20px; width:calc(100% + 40px); height:calc(100% + 40px); z-index:0; object-fit:cover; }
@@ -403,6 +400,33 @@ body.playground-screen .brand-logo{display:none}
 .playground-error{min-height:1em;margin:0}
 
 body.playground-screen .site-audio-toggle{display:none}
+/* Keep mobile panels within the visible viewport and allow text to wrap. */
+@media(max-width:650px){
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  .playground-page{padding:16px;overflow-y:auto}
+  .demo-password-card{width:min(390px,100%);min-width:0;padding:28px 20px}
+  .demo-password-card h1{font-size:clamp(1.8rem,8vw,3.4rem);overflow-wrap:anywhere}
+  .demo-password-card input,.guestform-password-form input,.guest-signup-form input,.guest-signup-form select,.guest-signup-form textarea,.orders-form input,.orders-form select,.orders-form textarea{font-size:16px;min-width:0;max-width:100%}
+  .releases-page{top:calc(112px + env(safe-area-inset-top,0px));height:calc(100dvh - 128px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));max-height:none;padding:0 4px 4px;transform:translate(-50%,16px)}
+  body.releases-screen .releases-page{transform:translate(-50%,0)}
+  .releases-page h2{margin-bottom:16px}
+  .release-toggle{display:grid;grid-template-columns:minmax(0,1fr) auto;height:auto;min-height:76px;padding:14px;gap:4px 12px}
+  .release-toggle .release-title,.release-toggle .release-artists{grid-column:1;min-width:0;white-space:normal;overflow-wrap:anywhere}
+  .release-toggle .release-disclosure{grid-column:2;grid-row:1/3;align-self:center}
+  body.white-screen .track-list{bottom:calc(14px + env(safe-area-inset-bottom,0px));max-height:46dvh}
+  .track-list .track-toggle{white-space:normal;overflow-wrap:anywhere;padding-right:32px}
+  .work-portfolio-grid{grid-auto-rows:1fr;scrollbar-gutter:auto}
+  .work-portfolio-card{height:auto;min-height:min-content}
+  .work-portfolio-card-info{padding:10px 8px}
+  .work-portfolio-card-info h2,.work-portfolio-card-artist,.work-portfolio-card-credit{overflow-wrap:anywhere}
+  .work-portfolio-card-credit{margin:0}
+  .work-portfolio-page .work-portfolio-platforms{margin-top:auto}
+  .work-portfolio-controls{flex-wrap:wrap;gap:8px}
+  .work-info-page,.work-tos-page,.work-portfolio-page,.work-orders-page{max-height:calc(100dvh - 32px);padding-top:56px;overflow-x:hidden;overflow-wrap:anywhere}
+  .work-header{max-height:calc(100dvh - 32px);overflow-y:auto;padding-block:12px}
+  .social-links,.for-you-streaming{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  .event-details{padding-left:0;overflow-wrap:anywhere}
+}
 .playground-controls{display:none;position:fixed;z-index:15;top:24px;right:24px;width:min(280px,calc(100vw - 48px));box-sizing:border-box;padding:20px;border:1px solid rgba(255,255,255,.35);border-radius:18px;background:rgba(16,16,16,.85);backdrop-filter:blur(12px);color:#fff;max-height:calc(100dvh - 48px);overflow:auto}
 body.playground-screen.playground-unlocked .playground-controls{display:grid;gap:16px}
 .playground-controls.is-collapsed{width:auto;padding:10px}

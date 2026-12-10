@@ -942,7 +942,7 @@ workLinksAudio.volume = homePageAudioVolume;
 function syncWorkLinksAudio() {
   const screens = document.body.classList;
   const active = screens.contains('work-screen') || screens.contains('socials-screen');
-  if (active && !screens.contains('demo-locked')) {
+  if (active) {
     if (workLinksAudio.paused) {
       workLinksAudio.play().catch(error => {
         if (error.name !== 'NotAllowedError' && error.name !== 'AbortError') {
@@ -979,7 +979,7 @@ function applyHomePageAudioMix(){
   homePageAudioDecks.forEach((audio,index)=>audio.volume=homePageAudioMasterVolume*homePageAudioMix[index]);
 }
 function isMainHomeScreen(){
-  return !['white-screen','socials-screen','work-screen','for-you-screen','events-screen','sidequest-guestform-screen','playground-screen','demo-locked'].some(screen=>document.body.classList.contains(screen));
+  return !['white-screen','socials-screen','work-screen','for-you-screen','events-screen','sidequest-guestform-screen','playground-screen'].some(screen=>document.body.classList.contains(screen));
 }
 const homeControlSections=[document.querySelector('.home-intro-row'),document.querySelector('.home-actions')];
 function syncHomeControlAvailability(){
@@ -1062,7 +1062,7 @@ function startHomePageAudioLoopMonitor(){
   },100);
 }
 function syncHomePageAudio(){
-  const eventsOpen = document.body.classList.contains('events-screen') && !document.body.classList.contains('demo-locked');
+  const eventsOpen = document.body.classList.contains('events-screen');
   const shouldPlay = isMainHomeScreen() || eventsOpen;
   if(shouldPlay===homePageAudioWanted&&(!shouldPlay||homePageAudioDecks.some(audio=>!audio.paused)||homePageAudioStarting))return;
   homePageAudioWanted=shouldPlay;
