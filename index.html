@@ -260,9 +260,11 @@ document.querySelectorAll('#home-page-audio, #home-page-audio-secondary').forEac
     </svg>
   </a>
 </nav>
-<section class="events-page" aria-label="Upcoming events">
+<section class="events-page" aria-label="Events">
   <h2>Events</h2>
-  <ol aria-label="Shows in date order">
+  <button class="past-events-toggle" type="button" aria-expanded="false" aria-controls="past-events">Past Events</button>
+  <div class="event-details-panel" id="past-events" aria-hidden="true" inert>
+  <ol aria-label="Past shows">
     <li>
       <div class="event-item">
         <button class="event-toggle" type="button" aria-expanded="false" aria-controls="sidequest-2-details"><span class="event-date">12/11</span><span class="event-name">Sidequest 2</span></button>
@@ -276,6 +278,7 @@ document.querySelectorAll('#home-page-audio, #home-page-audio-secondary').forEac
       </div>
     </li>
   </ol>
+  </div>
 </section>
 <img class="sidequest-poster" src="sidequest-2-poster.png" alt="Sidequest 2 event poster" />
 <section class="releases-page" aria-label="Past releases">

@@ -323,9 +323,22 @@ document.querySelectorAll('.event-toggle').forEach(toggle=>{
     if(toggle.getAttribute('aria-controls')==='sidequest-2-details')document.body.classList.toggle('sidequest-expanded',expanded);
   });
 });
+const pastEventsToggle=document.querySelector('.past-events-toggle');
+const pastEvents=document.getElementById('past-events');
+function setPastEventsOpen(open){
+  pastEventsToggle.setAttribute('aria-expanded',String(open));
+  pastEvents.setAttribute('aria-hidden',String(!open));
+  pastEvents.inert=!open;
+  if(!open)collapseShows(pastEvents);
+}
+pastEventsToggle.addEventListener('click',()=>setPastEventsOpen(pastEvents.inert));
 function collapseEventDetails(){
+  setPastEventsOpen(false);
+  collapseShows(document);
+}
+function collapseShows(container){
   document.body.classList.remove('sidequest-expanded');
-  document.querySelectorAll('.event-item.expanded').forEach(item=>{
+  container.querySelectorAll('.event-item.expanded').forEach(item=>{
     item.classList.remove('expanded');
     const toggle=item.querySelector('.event-toggle');
     const panel=document.getElementById(toggle.getAttribute('aria-controls'));
