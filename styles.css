@@ -352,9 +352,10 @@
     .brand-logo { width:min(92px,19vw) }
     body.white-screen .track-list { top:auto; right:14px; bottom:14px; left:14px; width:auto; max-height:42vh; overflow:auto; transform:none; padding:14px; border-radius:16px; background:rgba(255,255,255,.94); box-shadow:0 8px 32px rgba(0,0,0,.12) }
     body.white-screen .track-list h2 { font-size:1.35rem }
-    .social-links { right:0; bottom:12px; left:0; flex-direction:row; justify-content:center; flex-wrap:wrap; gap:8px; padding:0 12px }
+    .social-links { right:0; bottom:12px; left:0; display:grid; grid-template-columns:repeat(4,64px); justify-content:center; justify-items:center; align-items:center; gap:8px; padding:0 12px }
     .social-link { width:46px; height:46px }
-    .social-link[aria-label="Bandcamp"] { width:64px; height:40px }
+    .social-link[aria-label="Bandcamp"] { top:0; width:64px; height:46px }
+    .social-link:last-child { top:0 }
     .for-you-streaming { top:auto; right:0; bottom:12px; left:0; display:flex; justify-content:center; gap:14px; transform:translateY(12px) }
     body.for-you-screen .for-you-streaming { transform:translateY(0) }
     .events-page { top:48%; left:5vw; width:90vw; max-height:76vh; overflow:auto; padding:16px; border-radius:16px; background:rgba(0,0,0,.28); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px) }
