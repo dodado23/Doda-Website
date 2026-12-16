@@ -1,530 +1,1559 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="&#8203;" />
-<meta name="robots" content="nosnippet" />
-<meta property="og:title" content="&#8203;" />
-<meta property="og:description" content="&#8203;" />
-<meta property="og:image" content="https://dodamusic.com/logo-white.png" />
-<meta name="twitter:title" content="&#8203;" />
-<meta name="twitter:description" content="&#8203;" />
-<meta name="twitter:image" content="https://dodamusic.com/logo-white.png" />
-<link rel="icon" type="image/png" href="logo-white.png?v=3" />
-<title>&#8203;</title>
-<link rel="stylesheet" href="styles.css" />
-</head>
-<body class="home-booting home-model-booting">
-
-<video id="background-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
-  <source src="site-background.mp4" type="video/mp4" />
-</video>
-<video id="for-you-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
-  <source src="for-you-background.mp4" type="video/mp4" />
-</video>
-<video id="real-life-background" autoplay muted loop playsinline preload="auto" aria-hidden="true">
-  <source src="real-life-hover-background.mp4" type="video/mp4" />
-</video>
-<audio id="for-you-audio" loop preload="auto" aria-hidden="true">
-  <source src="for-you-teaser-audio.mp3" type="audio/mpeg" />
-</audio>
-<audio id="home-page-audio" autoplay preload="auto" aria-hidden="true">
-  <source src="home-page-audio.mp3?v=c824dfabb34e" type="audio/mpeg" />
-</audio>
-<audio id="home-page-audio-secondary" preload="auto" aria-hidden="true">
-  <source src="home-page-audio.mp3?v=c824dfabb34e" type="audio/mpeg" />
-</audio>
-<script>
-document.querySelectorAll('#home-page-audio, #home-page-audio-secondary').forEach(audio=>{audio.volume=0;});
-</script>
-<audio id="for-you-track-audio" preload="auto" aria-hidden="true">
-  <source src="for-you-song-v2.mp3" type="audio/mpeg" />
-</audio>
-<audio id="real-life-track-audio" preload="auto" aria-hidden="true">
-  <source src="real-life-track-audio.mp3" type="audio/mpeg" />
-</audio>
-<audio id="work-links-audio" src="work-links-background.mp3" loop preload="none" aria-hidden="true"></audio>
-<audio id="ep-rumble" src="ep-bass-rumble.mp3" preload="auto" aria-hidden="true"></audio>
-<audio id="home-button-audio" preload="auto" aria-hidden="true">
-  <source src="home-screen-button.mp3" type="audio/mpeg" />
-</audio>
-<audio id="interface-click-audio" preload="auto" aria-hidden="true">
-  <source src="interface-click-2x-faded.mp3" type="audio/mpeg" />
-</audio>
-<div class="for-you-page-background" aria-hidden="true"></div>
-<h2 class="for-you-title">For You</h2>
-<p class="for-you-subtitle">W/ levi &amp; N33T</p>
-<section class="work-header" aria-label="Doda Work">
-  <div class="work-brandline"><img src="logo-black.png" alt="" /><h2>Doda</h2></div>
-  <p class="work-tagline">Music Mixing, Mastering, Dolby Atmos, Song Production</p>
-  <nav class="work-nav" aria-label="Work links">
-    <button class="work-info-button" type="button">Info</button>
-    <button class="work-portfolio-button" type="button">Portfolio</button>
-    <button class="work-tos-button" type="button">TOS</button>
-    <a href="mailto:mgmt@dodamusic.com">Contact</a>
-    <button class="work-orders-button" type="button">Orders</button>
-  </nav>
-</section>
-<section class="work-info-page" aria-label="Service information" aria-hidden="true">
-  <button class="work-panel-back" type="button" aria-label="Close tab">← Back</button>
-  <h1>Details of Available Services</h1>
-  <p><strong>All prices in USD.</strong></p>
-  <h2>Song Mastering — $150</h2>
-  <ul><li>Hybrid analogue and digital mastering chain</li><li>Final master delivered in 48 kHz, 32-bit WAV</li><li>Lead time up to 1 week</li></ul>
-  <h2>Song Mixing — $300</h2>
-  <ul><li>Full mix using a hybrid analogue and digital chain</li><li>Any stems accepted, including vocals and instruments</li><li>Lead time up to 1 week</li></ul>
-  <h2>Mix &amp; Master Bundle — $350</h2>
-  <ul><li>Complete mix and master with full deliverables</li><li>Ideal for release-ready tracks</li><li>Lead time up to 1 week</li></ul>
-  <h2>Atmos Mixing &amp; Master — Coming Soon</h2>
-  <ul><li>Dolby Atmos workflow with spatial mixing suite</li><li>Multi-format exports: ADM, stereo fold-down, and binaural</li></ul>
-   <h2>Song Production - Contact For Pricing and Orders</h2>
-    <ul><li>Full Song Instrumental Writing and Production</li><li>Vocal Engineering Optional</li><li>Mixing/Mastering Optional</li></ul>
-  <h1>Commission Requirements</h1>
-  <h2>Mastering Commissions</h2>
-  <ul><li>Rendered mixdown or mixed stems; 48 kHz, 32-bit WAV preferred</li><li>Email address and contact information</li><li>Reference tracks</li><li>Requested deliverables; default is 48 kHz, 32-bit WAV</li></ul>
-  <h2>Mixing Commissions</h2>
-  <ul><li>Full rendered stems; 48 kHz, 32-bit WAV preferred</li><li>Email address and contact information</li><li>Reference tracks</li><li>Requested deliverables; default is 48 kHz, 32-bit WAV</li></ul>
-  <h2>Mixing &amp; Mastering Commissions</h2>
-  <ul><li>Full rendered stems; 48 kHz, 32-bit WAV preferred</li><li>Email address and contact information</li><li>Reference tracks</li><li>Requested deliverables; default is 48 kHz, 32-bit WAV</li></ul>
-  <h2>Dolby Atmos Mix &amp; Master</h2>
-  <ul><li>Fully rendered stems, including dry versions of vocals and tracks with reverb; 48 kHz, 32-bit WAV preferred</li><li>Email address and contact information</li><li>Reference tracks</li><li>Requested deliverables; default is 48 kHz, 32-bit WAV</li></ul>
-    <h2>Song Production</h2>
-    <ul><li>Contact for discussion about details</li></ul>
-  <h1>Equipment</h1>
-  <h2>Mixing &amp; Mastering Equipment</h2>
-  <ul><li>Monitoring: Genelec 8040B ×2 + Genelec 7050C</li><li>Calibration: Sonarworks</li><li>Headphones: DT 1990 Pro</li><li>Conversion: Universal Audio Apollo x6, Apollo 8, Apollo Twin X</li><li>Mastering compression: Elysia Xpressor</li><li>Mastering saturator: Singular Audio Tubedrve</li><li>Bus compressor: Warm Audio BUS-COMP</li><li>Microphone preamp: Warm Audio WA73</li></ul>
-  <h2>Mixing &amp; Mastering Software</h2>
-  <ul><li>DAW: Ableton Live 12</li><li>iZotope RX 11</li><li>FabFilter Plugin Suite</li><li>oeksound Spiff, Soothe, Bloom</li><li>Cradle: The God Particle, The Spirit</li><li>Sonnox: Oxford Inflator, Oxford Dynamics, Oxford Envolution, Oxford Repair Bundle</li><li>Soundtoys Plugin Suite</li><li>Goodhertz Plugin Suite</li><li>Kilohearts Plugin Suite</li><li>Sonible Plugin Suite</li><li>Celemony Melodyne</li><li>Dolby Atmos Renderer</li></ul>
-</section>
-<section class="work-tos-page" aria-label="Terms of Service" aria-hidden="true">
-  <button class="work-panel-back" type="button" aria-label="Close tab">← Back</button>
-  <header class="work-tos-brand"><img src="logo-black.png" alt="" /><h1>Doda</h1></header>
-  <h1>Terms of Service</h1>
-  <p><strong>Effective Date: 22/07/2025</strong><br /><strong>Last Updated: 22/07/2025</strong></p>
-  <h2>1. Services Offered</h2>
-  <p>We provide professional audio post-production services, including:</p>
-  <ul><li>Music Mixing</li><li>Music Mastering</li><li>Music Mixing + Mastering</li><li>Dolby Atmos Mixing + Mastering</li></ul>
-  <p>All services are delivered digitally and customized to each client’s creative needs and technical requirements.</p>
-  <h2>2. Payment Terms</h2>
-  <ul><li>Full payment must be made before work begins, unless otherwise agreed in writing (for example, Gumroad 50% deposits).</li><li>Prices are listed in USD and may vary based on project scope.</li><li>Payments are accepted through PayPal. Alternative arrangements can be discussed.</li><li>All sales are final unless otherwise stated.</li></ul>
-  <h2>3. Turnaround Time</h2>
-  <ul><li>Typical delivery is within 7 business days after receiving all necessary files and payment.</li><li>Rush services may be available for an additional fee.</li><li>We are not responsible for delays caused by incomplete or incorrect client submissions.</li></ul>
-  <h2>4. Revisions</h2>
-  <ul><li>All packages include 5 rounds of minor revisions, such as volume changes and EQ tweaks.</li><li>Additional revisions may incur extra charges.</li><li>Major changes, such as replacing stems, arrangement changes, or new mixes, are considered a new project and billed accordingly.</li></ul>
-  <h2>5. File Delivery &amp; Backup</h2>
-  <ul><li>Final masters and mixdowns will be delivered in the client’s requested format. Otherwise, the default is 48 kHz, 32-bit WAV. Dolby Atmos mixes are delivered in ADM or other approved formats as discussed.</li><li>You are responsible for downloading and backing up your files upon delivery.</li><li>Deliverables will remain uploaded for at least 30 days. After that, recovery may not be possible.</li></ul>
-  <h2>6. Client Responsibilities</h2>
-  <ul><li>You agree to provide high-quality, properly labeled audio files.</li><li>You confirm that you have the legal right to use and distribute all audio submitted for mixing or mastering.</li></ul>
-  <h2>7. Intellectual Property</h2>
-  <ul><li>You retain full ownership of your original audio content.</li><li>Payment in full is required before you may distribute or monetize the final masters.</li></ul>
-  <h2>8. Cancellation &amp; Refund Policy</h2>
-  <ul><li>You may cancel a project before work begins for a full refund.</li><li>If we cannot complete your project, a partial or full refund may be issued depending on the progress made.</li></ul>
-  <h2>9. Limitation of Liability</h2>
-  <ul><li>We strive to provide high-quality professional services, but are not liable for damages resulting from use or inability to use the delivered material.</li><li>Our total liability will not exceed the amount paid for the specific service in question.</li></ul>
-  <h2>10. Changes to These Terms</h2>
-  <p>We reserve the right to modify these Terms at any time. Updates will be posted on this page with the effective date. Continued use of the Services after changes constitutes acceptance.</p>
-  <h2>11. Contact</h2>
-  <p>For questions or concerns, contact:</p>
-  <p><strong>Email: mgmt@dodamusic.com</strong></p>
-</section>
-<section class="work-portfolio-page" aria-label="Portfolio" aria-hidden="true">
-  <button class="work-panel-back" type="button" aria-label="Close tab">← Back</button>
-  <h1>Portfolio</h1>
-  <div class="work-portfolio-controls">
-    <label for="work-portfolio-credit-filter">Filter by role</label>
-    <select id="work-portfolio-credit-filter">
-      <option value="all">All credits</option>
-      <option value="mix">Mix</option>
-      <option value="master">Master</option>
-      <option value="production">Production</option>
-    </select>
-  </div>
-  <template id="portfolio-card-template">
-    <article class="work-portfolio-card">
-      <img class="work-portfolio-card-art" alt="" loading="lazy" decoding="async" />
-      <div class="work-portfolio-card-info">
-        <h2></h2>
-        <p class="work-portfolio-card-artist"></p>
-        <p class="work-portfolio-card-credit"></p>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Link preview metadata -->
+    <meta name="description" content="&#8203;" />
+    <meta name="robots" content="nosnippet" />
+    <meta property="og:title" content="&#8203;" />
+    <meta property="og:description" content="&#8203;" />
+    <meta property="og:image" content="https://dodamusic.com/logo-white.png" />
+    <meta name="twitter:title" content="&#8203;" />
+    <meta name="twitter:description" content="&#8203;" />
+    <meta name="twitter:image" content="https://dodamusic.com/logo-white.png" />
+    <link rel="icon" type="image/png" href="logo-white.png?v=3" />
+    <title>&#8203;</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="home-booting home-model-booting">
+    <!-- Background media and audio -->
+    <video
+      id="background-video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      aria-hidden="true"
+    >
+      <source src="site-background.mp4" type="video/mp4" />
+    </video>
+    <video
+      id="for-you-video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      aria-hidden="true"
+    >
+      <source src="for-you-background.mp4" type="video/mp4" />
+    </video>
+    <video
+      id="real-life-background"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      aria-hidden="true"
+    >
+      <source src="real-life-hover-background.mp4" type="video/mp4" />
+    </video>
+    <audio id="for-you-audio" loop preload="auto" aria-hidden="true">
+      <source src="for-you-teaser-audio.mp3" type="audio/mpeg" />
+    </audio>
+    <audio id="home-page-audio" autoplay preload="auto" aria-hidden="true">
+      <source src="home-page-audio.mp3?v=c824dfabb34e" type="audio/mpeg" />
+    </audio>
+    <audio id="home-page-audio-secondary" preload="auto" aria-hidden="true">
+      <source src="home-page-audio.mp3?v=c824dfabb34e" type="audio/mpeg" />
+    </audio>
+    <script>
+      document
+        .querySelectorAll("#home-page-audio, #home-page-audio-secondary")
+        .forEach((audio) => {
+          audio.volume = 0;
+        });
+    </script>
+    <audio id="for-you-track-audio" preload="auto" aria-hidden="true">
+      <source src="for-you-song-v2.mp3" type="audio/mpeg" />
+    </audio>
+    <audio id="real-life-track-audio" preload="auto" aria-hidden="true">
+      <source src="real-life-track-audio.mp3" type="audio/mpeg" />
+    </audio>
+    <audio
+      id="work-links-audio"
+      src="work-links-background.mp3"
+      loop
+      preload="none"
+      aria-hidden="true"
+    ></audio>
+    <audio
+      id="ep-rumble"
+      src="ep-bass-rumble.mp3"
+      preload="auto"
+      aria-hidden="true"
+    ></audio>
+    <audio id="home-button-audio" preload="auto" aria-hidden="true">
+      <source src="home-screen-button.mp3" type="audio/mpeg" />
+    </audio>
+    <audio id="interface-click-audio" preload="auto" aria-hidden="true">
+      <source src="interface-click-2x-faded.mp3" type="audio/mpeg" />
+    </audio>
+    <div class="for-you-page-background" aria-hidden="true"></div>
+    <h2 class="for-you-title">For You</h2>
+    <p class="for-you-subtitle">W/ levi &amp; N33T</p>
+    <!-- Work navigation and panels -->
+    <section class="work-header" aria-label="Doda Work">
+      <div class="work-brandline">
+        <img src="logo-black.png" alt="" />
+        <h2>Doda</h2>
       </div>
-      <div class="work-portfolio-platforms" role="group">
-        <a target="_blank" rel="noopener noreferrer"><img src="spotify-logo-white.png" alt="" />Spotify</a>
-        <a target="_blank" rel="noopener noreferrer"><img src="apple-music-logo-white.png" alt="" />Apple Music</a>
-      </div>
-    </article>
-  </template>
-  <div class="work-portfolio-grid" aria-label="Selected songs"></div>
-</section>
-<section class="work-orders-page" aria-label="Commission order form" aria-hidden="true">
-  <button class="work-panel-back" type="button" aria-label="Close tab">← Back</button>
-  <h1>Commission Form</h1>
-  <form class="orders-form" id="orders-form" novalidate>
-    <label>Email address *<input type="email" name="email" autocomplete="email" required /></label>
-    <fieldset><legend>Preferred Method of contact *</legend>
-      <label><input type="radio" name="contactMethod" value="Discord" required />Discord</label>
-      <label><input type="radio" name="contactMethod" value="Twitter" />Twitter</label>
-      <label><input type="radio" name="contactMethod" value="Email" />Email</label>
-    </fieldset>
-    <label>Username / Address for chosen Method *<input type="text" name="contactAddress" required /></label>
-    <fieldset><legend>Commission Type *</legend>
-      <label><input type="radio" name="commissionType" value="Song Mastering" required />Song Mastering</label>
-      <label><input type="radio" name="commissionType" value="Album / EP Mastering" />Album / EP Mastering</label>
-      <label><input type="radio" name="commissionType" value="Mixing + Mastering" />Mixing + Mastering</label>
-    </fieldset>
-    <section class="orders-section" data-commission-section="Song Mastering" hidden>
-      <h2>File Submission — Song Mastering</h2>
-      <p class="orders-instructions">All tracks must be in WAV 24-bit format. Upload your files to <a href="https://wetransfer.com/" target="_blank" rel="noopener noreferrer">WeTransfer</a>, then paste the download link below.</p>
-      <label>Download Link *<input type="text" name="songDownloadLink" /></label>
-      <label>Short description of the mastering required (e.g. loud, distorted, clean) *<input type="text" name="songMasteringDescription" /></label>
+      <p class="work-tagline">
+        Music Mixing, Mastering, Dolby Atmos, Song Production
+      </p>
+      <nav class="work-nav" aria-label="Work links">
+        <button class="work-info-button" type="button">Info</button>
+        <button class="work-portfolio-button" type="button">Portfolio</button>
+        <button class="work-tos-button" type="button">TOS</button>
+        <a href="mailto:mgmt@dodamusic.com">Contact</a>
+        <button class="work-orders-button" type="button">Orders</button>
+      </nav>
     </section>
-    <section class="orders-section" data-commission-section="Album / EP Mastering" hidden>
-      <h2>File Submission — Album / EP Mastering</h2>
-      <p class="orders-instructions">All tracks must be in WAV 24-bit format. Upload your files to <a href="https://wetransfer.com/" target="_blank" rel="noopener noreferrer">WeTransfer</a>, then paste the download link below.</p>
-      <label>Download Link *<input type="text" name="albumDownloadLink" /></label>
-      <label>Short description of the mastering required (e.g. loud, distorted, clean) *<input type="text" name="albumMasteringDescription" /></label>
+    <section
+      class="work-info-page"
+      aria-label="Service information"
+      aria-hidden="true"
+    >
+      <button class="work-panel-back" type="button" aria-label="Close tab">
+        ← Back
+      </button>
+      <h1>Details of Available Services</h1>
+      <p><strong>All prices in USD.</strong></p>
+      <h2>Song Mastering — $150</h2>
+      <ul>
+        <li>Hybrid analogue and digital mastering chain</li>
+        <li>Final master delivered in 48 kHz, 32-bit WAV</li>
+        <li>Lead time up to 1 week</li>
+      </ul>
+      <h2>Song Mixing — $300</h2>
+      <ul>
+        <li>Full mix using a hybrid analogue and digital chain</li>
+        <li>Any stems accepted, including vocals and instruments</li>
+        <li>Lead time up to 1 week</li>
+      </ul>
+      <h2>Mix &amp; Master Bundle — $350</h2>
+      <ul>
+        <li>Complete mix and master with full deliverables</li>
+        <li>Ideal for release-ready tracks</li>
+        <li>Lead time up to 1 week</li>
+      </ul>
+      <h2>Atmos Mixing &amp; Master — Coming Soon</h2>
+      <ul>
+        <li>Dolby Atmos workflow with spatial mixing suite</li>
+        <li>Multi-format exports: ADM, stereo fold-down, and binaural</li>
+      </ul>
+      <h2>Song Production - Contact For Pricing and Orders</h2>
+      <ul>
+        <li>Full Song Instrumental Writing and Production</li>
+        <li>Vocal Engineering Optional</li>
+        <li>Mixing/Mastering Optional</li>
+      </ul>
+      <h1>Commission Requirements</h1>
+      <h2>Mastering Commissions</h2>
+      <ul>
+        <li>Rendered mixdown or mixed stems; 48 kHz, 32-bit WAV preferred</li>
+        <li>Email address and contact information</li>
+        <li>Reference tracks</li>
+        <li>Requested deliverables; default is 48 kHz, 32-bit WAV</li>
+      </ul>
+      <h2>Mixing Commissions</h2>
+      <ul>
+        <li>Full rendered stems; 48 kHz, 32-bit WAV preferred</li>
+        <li>Email address and contact information</li>
+        <li>Reference tracks</li>
+        <li>Requested deliverables; default is 48 kHz, 32-bit WAV</li>
+      </ul>
+      <h2>Mixing &amp; Mastering Commissions</h2>
+      <ul>
+        <li>Full rendered stems; 48 kHz, 32-bit WAV preferred</li>
+        <li>Email address and contact information</li>
+        <li>Reference tracks</li>
+        <li>Requested deliverables; default is 48 kHz, 32-bit WAV</li>
+      </ul>
+      <h2>Dolby Atmos Mix &amp; Master</h2>
+      <ul>
+        <li>
+          Fully rendered stems, including dry versions of vocals and tracks with
+          reverb; 48 kHz, 32-bit WAV preferred
+        </li>
+        <li>Email address and contact information</li>
+        <li>Reference tracks</li>
+        <li>Requested deliverables; default is 48 kHz, 32-bit WAV</li>
+      </ul>
+      <h2>Song Production</h2>
+      <ul>
+        <li>Contact for discussion about details</li>
+      </ul>
+      <h1>Equipment</h1>
+      <h2>Mixing &amp; Mastering Equipment</h2>
+      <ul>
+        <li>Monitoring: Genelec 8040B ×2 + Genelec 7050C</li>
+        <li>Calibration: Sonarworks</li>
+        <li>Headphones: DT 1990 Pro</li>
+        <li>Conversion: Universal Audio Apollo x6, Apollo 8, Apollo Twin X</li>
+        <li>Mastering compression: Elysia Xpressor</li>
+        <li>Mastering saturator: Singular Audio Tubedrve</li>
+        <li>Bus compressor: Warm Audio BUS-COMP</li>
+        <li>Microphone preamp: Warm Audio WA73</li>
+      </ul>
+      <h2>Mixing &amp; Mastering Software</h2>
+      <ul>
+        <li>DAW: Ableton Live 12</li>
+        <li>iZotope RX 11</li>
+        <li>FabFilter Plugin Suite</li>
+        <li>oeksound Spiff, Soothe, Bloom</li>
+        <li>Cradle: The God Particle, The Spirit</li>
+        <li>
+          Sonnox: Oxford Inflator, Oxford Dynamics, Oxford Envolution, Oxford
+          Repair Bundle
+        </li>
+        <li>Soundtoys Plugin Suite</li>
+        <li>Goodhertz Plugin Suite</li>
+        <li>Kilohearts Plugin Suite</li>
+        <li>Sonible Plugin Suite</li>
+        <li>Celemony Melodyne</li>
+        <li>Dolby Atmos Renderer</li>
+      </ul>
     </section>
-    <section class="orders-section" data-commission-section="Mixing + Mastering" hidden>
-      <h2>File Submission — Mix + Mastering</h2>
-      <p class="orders-instructions">All tracks must be in WAV 24-bit format. Upload your files to <a href="https://wetransfer.com/" target="_blank" rel="noopener noreferrer">WeTransfer</a>, then paste the download link below.</p>
-      <label>Download Link *<input type="text" name="mixMasterDownloadLink" /></label>
-      <label>Short description of the mastering required (e.g. loud, distorted, clean) *<input type="text" name="mixMasterDescription" /></label>
+    <section
+      class="work-tos-page"
+      aria-label="Terms of Service"
+      aria-hidden="true"
+    >
+      <button class="work-panel-back" type="button" aria-label="Close tab">
+        ← Back
+      </button>
+      <header class="work-tos-brand">
+        <img src="logo-black.png" alt="" />
+        <h1>Doda</h1>
+      </header>
+      <h1>Terms of Service</h1>
+      <p>
+        <strong>Effective Date: 22/07/2025</strong><br /><strong
+          >Last Updated: 22/07/2025</strong
+        >
+      </p>
+      <h2>1. Services Offered</h2>
+      <p>We provide professional audio post-production services, including:</p>
+      <ul>
+        <li>Music Mixing</li>
+        <li>Music Mastering</li>
+        <li>Music Mixing + Mastering</li>
+        <li>Dolby Atmos Mixing + Mastering</li>
+      </ul>
+      <p>
+        All services are delivered digitally and customized to each client’s
+        creative needs and technical requirements.
+      </p>
+      <h2>2. Payment Terms</h2>
+      <ul>
+        <li>
+          Full payment must be made before work begins, unless otherwise agreed
+          in writing (for example, Gumroad 50% deposits).
+        </li>
+        <li>Prices are listed in USD and may vary based on project scope.</li>
+        <li>
+          Payments are accepted through PayPal. Alternative arrangements can be
+          discussed.
+        </li>
+        <li>All sales are final unless otherwise stated.</li>
+      </ul>
+      <h2>3. Turnaround Time</h2>
+      <ul>
+        <li>
+          Typical delivery is within 7 business days after receiving all
+          necessary files and payment.
+        </li>
+        <li>Rush services may be available for an additional fee.</li>
+        <li>
+          We are not responsible for delays caused by incomplete or incorrect
+          client submissions.
+        </li>
+      </ul>
+      <h2>4. Revisions</h2>
+      <ul>
+        <li>
+          All packages include 5 rounds of minor revisions, such as volume
+          changes and EQ tweaks.
+        </li>
+        <li>Additional revisions may incur extra charges.</li>
+        <li>
+          Major changes, such as replacing stems, arrangement changes, or new
+          mixes, are considered a new project and billed accordingly.
+        </li>
+      </ul>
+      <h2>5. File Delivery &amp; Backup</h2>
+      <ul>
+        <li>
+          Final masters and mixdowns will be delivered in the client’s requested
+          format. Otherwise, the default is 48 kHz, 32-bit WAV. Dolby Atmos
+          mixes are delivered in ADM or other approved formats as discussed.
+        </li>
+        <li>
+          You are responsible for downloading and backing up your files upon
+          delivery.
+        </li>
+        <li>
+          Deliverables will remain uploaded for at least 30 days. After that,
+          recovery may not be possible.
+        </li>
+      </ul>
+      <h2>6. Client Responsibilities</h2>
+      <ul>
+        <li>
+          You agree to provide high-quality, properly labeled audio files.
+        </li>
+        <li>
+          You confirm that you have the legal right to use and distribute all
+          audio submitted for mixing or mastering.
+        </li>
+      </ul>
+      <h2>7. Intellectual Property</h2>
+      <ul>
+        <li>You retain full ownership of your original audio content.</li>
+        <li>
+          Payment in full is required before you may distribute or monetize the
+          final masters.
+        </li>
+      </ul>
+      <h2>8. Cancellation &amp; Refund Policy</h2>
+      <ul>
+        <li>You may cancel a project before work begins for a full refund.</li>
+        <li>
+          If we cannot complete your project, a partial or full refund may be
+          issued depending on the progress made.
+        </li>
+      </ul>
+      <h2>9. Limitation of Liability</h2>
+      <ul>
+        <li>
+          We strive to provide high-quality professional services, but are not
+          liable for damages resulting from use or inability to use the
+          delivered material.
+        </li>
+        <li>
+          Our total liability will not exceed the amount paid for the specific
+          service in question.
+        </li>
+      </ul>
+      <h2>10. Changes to These Terms</h2>
+      <p>
+        We reserve the right to modify these Terms at any time. Updates will be
+        posted on this page with the effective date. Continued use of the
+        Services after changes constitutes acceptance.
+      </p>
+      <h2>11. Contact</h2>
+      <p>For questions or concerns, contact:</p>
+      <p><strong>Email: mgmt@dodamusic.com</strong></p>
     </section>
-    <input name="requestId" type="hidden" value="" />
-    <button type="submit">Submit commission</button>
-    <p class="orders-form-status" id="orders-form-status" aria-live="polite"></p>
-  </form>
-  <iframe name="orders-response-frame" title="Commission form response" style="display:none"></iframe>
-</section>
-<div class="model-copy-stage">
-<canvas id="scene" aria-hidden="true"></canvas>
-<main class="copy"><h1>Doda</h1>
-<div class="home-intro-row"><p>"For You" Out Now</p><button class="test-button home-for-you-button" type="button"><span>For You</span></button></div>
-<p>The 2nd Single, Featuring levi & N33T</p>
-<div class="home-actions">
-  <button class="test-button ep-button" type="button">EP</button>
-  <button class="test-button releases-button" type="button">Releases</button>
-  <button class="test-button events-button" type="button">Events</button>
-  <button class="test-button work-button" type="button">Work</button>
-  <button class="test-button socials-button" type="button">Links</button>
-</div>
-</main>
-</div>
-<nav class="for-you-streaming" aria-label="Listen to For You">
-  <a href="https://open.spotify.com/artist/22uK3GrfLaqObCezHSJgoH?si=tV_A8ONISjKCm5PLIT5gDA" target="_blank" rel="noopener noreferrer" aria-label="Listen on Spotify" title="Spotify"><img src="spotify-logo-white.png" alt="" /></a>
-  <a href="https://music.apple.com/au/artist/doda/1555371971" target="_blank" rel="noopener noreferrer" aria-label="Listen on Apple Music" title="Apple Music"><img src="apple-music-logo-white.png" alt="" /></a>
-  <a href="https://soundcloud.com/dodado1" target="_blank" rel="noopener noreferrer" aria-label="Listen on SoundCloud" title="SoundCloud"><img src="soundcloud-logo-white.webp" alt="" /></a>
-  <a href="https://doda1.bandcamp.com/track/for-you-w-n33t-levi" target="_blank" rel="noopener noreferrer" aria-label="Listen on Bandcamp" title="Bandcamp"><img src="bandcamp-logo-white.png" alt="" /></a>
-</nav>
-<img class="for-you-artwork" src="for-you-song-artwork.png" alt="For You song artwork" />
-<div class="brand-logo" role="img" aria-label="Doda logo">
-  <img class="logo-light" src="logo-black.png" alt="" />
-  <img class="logo-dark" src="logo-black.png" alt="" />
-</div>
-<button class="site-audio-toggle" type="button" aria-label="Mute site audio" aria-pressed="false" title="Mute site audio">
-  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path d="M3 9v6h4l5 4V5L7 9H3Z" fill="currentColor"/>
-    <path class="sound-wave" d="M15 9a4 4 0 0 1 0 6m2-9a7 7 0 0 1 0 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-    <path class="mute-mark" d="m15 9 6 6m0-6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-  </svg>
-</button>
-<nav class="track-list" aria-label="Track List" inert>
-  <h2>Track List</h2>
-  <button type="button" aria-label="Sangatsu Collab"><span class="obfuscated-track" data-original-label="Sangatsu Collab" aria-hidden="true">Sangatsu Collab</span></button>
-  <div class="track-entry">
-    <button class="track-toggle real-life-toggle" type="button" aria-expanded="false" aria-controls="real-life-streaming-links">Real Life w/ N33T &amp; guck</button>
-    <div class="track-links" id="real-life-streaming-links" aria-hidden="true" inert>
-      <a href="https://open.spotify.com/track/4VWnJkKIpMoBRtfGRMbAx6?si=950ab15ce5264fe2" target="_blank" rel="noopener noreferrer" aria-label="Spotify" title="Spotify"><img src="spotify-logo-white.png" alt="" /></a>
-      <a href="https://music.apple.com/au/album/real-life-single/6811575845" target="_blank" rel="noopener noreferrer" aria-label="Apple Music" title="Apple Music"><img src="apple-music-logo-white.png" alt="" /></a>
-      <a href="https://soundcloud.com/dodado1/reallife" target="_blank" rel="noopener noreferrer" aria-label="SoundCloud" title="SoundCloud"><img src="soundcloud-logo-white.webp" alt="" /></a>
-    </div>
-  </div>
-  <button type="button" aria-label="Pointcloud"><span class="obfuscated-track" data-original-label="Pointcloud" aria-hidden="true">Pointcloud</span></button>
-  <button type="button" aria-label="Combine"><span class="obfuscated-track" data-original-label="Combine" aria-hidden="true">Combine</span></button>
-  <button type="button" aria-label="Natsukashi"><span class="obfuscated-track" data-original-label="Natsukashi" aria-hidden="true">Natsukashi</span></button>
-  <div class="track-entry for-you-track-entry">
-    <button class="track-toggle for-you-button" type="button" aria-expanded="false" aria-controls="for-you-streaming-links">For You w/ levi &amp; N33T</button>
-    <div class="track-links" id="for-you-streaming-links" aria-hidden="true" inert>
-      <button type="button" aria-label="Spotify" title="Spotify"><img src="spotify-logo-white.png" alt="" /></button>
-      <button type="button" aria-label="Apple Music" title="Apple Music"><img src="apple-music-logo-white.png" alt="" /></button>
-      <button type="button" aria-label="SoundCloud" title="SoundCloud"><img src="soundcloud-logo-white.webp" alt="" /></button>
-    </div>
-  </div>
-</nav>
-<nav class="social-links" aria-label="Social links">
-  <a class="social-link" href="https://x.com/dodado23" target="_blank" rel="noopener noreferrer" aria-label="X"><img src="x-logo-white.png" alt="" /></a>
-  <a class="social-link" href="https://www.instagram.com/anto.chg/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="instagram-logo-white.png" alt="" /></a>
-  <a class="social-link" href="https://open.spotify.com/artist/22uK3GrfLaqObCezHSJgoH?si=tV_A8ONISjKCm5PLIT5gDA" target="_blank" rel="noopener noreferrer" aria-label="Spotify"><img src="spotify-logo-white.png" alt="" /></a>
-  <a class="social-link" href="https://music.apple.com/au/artist/doda/1555371971" target="_blank" rel="noopener noreferrer" aria-label="Apple Music"><img src="apple-music-logo-white.png" alt="" /></a>
-  <a class="social-link" href="https://soundcloud.com/dodado1" target="_blank" rel="noopener noreferrer" aria-label="SoundCloud"><img src="soundcloud-logo-white.webp" alt="" /></a>
-  <a class="social-link" href="https://doda1.bandcamp.com/" target="_blank" rel="noopener noreferrer" aria-label="Bandcamp"><img src="bandcamp-logo-white.png" alt="" /></a>
-  <a class="social-link" href="https://www.patreon.com/c/DodaMusic" target="_blank" rel="noopener noreferrer" aria-label="Patreon"><img src="patreon-logo-white.png" alt="" /></a>
-  <a class="social-link" href="mailto:mgmt@dodamusic.com" aria-label="Email mgmt@dodamusic.com">
-    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M7 14h50v36H7zM8 16l24 21 24-21M8 49l18-17m30 17L38 32" stroke="white" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter"/>
-    </svg>
-  </a>
-</nav>
-<section class="events-page" aria-label="Events">
-  <h2>Events</h2>
-  <button class="past-events-toggle" type="button" aria-expanded="false" aria-controls="past-events">Past Events</button>
-  <div class="event-details-panel" id="past-events" aria-hidden="true" inert>
-  <ol aria-label="Past shows">
-    <li>
-      <div class="event-item">
-        <button class="event-toggle" type="button" aria-expanded="false" aria-controls="sidequest-2-details"><span class="event-date">12/11</span><span class="event-name">Sidequest 2</span></button>
-        <div class="event-details-panel" id="sidequest-2-details" aria-hidden="true" inert>
-          <div class="event-details">
-            <span class="event-time">16:45 - 22:00</span>
-            <a href="https://www.google.com/maps/place/PUBLIC+PUBLIC/@35.6575724,139.6960243,17z/data=!3m1!4b1!4m6!3m5!1s0x60188b00343dc22b:0x19b531580e4d153c!8m2!3d35.6575681!4d139.6986046!16s%2Fg%2F11nbqpl9bn?entry=ttu&amp;g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">📍 PUBLIC PUBLIC Shibuya</a>
-            <a class="event-ticket" href="https://dodamusic.zaiko.io/e/sidequest-2-shibuya" target="_blank" rel="noopener noreferrer">Tickets</a>
-          </div>
-        </div>
-      </div>
-    </li>
-  </ol>
-  </div>
-</section>
-<img class="sidequest-poster" src="sidequest-2-poster.png" alt="Sidequest 2 event poster" />
-<section class="releases-page" aria-label="Past releases">
-  <h2>Releases</h2>
-  <ol class="release-list" aria-label="Releases, newest first">
-    <li class="release-card" data-release="for-you">
-      <button class="release-toggle" type="button" aria-expanded="false" aria-controls="for-you-details" style="--release-artwork:url('for-you-song-artwork.png')">
-        <span class="release-title">For You</span>
-        <span class="release-artists">w/ levi &amp; N33T</span>
-        <span class="release-disclosure" aria-hidden="true">+</span>
+    <section
+      class="work-portfolio-page"
+      aria-label="Portfolio"
+      aria-hidden="true"
+    >
+      <button class="work-panel-back" type="button" aria-label="Close tab">
+        ← Back
       </button>
-      <div class="release-panel" id="for-you-details" aria-hidden="true" inert>
-        <div class="release-panel-inner">
-          <img class="release-artwork" src="for-you-song-artwork.png" alt="For You cover artwork" />
-          <div class="release-details">
-            <h3>For You</h3>
-            <div class="release-artists">w/ levi &amp; N33T</div>
-            <nav class="release-streaming" aria-label="Listen to For You">
-              <a href="https://open.spotify.com/artist/22uK3GrfLaqObCezHSJgoH?si=tV_A8ONISjKCm5PLIT5gDA" target="_blank" rel="noopener noreferrer" aria-label="Spotify" title="Spotify"><img src="spotify-logo-white.png" alt="" /></a>
-              <a href="https://music.apple.com/au/artist/doda/1555371971" target="_blank" rel="noopener noreferrer" aria-label="Apple Music" title="Apple Music"><img src="apple-music-logo-white.png" alt="" /></a>
-              <a href="https://soundcloud.com/dodado1" target="_blank" rel="noopener noreferrer" aria-label="SoundCloud" title="SoundCloud"><img src="soundcloud-logo-white.webp" alt="" /></a>
-            </nav>
-          </div>
-        </div>
-      </div>
-    </li>
-    <li class="release-card" data-release="wanna-go-crazy">
-      <button class="release-toggle" type="button" aria-expanded="false" aria-controls="wanna-go-crazy-details" style="--release-artwork:url('wanna-go-crazy-artwork.jpg')">
-        <span class="release-title">Wanna Go Crazy</span>
-        <span class="release-artists">w/ Rinahamu, N33T &amp; Wolf Cutt</span>
-        <span class="release-disclosure" aria-hidden="true">+</span>
-      </button>
-      <div class="release-panel" id="wanna-go-crazy-details" aria-hidden="true" inert>
-        <div class="release-panel-inner">
-          <img class="release-artwork" src="wanna-go-crazy-artwork.jpg" alt="Wanna Go Crazy cover artwork" />
-          <div class="release-details">
-            <h3>Wanna Go <button class="crazy-easter-egg" type="button" aria-label="Show Crazy fan art">Crazy</button></h3>
-            <div class="release-artists">w/ Rinahamu, N33T &amp; Wolf Cutt</div>
-            <nav class="release-streaming" aria-label="Listen to Wanna Go Crazy">
-              <a href="https://open.spotify.com/track/7Mln7wnbGiLvHOHoJmIgKp?si=4dce3dd2d9c24f71" target="_blank" rel="noopener noreferrer" aria-label="Spotify" title="Spotify"><img src="spotify-logo-white.png" alt="" /></a>
-              <a href="https://music.apple.com/au/album/wanna-go-crazy-single/6825736809" target="_blank" rel="noopener noreferrer" aria-label="Apple Music" title="Apple Music"><img src="apple-music-logo-white.png" alt="" /></a>
-            </nav>
-          </div>
-        </div>
-      </div>
-    </li>
-    <li class="release-card" data-release="real-life">
-      <button class="release-toggle" type="button" aria-expanded="false" aria-controls="real-life-release-details" style="--release-artwork:url('real-life-release-artwork.png')">
-        <span class="release-title">Real Life</span>
-        <span class="release-artists">w/ N33T &amp; guck</span>
-        <span class="release-disclosure" aria-hidden="true">+</span>
-      </button>
-      <div class="release-panel" id="real-life-release-details" aria-hidden="true" inert>
-        <div class="release-panel-inner">
-          <img class="release-artwork" src="real-life-release-artwork.png" alt="Real Life cover artwork" />
-          <div class="release-details">
-            <h3>Real Life</h3>
-            <div class="release-artists">w/ N33T &amp; guck</div>
-            <nav class="release-streaming" aria-label="Listen to Real Life">
-              <a href="https://open.spotify.com/track/4VWnJkKIpMoBRtfGRMbAx6?si=950ab15ce5264fe2" target="_blank" rel="noopener noreferrer" aria-label="Spotify" title="Spotify"><img src="spotify-logo-white.png" alt="" /></a>
-              <a href="https://music.apple.com/au/album/real-life-single/6811575845" target="_blank" rel="noopener noreferrer" aria-label="Apple Music" title="Apple Music"><img src="apple-music-logo-white.png" alt="" /></a>
-              <a href="https://soundcloud.com/dodado1/reallife" target="_blank" rel="noopener noreferrer" aria-label="SoundCloud" title="SoundCloud"><img src="soundcloud-logo-white.webp" alt="" /></a>
-            </nav>
-          </div>
-        </div>
-      </div>
-    </li>
-    <li class="release-card" data-release="fallback">
-      <button class="release-toggle" type="button" aria-expanded="false" aria-controls="fallback-release-details" style="--release-artwork:url('fallback-release-artwork.jpg')">
-        <span class="release-title">Fallback</span>
-        <span class="release-artists">w/ Static &amp; N33T</span>
-        <span class="release-disclosure" aria-hidden="true">+</span>
-      </button>
-      <div class="release-panel" id="fallback-release-details" aria-hidden="true" inert>
-        <div class="release-panel-inner">
-          <img class="release-artwork" src="fallback-release-artwork.jpg" alt="Fallback cover artwork" />
-          <div class="release-details">
-            <h3>Fallback</h3>
-            <div class="release-artists">w/ Static &amp; N33T</div>
-            <nav class="release-streaming" aria-label="Listen to Fallback">
-              <a href="https://open.spotify.com/album/6pYJ5c8mfBtS2hGJawfrbl?si=6vj1-HpRSYSYRZvYZ0flnw" target="_blank" rel="noopener noreferrer" aria-label="Spotify" title="Spotify"><img src="spotify-logo-white.png" alt="" /></a>
-              <a href="https://music.apple.com/au/album/fallback/6805058468?i=6805058472" target="_blank" rel="noopener noreferrer" aria-label="Apple Music" title="Apple Music"><img src="apple-music-logo-white.png" alt="" /></a>
-              <a href="https://soundcloud.com/dodado1/fallback-ft-n33t?si=c8b3e35f564245eab5f2c184141a9f36&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing" target="_blank" rel="noopener noreferrer" aria-label="SoundCloud" title="SoundCloud"><img src="soundcloud-logo-white.webp" alt="" /></a>
-            </nav>
-          </div>
-        </div>
-      </div>
-    </li>
-    <li class="release-card" data-release="learn-to-swim-remixes">
-      <button class="release-toggle" type="button" aria-expanded="false" aria-controls="learn-to-swim-remixes-release-details" style="--release-artwork:url('learn-to-swim-remixes-artwork.jpg')">
-        <span class="release-title">Learn To Swim Remixes</span>
-        <span class="release-artists">w/ 星宮とと &amp; Static</span>
-        <span class="release-disclosure" aria-hidden="true">+</span>
-      </button>
-      <div class="release-panel" id="learn-to-swim-remixes-release-details" aria-hidden="true" inert>
-        <div class="release-panel-inner">
-          <img class="release-artwork" src="learn-to-swim-remixes-artwork.jpg" alt="Learn To Swim Remixes cover artwork" />
-          <div class="release-details">
-            <h3>Learn To Swim Remixes</h3>
-            <div class="release-artists">w/ 星宮とと &amp; Static</div>
-            <nav class="release-streaming" aria-label="Listen to Learn To Swim Remixes">
-              <a href="https://open.spotify.com/album/5fWjZRkAXNOVORHGT6kqq8?si=6UFiIo_9QNuWg7uDX6FHdQ" target="_blank" rel="noopener noreferrer" aria-label="Spotify" title="Spotify"><img src="spotify-logo-white.png" alt="" /></a>
-              <a href="https://music.apple.com/au/album/learn-to-swim-remixes/6807826390" target="_blank" rel="noopener noreferrer" aria-label="Apple Music" title="Apple Music"><img src="apple-music-logo-white.png" alt="" /></a>
-              <a href="https://soundcloud.com/dodado1/sets/learn-to-swim-remix-ep-1/s-WTjAbojrXbe?si=c2642a6099d844ab8b3b4bcf3e1ad8cb&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing" target="_blank" rel="noopener noreferrer" aria-label="SoundCloud" title="SoundCloud"><img src="soundcloud-logo-white.webp" alt="" /></a>
-            </nav>
-          </div>
-        </div>
-      </div>
-    </li>
-    <li class="release-card" data-release="learn-to-swim">
-      <button class="release-toggle" type="button" aria-expanded="false" aria-controls="learn-to-swim-release-details" style="--release-artwork:url('learn-to-swim-release-artwork.jpg')">
-        <span class="release-title">Learn To Swim</span>
-        <span class="release-artists">w/ 星宮とと &amp; Static</span>
-        <span class="release-disclosure" aria-hidden="true">+</span>
-      </button>
-      <div class="release-panel" id="learn-to-swim-release-details" aria-hidden="true" inert>
-        <div class="release-panel-inner">
-          <img class="release-artwork" src="learn-to-swim-release-artwork.jpg" alt="Learn To Swim cover artwork" />
-          <div class="release-details">
-            <h3>Learn To Swim</h3>
-            <div class="release-artists">w/ 星宮とと &amp; Static</div>
-            <nav class="release-streaming" aria-label="Listen to Learn To Swim">
-              <a href="https://open.spotify.com/track/5vzkD5lVWYmHmApSBIVdFG?si=bdc2d7abc6a441e0" target="_blank" rel="noopener noreferrer" aria-label="Spotify" title="Spotify"><img src="spotify-logo-white.png" alt="" /></a>
-              <a href="https://music.apple.com/au/album/learn-to-swim-single/6805874839" target="_blank" rel="noopener noreferrer" aria-label="Apple Music" title="Apple Music"><img src="apple-music-logo-white.png" alt="" /></a>
-              <a href="https://soundcloud.com/dodado1/learn-to-swim?si=a2b2eba89e824ba788382228eb299921&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing" target="_blank" rel="noopener noreferrer" aria-label="SoundCloud" title="SoundCloud"><img src="soundcloud-logo-white.webp" alt="" /></a>
-            </nav>
-          </div>
-        </div>
-      </div>
-    </li>
-    <li class="release-card" data-release="greenhouse-a-b">
-      <button class="release-toggle" type="button" aria-expanded="false" aria-controls="greenhouse-a-b-details" style="--release-artwork:url('greenhouse-a-b-artwork.jpg')">
-        <span class="release-title">Greenhouse A/B</span>
-        <span class="release-artists">w/ Static</span>
-        <span class="release-disclosure" aria-hidden="true">+</span>
-      </button>
-      <div class="release-panel" id="greenhouse-a-b-details" aria-hidden="true" inert>
-        <div class="release-panel-inner">
-          <img class="release-artwork" src="greenhouse-a-b-artwork.jpg" alt="Greenhouse A/B cover artwork" />
-          <div class="release-details">
-            <h3>Greenhouse A/B</h3>
-            <div class="release-artists">w/ Static</div>
-            <nav class="release-streaming" aria-label="Listen to Greenhouse A/B">
-              <a href="https://open.spotify.com/album/4GVUSqJO57soNSYObJdCVx?si=HOGaJ8BjTJikscHvQw_G1w" target="_blank" rel="noopener noreferrer" aria-label="Spotify" title="Spotify"><img src="spotify-logo-white.png" alt="" /></a>
-              <a href="https://music.apple.com/au/album/greenhouse-a-b-single/6805875022" target="_blank" rel="noopener noreferrer" aria-label="Apple Music" title="Apple Music"><img src="apple-music-logo-white.png" alt="" /></a>
-              <a href="https://soundcloud.com/dodado1/sets/greenhouse-a-b" target="_blank" rel="noopener noreferrer" aria-label="SoundCloud" title="SoundCloud"><img src="soundcloud-logo-white.webp" alt="" /></a>
-            </nav>
-          </div>
-        </div>
-      </div>
-    </li>
-    <li class="release-card" data-release="pages">
-      <button class="release-toggle" type="button" aria-expanded="false" aria-controls="pages-release-details" style="--release-artwork:url('pages-artwork.jpg')">
-        <span class="release-title">Pages</span>
-        <span class="release-disclosure" aria-hidden="true">+</span>
-      </button>
-      <div class="release-panel" id="pages-release-details" aria-hidden="true" inert>
-        <div class="release-panel-inner">
-          <img class="release-artwork" src="pages-artwork.jpg" alt="Pages cover artwork" />
-          <div class="release-details">
-            <h3>Pages</h3>
-            <nav class="release-streaming" aria-label="Listen to Pages">
-              <a href="https://open.spotify.com/track/6nYUW9n9W5u5tdSSY4tPT9?si=c26ed7006c524298" target="_blank" rel="noopener noreferrer" aria-label="Spotify" title="Spotify"><img src="spotify-logo-white.png" alt="" /></a>
-              <a href="https://music.apple.com/au/album/pages-single/6805478050" target="_blank" rel="noopener noreferrer" aria-label="Apple Music" title="Apple Music"><img src="apple-music-logo-white.png" alt="" /></a>
-              <a href="https://soundcloud.com/dodado1/doda-pages?si=ae9f2776af52439bab377e4b955998a1&amp;utm_source=clipboard&amp;utm_medium=text&amp;utm_campaign=social_sharing" target="_blank" rel="noopener noreferrer" aria-label="SoundCloud" title="SoundCloud"><img src="soundcloud-logo-white.webp" alt="" /></a>
-            </nav>
-          </div>
-        </div>
-      </div>
-    </li>
-  </ol>
-</section>
-<button class="playground-route" type="button" hidden aria-hidden="true" tabindex="-1"></button>
-<section class="playground-page" aria-label="Playground" aria-hidden="true" hidden><form class="demo-password-card playground-password-form"><h1><span>Playground</span></h1><label for="playground-password">Enter the password to continue</label><input id="playground-password" type="password" autocomplete="off" required /><button type="submit">Enter</button><p class="playground-error" aria-live="polite"></p></form></section>
-<button class="sidequest-guestform-route" type="button" hidden aria-hidden="true" tabindex="-1"></button>
-<section class="sidequest-guestform-page" aria-label="Sidequest Guest List Form" aria-hidden="true">
-  <div class="guestform-lock-card" id="guestform-lock-card">
-    <h1>Sidequest Guest List Form</h1>
-    <p>Enter the password to continue.</p>
-    <form class="guestform-password-form" id="guestform-password-form">
-      <label for="guestform-password-input">Password</label>
-      <input id="guestform-password-input" name="password" type="password" autocomplete="off" required />
-      <button type="submit">Enter</button>
-      <p class="guestform-password-error" id="guestform-password-error" aria-live="polite"></p>
-    </form>
-  </div>
-  <div class="guestform-unlocked-content" id="guestform-unlocked-content" hidden>
-    <h1>Sidequest Guest List Form</h1>
-    <form class="guest-signup-form" id="guest-signup-form">
-      <label for="guest-signup-performer">Which performer are you?
-        <select id="guest-signup-performer" name="performer" required>
-          <option value="" selected disabled>Select a performer</option>
-          <option>djdancer</option>
-          <option>SYSTEM ghost</option>
-          <option>Calum X</option>
-          <option>purityleech</option>
-          <option>44</option>
-          <option>SLEEPYHEVD</option>
-          <option>Doda</option>
-          <option>IQYU</option>
-          <option>Echo</option>
-          <option>N33T</option>
-          <option>Steffen yoshiki</option>
-          <option>Levi</option>
+      <h1>Portfolio</h1>
+      <div class="work-portfolio-controls">
+        <label for="work-portfolio-credit-filter">Filter by role</label>
+        <select id="work-portfolio-credit-filter">
+          <option value="all">All credits</option>
+          <option value="mix">Mix</option>
+          <option value="master">Master</option>
+          <option value="production">Production</option>
         </select>
-      </label>
-      <fieldset class="guest-list-type">
-        <legend>Guest List Type Submission</legend>
-        <p class="guest-list-reminder">Each performer is allowed 1 free guest and unlimited discount guests.</p>
-        <label><input type="radio" name="guestType" value="Free Guest" required />Free Guest (one guest)</label>
-        <label><input type="radio" name="guestType" value="Discount Guests" />Discount Guests (unlimited)</label>
-      </fieldset>
-      <label for="guest-signup-names">Guest names
-        <textarea id="guest-signup-names" name="guestNames" placeholder="Enter one guest name per line" required></textarea>
-      </label>
-      <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px" />
-      <button type="submit">Sign up</button>
-      <p class="guest-signup-status" id="guest-signup-status" aria-live="polite"></p>
-    </form>
-  </div>
-</section>
-<div class="guestform-thanks" id="guestform-thanks" role="dialog" aria-modal="true" aria-labelledby="guestform-thanks-title" hidden>
-  <div class="guestform-thanks-card">
-    <h1 id="guestform-thanks-title">Thanks for submitting!</h1>
-    <p>Feel free to submit more guests at any time.</p>
-    <button type="button" id="guestform-submit-more">Submit more guests</button>
-  </div>
-</div>
-<div class="crazy-fanart-overlay" aria-hidden="true">
-  <div class="crazy-fanart-dialog" role="dialog" aria-modal="true" aria-label="Wanna Go Crazy fan art">
-    <button class="crazy-fanart-close" type="button" aria-label="Close fan art">×</button>
-    <img src="wanna-go-crazy-fanart.webp" alt="Fan art inspired by Wanna Go Crazy" />
-  </div>
-</div>
-<section class="home-info" aria-label="Information">
-  <p>Version 1.0<br><br>Credits<br>Web Development - Doda<br>Logo Design - Wherefore</p><p>Sound Design - Doda
-</section>
-<script src="vendor/three.min.js"></script>
-<script src="vendor/GLTFLoader.js"></script>
-<script src="portfolio.js"></script>
-<script src="site.js"></script>
-
-</body>
+      </div>
+      <template id="portfolio-card-template">
+        <article class="work-portfolio-card">
+          <img
+            class="work-portfolio-card-art"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="work-portfolio-card-info">
+            <h2></h2>
+            <p class="work-portfolio-card-artist"></p>
+            <p class="work-portfolio-card-credit"></p>
+          </div>
+          <div class="work-portfolio-platforms" role="group">
+            <a target="_blank" rel="noopener noreferrer"
+              ><img src="spotify-logo-white.png" alt="" />Spotify</a
+            >
+            <a target="_blank" rel="noopener noreferrer"
+              ><img src="apple-music-logo-white.png" alt="" />Apple Music</a
+            >
+          </div>
+        </article>
+      </template>
+      <div class="work-portfolio-grid" aria-label="Selected songs"></div>
+    </section>
+    <section
+      class="work-orders-page"
+      aria-label="Commission order form"
+      aria-hidden="true"
+    >
+      <button class="work-panel-back" type="button" aria-label="Close tab">
+        ← Back
+      </button>
+      <h1>Commission Form</h1>
+      <form class="orders-form" id="orders-form" novalidate>
+        <label
+          >Email address *<input
+            type="email"
+            name="email"
+            autocomplete="email"
+            required
+        /></label>
+        <fieldset>
+          <legend>Preferred Method of contact *</legend>
+          <label
+            ><input
+              type="radio"
+              name="contactMethod"
+              value="Discord"
+              required
+            />Discord</label
+          >
+          <label
+            ><input
+              type="radio"
+              name="contactMethod"
+              value="Twitter"
+            />Twitter</label
+          >
+          <label
+            ><input
+              type="radio"
+              name="contactMethod"
+              value="Email"
+            />Email</label
+          >
+        </fieldset>
+        <label
+          >Username / Address for chosen Method *<input
+            type="text"
+            name="contactAddress"
+            required
+        /></label>
+        <fieldset>
+          <legend>Commission Type *</legend>
+          <label
+            ><input
+              type="radio"
+              name="commissionType"
+              value="Song Mastering"
+              required
+            />Song Mastering</label
+          >
+          <label
+            ><input
+              type="radio"
+              name="commissionType"
+              value="Album / EP Mastering"
+            />Album / EP Mastering</label
+          >
+          <label
+            ><input
+              type="radio"
+              name="commissionType"
+              value="Mixing + Mastering"
+            />Mixing + Mastering</label
+          >
+        </fieldset>
+        <section
+          class="orders-section"
+          data-commission-section="Song Mastering"
+          hidden
+        >
+          <h2>File Submission — Song Mastering</h2>
+          <p class="orders-instructions">
+            All tracks must be in WAV 24-bit format. Upload your files to
+            <a
+              href="https://wetransfer.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >WeTransfer</a
+            >, then paste the download link below.
+          </p>
+          <label
+            >Download Link *<input type="text" name="songDownloadLink"
+          /></label>
+          <label
+            >Short description of the mastering required (e.g. loud, distorted,
+            clean) *<input type="text" name="songMasteringDescription"
+          /></label>
+        </section>
+        <section
+          class="orders-section"
+          data-commission-section="Album / EP Mastering"
+          hidden
+        >
+          <h2>File Submission — Album / EP Mastering</h2>
+          <p class="orders-instructions">
+            All tracks must be in WAV 24-bit format. Upload your files to
+            <a
+              href="https://wetransfer.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >WeTransfer</a
+            >, then paste the download link below.
+          </p>
+          <label
+            >Download Link *<input type="text" name="albumDownloadLink"
+          /></label>
+          <label
+            >Short description of the mastering required (e.g. loud, distorted,
+            clean) *<input type="text" name="albumMasteringDescription"
+          /></label>
+        </section>
+        <section
+          class="orders-section"
+          data-commission-section="Mixing + Mastering"
+          hidden
+        >
+          <h2>File Submission — Mix + Mastering</h2>
+          <p class="orders-instructions">
+            All tracks must be in WAV 24-bit format. Upload your files to
+            <a
+              href="https://wetransfer.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >WeTransfer</a
+            >, then paste the download link below.
+          </p>
+          <label
+            >Download Link *<input type="text" name="mixMasterDownloadLink"
+          /></label>
+          <label
+            >Short description of the mastering required (e.g. loud, distorted,
+            clean) *<input type="text" name="mixMasterDescription"
+          /></label>
+        </section>
+        <input name="requestId" type="hidden" value="" />
+        <button type="submit">Submit commission</button>
+        <p
+          class="orders-form-status"
+          id="orders-form-status"
+          aria-live="polite"
+        ></p>
+      </form>
+      <iframe
+        name="orders-response-frame"
+        title="Commission form response"
+        style="display: none"
+      ></iframe>
+    </section>
+    <!-- 3D scene and home navigation -->
+    <div class="model-copy-stage">
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <main class="copy">
+        <h1>Doda</h1>
+        <div class="home-intro-row">
+          <p>"For You" Out Now</p>
+          <button class="test-button home-for-you-button" type="button">
+            <span>For You</span>
+          </button>
+        </div>
+        <p>The 2nd Single, Featuring levi & N33T</p>
+        <div class="home-actions">
+          <button class="test-button ep-button" type="button">EP</button>
+          <button class="test-button releases-button" type="button">
+            Releases
+          </button>
+          <button class="test-button events-button" type="button">
+            Events
+          </button>
+          <button class="test-button work-button" type="button">Work</button>
+          <button class="test-button socials-button" type="button">
+            Links
+          </button>
+        </div>
+      </main>
+    </div>
+    <!-- For You streaming links -->
+    <nav class="for-you-streaming" aria-label="Listen to For You">
+      <a
+        href="https://open.spotify.com/artist/22uK3GrfLaqObCezHSJgoH?si=tV_A8ONISjKCm5PLIT5gDA"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Listen on Spotify"
+        title="Spotify"
+        ><img src="spotify-logo-white.png" alt=""
+      /></a>
+      <a
+        href="https://music.apple.com/au/artist/doda/1555371971"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Listen on Apple Music"
+        title="Apple Music"
+        ><img src="apple-music-logo-white.png" alt=""
+      /></a>
+      <a
+        href="https://soundcloud.com/dodado1"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Listen on SoundCloud"
+        title="SoundCloud"
+        ><img src="soundcloud-logo-white.webp" alt=""
+      /></a>
+      <a
+        href="https://doda1.bandcamp.com/track/for-you-w-n33t-levi"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Listen on Bandcamp"
+        title="Bandcamp"
+        ><img src="bandcamp-logo-white.png" alt=""
+      /></a>
+    </nav>
+    <img
+      class="for-you-artwork"
+      src="for-you-song-artwork.png"
+      alt="For You song artwork"
+    />
+    <!-- Shared logo and audio controls -->
+    <div class="brand-logo" role="img" aria-label="Doda logo">
+      <img class="logo-light" src="logo-black.png" alt="" />
+      <img class="logo-dark" src="logo-black.png" alt="" />
+    </div>
+    <button
+      class="site-audio-toggle"
+      type="button"
+      aria-label="Mute site audio"
+      aria-pressed="false"
+      title="Mute site audio"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <path d="M3 9v6h4l5 4V5L7 9H3Z" fill="currentColor" />
+        <path
+          class="sound-wave"
+          d="M15 9a4 4 0 0 1 0 6m2-9a7 7 0 0 1 0 12"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+        <path
+          class="mute-mark"
+          d="m15 9 6 6m0-6-6 6"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+      </svg>
+    </button>
+    <!-- EP track list -->
+    <nav class="track-list" aria-label="Track List" inert>
+      <h2>Track List</h2>
+      <button type="button" aria-label="Sangatsu Collab">
+        <span
+          class="obfuscated-track"
+          data-original-label="Sangatsu Collab"
+          aria-hidden="true"
+          >Sangatsu Collab</span
+        >
+      </button>
+      <div class="track-entry">
+        <button
+          class="track-toggle real-life-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="real-life-streaming-links"
+        >
+          Real Life w/ N33T &amp; guck
+        </button>
+        <div
+          class="track-links"
+          id="real-life-streaming-links"
+          aria-hidden="true"
+          inert
+        >
+          <a
+            href="https://open.spotify.com/track/4VWnJkKIpMoBRtfGRMbAx6?si=950ab15ce5264fe2"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Spotify"
+            title="Spotify"
+            ><img src="spotify-logo-white.png" alt=""
+          /></a>
+          <a
+            href="https://music.apple.com/au/album/real-life-single/6811575845"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Apple Music"
+            title="Apple Music"
+            ><img src="apple-music-logo-white.png" alt=""
+          /></a>
+          <a
+            href="https://soundcloud.com/dodado1/reallife"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="SoundCloud"
+            title="SoundCloud"
+            ><img src="soundcloud-logo-white.webp" alt=""
+          /></a>
+        </div>
+      </div>
+      <button type="button" aria-label="Pointcloud">
+        <span
+          class="obfuscated-track"
+          data-original-label="Pointcloud"
+          aria-hidden="true"
+          >Pointcloud</span
+        >
+      </button>
+      <button type="button" aria-label="Combine">
+        <span
+          class="obfuscated-track"
+          data-original-label="Combine"
+          aria-hidden="true"
+          >Combine</span
+        >
+      </button>
+      <button type="button" aria-label="Natsukashi">
+        <span
+          class="obfuscated-track"
+          data-original-label="Natsukashi"
+          aria-hidden="true"
+          >Natsukashi</span
+        >
+      </button>
+      <div class="track-entry for-you-track-entry">
+        <button
+          class="track-toggle for-you-button"
+          type="button"
+          aria-expanded="false"
+          aria-controls="for-you-streaming-links"
+        >
+          For You w/ levi &amp; N33T
+        </button>
+        <div
+          class="track-links"
+          id="for-you-streaming-links"
+          aria-hidden="true"
+          inert
+        >
+          <button type="button" aria-label="Spotify" title="Spotify">
+            <img src="spotify-logo-white.png" alt="" />
+          </button>
+          <button type="button" aria-label="Apple Music" title="Apple Music">
+            <img src="apple-music-logo-white.png" alt="" />
+          </button>
+          <button type="button" aria-label="SoundCloud" title="SoundCloud">
+            <img src="soundcloud-logo-white.webp" alt="" />
+          </button>
+        </div>
+      </div>
+    </nav>
+    <!-- Links page -->
+    <nav class="social-links" aria-label="Social links">
+      <a
+        class="social-link"
+        href="https://x.com/dodado23"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="X"
+        ><img src="x-logo-white.png" alt=""
+      /></a>
+      <a
+        class="social-link"
+        href="https://www.instagram.com/anto.chg/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Instagram"
+        ><img src="instagram-logo-white.png" alt=""
+      /></a>
+      <a
+        class="social-link"
+        href="https://open.spotify.com/artist/22uK3GrfLaqObCezHSJgoH?si=tV_A8ONISjKCm5PLIT5gDA"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Spotify"
+        ><img src="spotify-logo-white.png" alt=""
+      /></a>
+      <a
+        class="social-link"
+        href="https://music.apple.com/au/artist/doda/1555371971"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Apple Music"
+        ><img src="apple-music-logo-white.png" alt=""
+      /></a>
+      <a
+        class="social-link"
+        href="https://soundcloud.com/dodado1"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="SoundCloud"
+        ><img src="soundcloud-logo-white.webp" alt=""
+      /></a>
+      <a
+        class="social-link"
+        href="https://doda1.bandcamp.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Bandcamp"
+        ><img src="bandcamp-logo-white.png" alt=""
+      /></a>
+      <a
+        class="social-link"
+        href="https://www.patreon.com/c/DodaMusic"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Patreon"
+        ><img src="patreon-logo-white.png" alt=""
+      /></a>
+      <a
+        class="social-link"
+        href="mailto:mgmt@dodamusic.com"
+        aria-label="Email mgmt@dodamusic.com"
+      >
+        <svg
+          viewBox="0 0 64 64"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path
+            d="M7 14h50v36H7zM8 16l24 21 24-21M8 49l18-17m30 17L38 32"
+            stroke="white"
+            stroke-width="4"
+            stroke-linecap="square"
+            stroke-linejoin="miter"
+          />
+        </svg>
+      </a>
+    </nav>
+    <!-- Events and past shows -->
+    <section class="events-page" aria-label="Events">
+      <h2>Events</h2>
+      <button
+        class="past-events-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="past-events"
+      >
+        Past Events
+      </button>
+      <div
+        class="event-details-panel"
+        id="past-events"
+        aria-hidden="true"
+        inert
+      >
+        <ol aria-label="Past shows">
+          <li>
+            <div class="event-item">
+              <button
+                class="event-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="sidequest-2-details"
+              >
+                <span class="event-date">12/11</span
+                ><span class="event-name">Sidequest 2</span>
+              </button>
+              <div
+                class="event-details-panel"
+                id="sidequest-2-details"
+                aria-hidden="true"
+                inert
+              >
+                <div class="event-details">
+                  <span class="event-time">16:45 - 22:00</span>
+                  <a
+                    href="https://www.google.com/maps/place/PUBLIC+PUBLIC/@35.6575724,139.6960243,17z/data=!3m1!4b1!4m6!3m5!1s0x60188b00343dc22b:0x19b531580e4d153c!8m2!3d35.6575681!4d139.6986046!16s%2Fg%2F11nbqpl9bn?entry=ttu&amp;g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >📍 PUBLIC PUBLIC Shibuya</a
+                  >
+                  <a
+                    class="event-ticket"
+                    href="https://dodamusic.zaiko.io/e/sidequest-2-shibuya"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Tickets</a
+                  >
+                </div>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+    <img
+      class="sidequest-poster"
+      src="sidequest-2-poster.png"
+      alt="Sidequest 2 event poster"
+    />
+    <!-- Release catalogue -->
+    <section class="releases-page" aria-label="Past releases">
+      <h2>Releases</h2>
+      <ol class="release-list" aria-label="Releases, newest first">
+        <li class="release-card" data-release="for-you">
+          <button
+            class="release-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="for-you-details"
+            style="--release-artwork: url(&quot;for-you-song-artwork.png&quot;)"
+          >
+            <span class="release-title">For You</span>
+            <span class="release-artists">w/ levi &amp; N33T</span>
+            <span class="release-disclosure" aria-hidden="true">+</span>
+          </button>
+          <div
+            class="release-panel"
+            id="for-you-details"
+            aria-hidden="true"
+            inert
+          >
+            <div class="release-panel-inner">
+              <img
+                class="release-artwork"
+                src="for-you-song-artwork.png"
+                alt="For You cover artwork"
+              />
+              <div class="release-details">
+                <h3>For You</h3>
+                <div class="release-artists">w/ levi &amp; N33T</div>
+                <nav class="release-streaming" aria-label="Listen to For You">
+                  <a
+                    href="https://open.spotify.com/artist/22uK3GrfLaqObCezHSJgoH?si=tV_A8ONISjKCm5PLIT5gDA"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Spotify"
+                    title="Spotify"
+                    ><img src="spotify-logo-white.png" alt=""
+                  /></a>
+                  <a
+                    href="https://music.apple.com/au/artist/doda/1555371971"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Apple Music"
+                    title="Apple Music"
+                    ><img src="apple-music-logo-white.png" alt=""
+                  /></a>
+                  <a
+                    href="https://soundcloud.com/dodado1"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="SoundCloud"
+                    title="SoundCloud"
+                    ><img src="soundcloud-logo-white.webp" alt=""
+                  /></a>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="release-card" data-release="wanna-go-crazy">
+          <button
+            class="release-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="wanna-go-crazy-details"
+            style="
+              --release-artwork: url(&quot;wanna-go-crazy-artwork.jpg&quot;);
+            "
+          >
+            <span class="release-title">Wanna Go Crazy</span>
+            <span class="release-artists"
+              >w/ Rinahamu, N33T &amp; Wolf Cutt</span
+            >
+            <span class="release-disclosure" aria-hidden="true">+</span>
+          </button>
+          <div
+            class="release-panel"
+            id="wanna-go-crazy-details"
+            aria-hidden="true"
+            inert
+          >
+            <div class="release-panel-inner">
+              <img
+                class="release-artwork"
+                src="wanna-go-crazy-artwork.jpg"
+                alt="Wanna Go Crazy cover artwork"
+              />
+              <div class="release-details">
+                <h3>
+                  Wanna Go
+                  <button
+                    class="crazy-easter-egg"
+                    type="button"
+                    aria-label="Show Crazy fan art"
+                  >
+                    Crazy
+                  </button>
+                </h3>
+                <div class="release-artists">
+                  w/ Rinahamu, N33T &amp; Wolf Cutt
+                </div>
+                <nav
+                  class="release-streaming"
+                  aria-label="Listen to Wanna Go Crazy"
+                >
+                  <a
+                    href="https://open.spotify.com/track/7Mln7wnbGiLvHOHoJmIgKp?si=4dce3dd2d9c24f71"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Spotify"
+                    title="Spotify"
+                    ><img src="spotify-logo-white.png" alt=""
+                  /></a>
+                  <a
+                    href="https://music.apple.com/au/album/wanna-go-crazy-single/6825736809"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Apple Music"
+                    title="Apple Music"
+                    ><img src="apple-music-logo-white.png" alt=""
+                  /></a>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="release-card" data-release="real-life">
+          <button
+            class="release-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="real-life-release-details"
+            style="
+              --release-artwork: url(&quot;real-life-release-artwork.png&quot;);
+            "
+          >
+            <span class="release-title">Real Life</span>
+            <span class="release-artists">w/ N33T &amp; guck</span>
+            <span class="release-disclosure" aria-hidden="true">+</span>
+          </button>
+          <div
+            class="release-panel"
+            id="real-life-release-details"
+            aria-hidden="true"
+            inert
+          >
+            <div class="release-panel-inner">
+              <img
+                class="release-artwork"
+                src="real-life-release-artwork.png"
+                alt="Real Life cover artwork"
+              />
+              <div class="release-details">
+                <h3>Real Life</h3>
+                <div class="release-artists">w/ N33T &amp; guck</div>
+                <nav class="release-streaming" aria-label="Listen to Real Life">
+                  <a
+                    href="https://open.spotify.com/track/4VWnJkKIpMoBRtfGRMbAx6?si=950ab15ce5264fe2"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Spotify"
+                    title="Spotify"
+                    ><img src="spotify-logo-white.png" alt=""
+                  /></a>
+                  <a
+                    href="https://music.apple.com/au/album/real-life-single/6811575845"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Apple Music"
+                    title="Apple Music"
+                    ><img src="apple-music-logo-white.png" alt=""
+                  /></a>
+                  <a
+                    href="https://soundcloud.com/dodado1/reallife"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="SoundCloud"
+                    title="SoundCloud"
+                    ><img src="soundcloud-logo-white.webp" alt=""
+                  /></a>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="release-card" data-release="fallback">
+          <button
+            class="release-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="fallback-release-details"
+            style="
+              --release-artwork: url(&quot;fallback-release-artwork.jpg&quot;);
+            "
+          >
+            <span class="release-title">Fallback</span>
+            <span class="release-artists">w/ Static &amp; N33T</span>
+            <span class="release-disclosure" aria-hidden="true">+</span>
+          </button>
+          <div
+            class="release-panel"
+            id="fallback-release-details"
+            aria-hidden="true"
+            inert
+          >
+            <div class="release-panel-inner">
+              <img
+                class="release-artwork"
+                src="fallback-release-artwork.jpg"
+                alt="Fallback cover artwork"
+              />
+              <div class="release-details">
+                <h3>Fallback</h3>
+                <div class="release-artists">w/ Static &amp; N33T</div>
+                <nav class="release-streaming" aria-label="Listen to Fallback">
+                  <a
+                    href="https://open.spotify.com/album/6pYJ5c8mfBtS2hGJawfrbl?si=6vj1-HpRSYSYRZvYZ0flnw"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Spotify"
+                    title="Spotify"
+                    ><img src="spotify-logo-white.png" alt=""
+                  /></a>
+                  <a
+                    href="https://music.apple.com/au/album/fallback/6805058468?i=6805058472"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Apple Music"
+                    title="Apple Music"
+                    ><img src="apple-music-logo-white.png" alt=""
+                  /></a>
+                  <a
+                    href="https://soundcloud.com/dodado1/fallback-ft-n33t?si=c8b3e35f564245eab5f2c184141a9f36&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="SoundCloud"
+                    title="SoundCloud"
+                    ><img src="soundcloud-logo-white.webp" alt=""
+                  /></a>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="release-card" data-release="learn-to-swim-remixes">
+          <button
+            class="release-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="learn-to-swim-remixes-release-details"
+            style="
+              --release-artwork: url(&quot;learn-to-swim-remixes-artwork.jpg&quot;);
+            "
+          >
+            <span class="release-title">Learn To Swim Remixes</span>
+            <span class="release-artists">w/ 星宮とと &amp; Static</span>
+            <span class="release-disclosure" aria-hidden="true">+</span>
+          </button>
+          <div
+            class="release-panel"
+            id="learn-to-swim-remixes-release-details"
+            aria-hidden="true"
+            inert
+          >
+            <div class="release-panel-inner">
+              <img
+                class="release-artwork"
+                src="learn-to-swim-remixes-artwork.jpg"
+                alt="Learn To Swim Remixes cover artwork"
+              />
+              <div class="release-details">
+                <h3>Learn To Swim Remixes</h3>
+                <div class="release-artists">w/ 星宮とと &amp; Static</div>
+                <nav
+                  class="release-streaming"
+                  aria-label="Listen to Learn To Swim Remixes"
+                >
+                  <a
+                    href="https://open.spotify.com/album/5fWjZRkAXNOVORHGT6kqq8?si=6UFiIo_9QNuWg7uDX6FHdQ"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Spotify"
+                    title="Spotify"
+                    ><img src="spotify-logo-white.png" alt=""
+                  /></a>
+                  <a
+                    href="https://music.apple.com/au/album/learn-to-swim-remixes/6807826390"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Apple Music"
+                    title="Apple Music"
+                    ><img src="apple-music-logo-white.png" alt=""
+                  /></a>
+                  <a
+                    href="https://soundcloud.com/dodado1/sets/learn-to-swim-remix-ep-1/s-WTjAbojrXbe?si=c2642a6099d844ab8b3b4bcf3e1ad8cb&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="SoundCloud"
+                    title="SoundCloud"
+                    ><img src="soundcloud-logo-white.webp" alt=""
+                  /></a>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="release-card" data-release="learn-to-swim">
+          <button
+            class="release-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="learn-to-swim-release-details"
+            style="
+              --release-artwork: url(&quot;learn-to-swim-release-artwork.jpg&quot;);
+            "
+          >
+            <span class="release-title">Learn To Swim</span>
+            <span class="release-artists">w/ 星宮とと &amp; Static</span>
+            <span class="release-disclosure" aria-hidden="true">+</span>
+          </button>
+          <div
+            class="release-panel"
+            id="learn-to-swim-release-details"
+            aria-hidden="true"
+            inert
+          >
+            <div class="release-panel-inner">
+              <img
+                class="release-artwork"
+                src="learn-to-swim-release-artwork.jpg"
+                alt="Learn To Swim cover artwork"
+              />
+              <div class="release-details">
+                <h3>Learn To Swim</h3>
+                <div class="release-artists">w/ 星宮とと &amp; Static</div>
+                <nav
+                  class="release-streaming"
+                  aria-label="Listen to Learn To Swim"
+                >
+                  <a
+                    href="https://open.spotify.com/track/5vzkD5lVWYmHmApSBIVdFG?si=bdc2d7abc6a441e0"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Spotify"
+                    title="Spotify"
+                    ><img src="spotify-logo-white.png" alt=""
+                  /></a>
+                  <a
+                    href="https://music.apple.com/au/album/learn-to-swim-single/6805874839"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Apple Music"
+                    title="Apple Music"
+                    ><img src="apple-music-logo-white.png" alt=""
+                  /></a>
+                  <a
+                    href="https://soundcloud.com/dodado1/learn-to-swim?si=a2b2eba89e824ba788382228eb299921&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="SoundCloud"
+                    title="SoundCloud"
+                    ><img src="soundcloud-logo-white.webp" alt=""
+                  /></a>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="release-card" data-release="greenhouse-a-b">
+          <button
+            class="release-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="greenhouse-a-b-details"
+            style="
+              --release-artwork: url(&quot;greenhouse-a-b-artwork.jpg&quot;);
+            "
+          >
+            <span class="release-title">Greenhouse A/B</span>
+            <span class="release-artists">w/ Static</span>
+            <span class="release-disclosure" aria-hidden="true">+</span>
+          </button>
+          <div
+            class="release-panel"
+            id="greenhouse-a-b-details"
+            aria-hidden="true"
+            inert
+          >
+            <div class="release-panel-inner">
+              <img
+                class="release-artwork"
+                src="greenhouse-a-b-artwork.jpg"
+                alt="Greenhouse A/B cover artwork"
+              />
+              <div class="release-details">
+                <h3>Greenhouse A/B</h3>
+                <div class="release-artists">w/ Static</div>
+                <nav
+                  class="release-streaming"
+                  aria-label="Listen to Greenhouse A/B"
+                >
+                  <a
+                    href="https://open.spotify.com/album/4GVUSqJO57soNSYObJdCVx?si=HOGaJ8BjTJikscHvQw_G1w"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Spotify"
+                    title="Spotify"
+                    ><img src="spotify-logo-white.png" alt=""
+                  /></a>
+                  <a
+                    href="https://music.apple.com/au/album/greenhouse-a-b-single/6805875022"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Apple Music"
+                    title="Apple Music"
+                    ><img src="apple-music-logo-white.png" alt=""
+                  /></a>
+                  <a
+                    href="https://soundcloud.com/dodado1/sets/greenhouse-a-b"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="SoundCloud"
+                    title="SoundCloud"
+                    ><img src="soundcloud-logo-white.webp" alt=""
+                  /></a>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="release-card" data-release="pages">
+          <button
+            class="release-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="pages-release-details"
+            style="--release-artwork: url(&quot;pages-artwork.jpg&quot;)"
+          >
+            <span class="release-title">Pages</span>
+            <span class="release-disclosure" aria-hidden="true">+</span>
+          </button>
+          <div
+            class="release-panel"
+            id="pages-release-details"
+            aria-hidden="true"
+            inert
+          >
+            <div class="release-panel-inner">
+              <img
+                class="release-artwork"
+                src="pages-artwork.jpg"
+                alt="Pages cover artwork"
+              />
+              <div class="release-details">
+                <h3>Pages</h3>
+                <nav class="release-streaming" aria-label="Listen to Pages">
+                  <a
+                    href="https://open.spotify.com/track/6nYUW9n9W5u5tdSSY4tPT9?si=c26ed7006c524298"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Spotify"
+                    title="Spotify"
+                    ><img src="spotify-logo-white.png" alt=""
+                  /></a>
+                  <a
+                    href="https://music.apple.com/au/album/pages-single/6805478050"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Apple Music"
+                    title="Apple Music"
+                    ><img src="apple-music-logo-white.png" alt=""
+                  /></a>
+                  <a
+                    href="https://soundcloud.com/dodado1/doda-pages?si=ae9f2776af52439bab377e4b955998a1&amp;utm_source=clipboard&amp;utm_medium=text&amp;utm_campaign=social_sharing"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="SoundCloud"
+                    title="SoundCloud"
+                    ><img src="soundcloud-logo-white.webp" alt=""
+                  /></a>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </section>
+    <button
+      class="playground-route"
+      type="button"
+      hidden
+      aria-hidden="true"
+      tabindex="-1"
+    ></button>
+    <!-- Password-protected Playground -->
+    <section
+      class="playground-page"
+      aria-label="Playground"
+      aria-hidden="true"
+      hidden
+    >
+      <form class="demo-password-card playground-password-form">
+        <h1><span>Playground</span></h1>
+        <label for="playground-password">Enter the password to continue</label
+        ><input
+          id="playground-password"
+          type="password"
+          autocomplete="off"
+          required
+        /><button type="submit">Enter</button>
+        <p class="playground-error" aria-live="polite"></p>
+      </form>
+    </section>
+    <button
+      class="sidequest-guestform-route"
+      type="button"
+      hidden
+      aria-hidden="true"
+      tabindex="-1"
+    ></button>
+    <!-- Sidequest guest list -->
+    <section
+      class="sidequest-guestform-page"
+      aria-label="Sidequest Guest List Form"
+      aria-hidden="true"
+    >
+      <div class="guestform-lock-card" id="guestform-lock-card">
+        <h1>Sidequest Guest List Form</h1>
+        <p>Enter the password to continue.</p>
+        <form class="guestform-password-form" id="guestform-password-form">
+          <label for="guestform-password-input">Password</label>
+          <input
+            id="guestform-password-input"
+            name="password"
+            type="password"
+            autocomplete="off"
+            required
+          />
+          <button type="submit">Enter</button>
+          <p
+            class="guestform-password-error"
+            id="guestform-password-error"
+            aria-live="polite"
+          ></p>
+        </form>
+      </div>
+      <div
+        class="guestform-unlocked-content"
+        id="guestform-unlocked-content"
+        hidden
+      >
+        <h1>Sidequest Guest List Form</h1>
+        <form class="guest-signup-form" id="guest-signup-form">
+          <label for="guest-signup-performer"
+            >Which performer are you?
+            <select id="guest-signup-performer" name="performer" required>
+              <option value="" selected disabled>Select a performer</option>
+              <option>djdancer</option>
+              <option>SYSTEM ghost</option>
+              <option>Calum X</option>
+              <option>purityleech</option>
+              <option>44</option>
+              <option>SLEEPYHEVD</option>
+              <option>Doda</option>
+              <option>IQYU</option>
+              <option>Echo</option>
+              <option>N33T</option>
+              <option>Steffen yoshiki</option>
+              <option>Levi</option>
+            </select>
+          </label>
+          <fieldset class="guest-list-type">
+            <legend>Guest List Type Submission</legend>
+            <p class="guest-list-reminder">
+              Each performer is allowed 1 free guest and unlimited discount
+              guests.
+            </p>
+            <label
+              ><input
+                type="radio"
+                name="guestType"
+                value="Free Guest"
+                required
+              />Free Guest (one guest)</label
+            >
+            <label
+              ><input
+                type="radio"
+                name="guestType"
+                value="Discount Guests"
+              />Discount Guests (unlimited)</label
+            >
+          </fieldset>
+          <label for="guest-signup-names"
+            >Guest names
+            <textarea
+              id="guest-signup-names"
+              name="guestNames"
+              placeholder="Enter one guest name per line"
+              required
+            ></textarea>
+          </label>
+          <input
+            name="website"
+            tabindex="-1"
+            autocomplete="off"
+            aria-hidden="true"
+            style="position: absolute; left: -10000px; width: 1px; height: 1px"
+          />
+          <button type="submit">Sign up</button>
+          <p
+            class="guest-signup-status"
+            id="guest-signup-status"
+            aria-live="polite"
+          ></p>
+        </form>
+      </div>
+    </section>
+    <div
+      class="guestform-thanks"
+      id="guestform-thanks"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="guestform-thanks-title"
+      hidden
+    >
+      <div class="guestform-thanks-card">
+        <h1 id="guestform-thanks-title">Thanks for submitting!</h1>
+        <p>Feel free to submit more guests at any time.</p>
+        <button type="button" id="guestform-submit-more">
+          Submit more guests
+        </button>
+      </div>
+    </div>
+    <div class="crazy-fanart-overlay" aria-hidden="true">
+      <div
+        class="crazy-fanart-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Wanna Go Crazy fan art"
+      >
+        <button
+          class="crazy-fanart-close"
+          type="button"
+          aria-label="Close fan art"
+        >
+          ×
+        </button>
+        <img
+          src="wanna-go-crazy-fanart.webp"
+          alt="Fan art inspired by Wanna Go Crazy"
+        />
+      </div>
+    </div>
+    <!-- Scripts — dependency order matters -->
+    <script src="vendor/three.min.js"></script>
+    <script src="vendor/GLTFLoader.js"></script>
+    <script src="portfolio.js"></script>
+    <script src="site.js"></script>
+  </body>
 </html>

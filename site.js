@@ -636,7 +636,6 @@ document.querySelector('.brand-logo').addEventListener('click',event=>{
   if(document.body.classList.contains('sidequest-guestform-screen'))return;
   if(document.body.classList.contains('white-screen')||document.body.classList.contains('socials-screen')||document.body.classList.contains('work-screen')||document.body.classList.contains('for-you-screen')||document.body.classList.contains('events-screen')||document.body.classList.contains('releases-screen')||document.body.classList.contains('sidequest-guestform-screen')){
     transitionRumble.pause();
-    setHomeAudioCreditsMode(false);
     socialsMotionActive=document.body.classList.contains('socials-screen')||document.body.classList.contains('work-screen');
     forYouMotionActive=document.body.classList.contains('for-you-screen');
     eventsMotionActive=document.body.classList.contains('events-screen');
@@ -683,23 +682,6 @@ document.querySelector('.brand-logo').addEventListener('click',event=>{
     leftElapsed=0;
     leftTarget=0;
     if(paused){leftProgress=0;camera.zoom=8.1;camera.updateProjectionMatrix();group.position.x=modelXAtProgress(leftProgress);group.scale.setScalar(innerWidth/innerHeight<.8?0.9:1);socialsMotionActive=false;forYouMotionActive=false;eventsMotionActive=false;}
-  }else if(document.body.classList.contains('logo-info-screen')){
-    clearTimeout(logoInfoTimer);
-    setHomeAudioCreditsMode(false);
-    document.body.classList.remove('logo-info-screen','logo-intro-screen');
-    document.querySelector('.home-actions').inert=false;
-    document.querySelector('.home-intro-row').inert=false;
-    return;
-  }else if(document.body.classList.contains('logo-intro-screen')){
-    return;
-  }else{
-    setHomeAudioCreditsMode(true);
-    document.body.classList.add('logo-intro-screen');
-    clearTimeout(logoInfoTimer);
-    logoInfoTimer=setTimeout(()=>document.body.classList.add('logo-info-screen'),850);
-    document.querySelector('.home-actions').inert=true;
-    document.querySelector('.home-intro-row').inert=true;
-    return;
   }
   event.currentTarget.animate(
     [{transform:'scale(1)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],
@@ -884,7 +866,6 @@ guestSignupForm.addEventListener('submit',event=>{
     .finally(()=>{submitButton.disabled=false;});
 });
 
-let logoInfoTimer;
 let hashRouteTransition=false;
 let hashRouteTimer=0;
 const homeRoutes={
@@ -996,12 +977,11 @@ function isMainHomeScreen(){
 }
 const homeControlSections=[document.querySelector('.home-intro-row'),document.querySelector('.home-actions')];
 function syncHomeControlAvailability(){
-  const homeActive=isMainHomeScreen()&&!document.body.classList.contains('logo-intro-screen')&&!document.body.classList.contains('logo-info-screen');
+  const homeActive=isMainHomeScreen();
   homeControlSections.forEach(section=>section.inert=!homeActive);
 }
 new MutationObserver(syncHomeControlAvailability).observe(document.body,{attributes:true,attributeFilter:['class']});
 syncHomeControlAvailability();
-function setHomeAudioCreditsMode(){/* Keep the home soundtrack on its direct, reliable media-element output. */}
 function fadeHomePageAudio(targetVolume,shouldPlay,generation){
   cancelAnimationFrame(homePageAudioFadeFrame);
   const startVolume=homePageAudioMasterVolume;
