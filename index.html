@@ -3,7 +3,6 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- Link preview metadata -->
     <meta name="description" content="&#8203;" />
     <meta name="robots" content="nosnippet" />
     <meta property="og:title" content="&#8203;" />
@@ -17,7 +16,6 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body class="home-booting home-model-booting">
-    <!-- Background media and audio -->
     <video
       id="background-video"
       autoplay
@@ -1451,7 +1449,7 @@
         <form class="guest-signup-form" id="guest-signup-form">
           <label for="guest-signup-performer"
             >Which performer are you?
-            <select id="guest-signup-performer" name="performer" required>
+            <select disabled id="guest-signup-performer" name="performer" required>
               <option value="" selected disabled>Select a performer</option>
               <option>djdancer</option>
               <option>SYSTEM ghost</option>
@@ -1474,7 +1472,7 @@
               guests.
             </p>
             <label
-              ><input
+              ><input disabled
                 type="radio"
                 name="guestType"
                 value="Free Guest"
@@ -1482,7 +1480,7 @@
               />Free Guest (one guest)</label
             >
             <label
-              ><input
+              ><input disabled
                 type="radio"
                 name="guestType"
                 value="Discount Guests"
@@ -1491,26 +1489,26 @@
           </fieldset>
           <label for="guest-signup-names"
             >Guest names
-            <textarea
+            <textarea disabled
               id="guest-signup-names"
               name="guestNames"
               placeholder="Enter one guest name per line"
               required
             ></textarea>
           </label>
-          <input
+          <input disabled
             name="website"
             tabindex="-1"
             autocomplete="off"
             aria-hidden="true"
             style="position: absolute; left: -10000px; width: 1px; height: 1px"
           />
-          <button type="submit">Sign up</button>
+          <button disabled type="submit">Submissions closed</button>
           <p
             class="guest-signup-status"
             id="guest-signup-status"
             aria-live="polite"
-          ></p>
+          >Guest list submissions are now closed.</p>
         </form>
       </div>
     </section>

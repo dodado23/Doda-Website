@@ -791,7 +791,6 @@ const guestSignupForm=document.querySelector('#guest-signup-form');
 const guestSignupStatus=document.querySelector('#guest-signup-status');
 const guestformThanks=document.querySelector('#guestform-thanks');
 const guestformSubmitMore=document.querySelector('#guestform-submit-more');
-const guestSignupEndpoint='https://script.google.com/macros/s/AKfycbycy3_NOlryJvCaDCqcsIP2A-fky79IbywNG7SPR_U0jf3hXcouvSGxiVj_JhCfOys9/exec';
 const sidequestGuestPasswordHash='5fe42d64fe53e1fadecc6a868f260640de07bf1276462cfc147e5f542989a8fb';
 function syncSidequestGuestAccess(){
   let unlocked=false;
@@ -842,28 +841,7 @@ guestformSubmitMore.addEventListener('click',()=>{
 });
 guestSignupForm.addEventListener('submit',event=>{
   event.preventDefault();
-  const submission=new FormData(guestSignupForm);
-  const guestNames=String(submission.get('guestNames')||'').split(/\r?\n/).map(name=>name.trim()).filter(Boolean);
-  if(submission.get('guestType')==='Free Guest'&&guestNames.length!==1){
-    guestSignupStatus.textContent='A free guest submission can include one guest name.';
-    return;
-  }
-  if(!guestSignupEndpoint){
-    guestSignupStatus.textContent='The signup form is ready; spreadsheet submission still needs to be connected.';
-    return;
-  }
-  const submitButton=guestSignupForm.querySelector('button[type="submit"]');
-  submitButton.disabled=true;
-  guestSignupStatus.textContent='Sending…';
-  fetch(guestSignupEndpoint,{method:'POST',mode:'no-cors',body:new URLSearchParams(submission)})
-    .then(()=>{
-      guestSignupForm.reset();
-      guestSignupForm.hidden=true;
-      guestformThanks.hidden=false;
-      guestformSubmitMore.focus();
-    })
-    .catch(()=>{guestSignupStatus.textContent='Could not send your signup. Please try again.';})
-    .finally(()=>{submitButton.disabled=false;});
+  guestSignupStatus.textContent='Guest list submissions are now closed.';
 });
 
 let hashRouteTransition=false;
