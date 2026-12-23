@@ -109,6 +109,11 @@ body {
 .site-audio-toggle.model-behind-light {
   filter: grayscale(1) invert(1);
 }
+body.work-screen .site-audio-toggle {
+  color: #fff;
+  filter: none;
+  mix-blend-mode: difference;
+}
 .site-audio-toggle:hover {
   transform: scale(1.12);
 }
@@ -534,6 +539,12 @@ body.work-orders-screen .work-orders-page {
   color: #333;
   text-align: center;
 }
+.orders-form-status:empty {
+  position: absolute;
+  inset-inline-start: 0;
+  width: 0;
+  min-height: 0;
+}
 .work-portfolio-page {
   width: min(1080px, 92vw);
   height: min(86vh, 900px);
@@ -548,6 +559,21 @@ body.work-orders-screen .work-orders-page {
   font-size: clamp(2rem, 5vw, 3.5rem);
   line-height: 1;
   letter-spacing: -0.06em;
+}
+.work-portfolio-page:has(.portfolio-empty:not([hidden])) .work-portfolio-grid {
+  display: none;
+}
+
+.portfolio-empty:not([hidden]) {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  max-width: none;
+  margin: 0;
+  padding: 24px;
+  color: #555;
+  font-size: 1rem;
+  text-align: center;
 }
 .work-portfolio-controls {
   display: flex;
@@ -2870,5 +2896,558 @@ body.playground-screen.playground-unlocked .playground-controls {
     height: 60dvh;
     max-height: 60dvh;
     bottom: 12px;
+  }
+}
+
+/* Commission services */
+.work-info-page {
+  height: auto;
+  max-height: min(88dvh, 900px);
+  padding-bottom: 28px;
+}
+
+.commission-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  align-items: start;
+  gap: 12px;
+}
+
+.commission-card {
+  overflow: hidden;
+  border: 1px solid #111;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.commission-card button {
+  display: grid;
+  width: 100%;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  grid-template-rows: 1fr auto;
+  gap: 12px;
+  min-height: 138px;
+  padding: 18px;
+  background: #fff;
+  color: #111;
+  cursor: pointer;
+  list-style: none;
+}
+
+.commission-card button strong {
+  font-size: 1.1rem;
+  line-height: 1.15;
+}
+
+.commission-card button span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.commission-card button span::after {
+  content: "+";
+  font-size: 1.25rem;
+}
+
+.commission-card button[aria-expanded="true"] span::after {
+  content: "−";
+}
+
+.commission-card button:hover,
+.commission-card button:focus-visible {
+  background: #f3f3f3;
+}
+
+.commission-card button:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: -5px;
+}
+
+.commission-details {
+  padding: 16px;
+  overflow-wrap: anywhere;
+}
+
+.commission-details ul:last-child {
+  margin-bottom: 0;
+}
+
+.commission-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.commission-equipment button,
+.commission-order-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid #111;
+  border-radius: 12px;
+  background: #fff;
+  color: #111;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.commission-equipment button:hover,
+.commission-equipment button:focus-visible,
+.commission-order-button:hover,
+.commission-order-button:focus-visible {
+  background: #f3f3f3;
+}
+
+.commission-order-button:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 3px;
+}
+
+.commission-equipment button span::after {
+  content: "+";
+}
+
+.commission-equipment button[aria-expanded="true"] span::after {
+  content: "−";
+}
+
+.commission-reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.commission-reveal > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.commission-reveal[aria-hidden="false"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.commission-grid[hidden] {
+  display: none;
+}
+
+.commission-grid:not([hidden]) ~ .commission-reveal {
+  display: none;
+}
+
+.work-info-page:has(.commission-grid[hidden]) .commission-equipment {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .work-info-page:has(.commission-grid[hidden]) {
+    padding-top: 22px;
+  }
+
+  .work-info-page:has(.commission-grid[hidden]) > .work-panel-back {
+    display: none;
+  }
+}
+
+.commission-order-button {
+  grid-column: 2;
+}
+
+.commission-card button {
+  height: 138px;
+}
+
+.commission-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.work-info-page .commission-header h1 {
+  left: auto;
+  margin: 0;
+}
+
+.commission-back-button {
+  flex-shrink: 0;
+  padding: 10px 16px;
+  min-height: 44px;
+  border: 1px solid #111;
+  border-radius: 12px;
+  background: #fff;
+  color: #111;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.commission-back-button:hover {
+  background: #f3f3f3;
+}
+
+.work-info-page .commission-price {
+  margin: 0 0 14px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.work-info-page > .commission-reveal .commission-details {
+  padding: 0;
+  text-align: left;
+}
+
+.work-info-page .commission-details h3:first-of-type {
+  margin-top: 0;
+}
+
+.mastering-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.mastering-options section {
+  padding: 12px;
+  border: 1px solid #d3d3d3;
+  border-radius: 12px;
+}
+
+.work-info-page .mastering-options p {
+  margin: 0;
+}
+
+.work-info-page .commission-reveal ul {
+  padding-inline-start: 0;
+  list-style-type: "";
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .commission-reveal {
+    transition: grid-template-rows 598ms cubic-bezier(0.22, 0.61, 0.36, 1),
+      opacity 598ms ease;
+  }
+
+  @starting-style {
+    .work-info-page > .commission-reveal[aria-hidden="false"] {
+      grid-template-rows: 0fr;
+      opacity: 0;
+    }
+  }
+}
+
+.work-info-page > .commission-reveal > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(190px, 30%);
+  align-items: start;
+  gap: 24px;
+}
+
+.commission-examples {
+  display: grid;
+  gap: 10px;
+  padding: 0 0 16px;
+}
+
+.work-info-page .commission-examples h3,
+.work-info-page .commission-examples p {
+  margin: 0;
+}
+
+.work-info-page .commission-examples > h3 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.commission-example-list {
+  display: grid;
+  grid-auto-rows: max-content;
+  align-content: start;
+  gap: 10px;
+  max-height: min(280px, 45dvh);
+  overflow-y: auto;
+  padding: 2px 4px 8px 2px;
+}
+
+.commission-example-list:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 2px;
+}
+
+.commission-examples .work-portfolio-card {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  height: auto;
+  padding: 10px;
+  opacity: var(--example-opacity, 1);
+}
+
+.commission-examples .work-portfolio-card:focus-within {
+  opacity: 1;
+}
+
+.commission-examples .work-portfolio-card-art {
+  width: 52px;
+  height: 52px;
+  border-radius: 6px;
+}
+
+.commission-examples .work-portfolio-card-info {
+  padding: 0;
+}
+
+.work-info-page .commission-examples .work-portfolio-card h2 {
+  margin: 0;
+  min-height: 0;
+  font-size: 0.95rem;
+  line-height: 1.2;
+}
+
+.work-info-page .commission-examples .work-portfolio-card p {
+  min-height: 0;
+  font-size: 0.8rem;
+  line-height: 1.25;
+}
+
+.commission-examples .work-portfolio-platforms {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0;
+}
+
+.commission-examples .work-portfolio-platforms a {
+  min-height: 32px;
+  padding: 5px 8px;
+  font-size: 0.75rem;
+}
+
+@media (max-width: 600px) {
+  .work-info-page > .commission-reveal > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+
+.work-orders-page {
+  padding-bottom: 28px;
+  overflow-x: hidden;
+}
+
+.orders-form {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.orders-form fieldset {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .commission-actions {
+    display: contents;
+  }
+
+  .commission-equipment {
+    margin-top: 24px;
+  }
+
+  .commission-order-button {
+    position: sticky;
+    z-index: 1;
+    bottom: 12px;
+    display: flex;
+    justify-content: center;
+    width: max-content;
+    margin: 24px 0 0 auto;
+  }
+}
+
+.work-info-page,
+.commission-card,
+.commission-equipment button,
+.commission-order-button,
+.commission-back-button,
+.mastering-options section,
+.commission-examples .work-portfolio-card,
+.commission-examples .work-portfolio-platforms a {
+  border-width: 1.2px;
+}
+
+/* Leave the corner logo clear of every Work popup. */
+body.work-screen {
+  --work-logo-clearance: calc(clamp(18px, 3vw, 36px) + min(115.2px, 21.6vw) + 12px);
+}
+
+body.work-screen :is(.work-info-page, .work-tos-page, .work-portfolio-page, .work-orders-page) {
+  top: 50%;
+  max-height: min(900px, calc(100dvh - 2 * var(--work-logo-clearance)));
+}
+
+@media (max-width: 900px) {
+  body.work-screen {
+    --work-logo-clearance: calc(clamp(18px, 3vw, 36px) + min(92px, 19vw) + 12px);
+  }
+}
+
+@media (max-width: 900px) and (max-height: 520px) {
+  body.work-screen {
+    --work-logo-clearance: calc(clamp(18px, 3vw, 36px) + 52px + 12px);
+  }
+}
+
+@media (max-width: 900px) {
+  :is(.work-info-page, .work-tos-page, .work-portfolio-page, .work-orders-page) {
+    padding-top: 12px;
+  }
+
+  .work-panel-back {
+    position: sticky;
+    top: 8px;
+    right: auto;
+    z-index: 3;
+    width: max-content;
+    margin: 0 0 10px auto;
+    background: #fff;
+  }
+
+  .work-info-page:has(.commission-grid[hidden]) {
+    padding-top: 12px;
+  }
+
+  .work-info-page:has(.commission-grid[hidden]) .commission-header {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    padding-block: 8px;
+    background: #fdfdfd;
+  }
+}
+
+/* Keep service details and controls in view, with scrolling in the examples. */
+@media (max-width: 900px) and (min-height: 700px) {
+  .work-info-page:has(.commission-grid[hidden]) {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .work-info-page:has(.commission-grid[hidden]) .commission-header {
+    flex: 0 0 auto;
+    margin-bottom: 8px;
+  }
+
+  .work-info-page > .commission-reveal[aria-hidden="true"] {
+    display: none;
+  }
+
+  .work-info-page > .commission-reveal {
+    min-height: 0;
+  }
+
+  .work-info-page > .commission-reveal > div,
+  .commission-examples {
+    min-height: 0;
+  }
+
+  .commission-examples {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    padding-bottom: 0;
+  }
+
+  .commission-example-list {
+    min-height: 0;
+    overscroll-behavior-y: contain;
+  }
+
+  .work-info-page:has(.commission-grid[hidden]) .commission-order-button {
+    flex: 0 0 auto;
+    margin-top: 12px;
+  }
+
+  .work-info-page .commission-details li,
+  .work-info-page .mastering-options p {
+    font-size: 0.875rem;
+    line-height: 1.3;
+  }
+
+  .work-info-page .commission-details ul {
+    margin-bottom: 10px;
+  }
+
+  .work-info-page .commission-details h3 {
+    margin: 8px 0 5px;
+  }
+
+  .mastering-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: 10px;
+  }
+
+  .mastering-options section {
+    padding: 8px;
+  }
+}
+
+@media (max-width: 600px) and (min-height: 700px) {
+  .work-info-page > .commission-reveal > div {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .work-info-page .commission-details {
+    flex: 0 0 auto;
+  }
+
+  .work-info-page .commission-examples > h3 {
+    font-size: 1rem;
+  }
+}
+
+.work-portfolio-grid .work-portfolio-card:not(.is-filter-hidden) {
+  opacity: var(--example-opacity, 1);
+}
+
+.work-portfolio-grid .work-portfolio-card:not(.is-filter-hidden):focus-within {
+  opacity: 1;
+}
+
+body.work-screen .work-tos-page {
+  display: flex;
+  overflow: hidden;
+  padding: 8px;
+}
+
+.work-tos-scroll {
+  min-width: 0;
+  flex: 1;
+  overflow: auto;
+  padding: calc(clamp(22px, 4vw, 48px) - 8px);
+  scrollbar-color: #bbb transparent;
+}
+
+@media (max-width: 900px) {
+  .work-tos-scroll {
+    padding: 4px 10px 14px;
   }
 }

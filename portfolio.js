@@ -188,7 +188,7 @@ const portfolioSongs = [
 const portfolioGrid = document.querySelector(".work-portfolio-grid");
 const portfolioTemplate = document.querySelector("#portfolio-card-template");
 
-for (const song of portfolioSongs) {
+function createPortfolioCard(song) {
   const card = portfolioTemplate.content.firstElementChild.cloneNode(true);
   card.dataset.credits = song.credit.toLowerCase().split("/").join(" ");
   card.querySelector(".work-portfolio-card-art").src = song.artwork;
@@ -200,5 +200,100 @@ for (const song of portfolioSongs) {
   const [spotify, appleMusic] = platforms.querySelectorAll("a");
   spotify.href = song.spotify;
   appleMusic.href = song.appleMusic;
+  return card;
+}
+
+function observePortfolioEdges(root, fadeThreshold = 0.85) {
+  return new IntersectionObserver(entries => {
+    for (const {target, intersectionRect, boundingClientRect} of entries) {
+      const visible = intersectionRect.height / (boundingClientRect.height || 1);
+        const opacity = Math.min(1, visible / fadeThreshold);
+      target.style.setProperty("--example-opacity", opacity);
+    }
+  }, {
+    root,
+    threshold: Array.from({length: 21}, (_, index) => index / 20),
+  });
+}
+
+const portfolioVisibility = observePortfolioEdges(portfolioGrid, 0.25);
+for (const song of portfolioSongs) {
+  const card = createPortfolioCard(song);
   portfolioGrid.append(card);
+  portfolioVisibility.observe(card);
+}
+
+const commissionExampleCredits = {
+  mastering: ["master"],
+  mixing: ["mix"],
+  bundle: ["mix", "master"],
+  atmos: ["atmos"],
+  production: ["production"],
+};
+
+const usedCommissionExamples = new Set();
+const portfolioWeights = new Map(
+  portfolioSongs.map((song, index) => {
+    const rankWeight = portfolioSongs.length - index;
+    const topFiveBoost = index < 5 ? 4 : 1;
+    return [song, rankWeight * topFiveBoost];
+  }),
+);
+
+function pickCommissionExample(candidates, service) {
+  const weightFor = song => portfolioWeights.get(song)
+    * (service === "mastering" && song.artist === "STARKIDS" ? 4 : 1);
+  const totalWeight = candidates.reduce((total, song) => total + weightFor(song), 0);
+  let draw = Math.random() * totalWeight;
+  return candidates.find(song => {
+    draw -= weightFor(song);
+    return draw < 0;
+  });
+}
+
+for (const service of ["atmos", "production", "mastering", "bundle", "mixing"]) {
+  const credits = commissionExampleCredits[service];
+  const details = document.querySelector(`#commission-${service}-details .commission-details`);
+  const eligible = portfolioSongs.filter(song => {
+    const roles = song.credit.toLowerCase().split("/").map(role => role.trim());
+    return credits.every(credit => roles.includes(credit));
+  });
+  const examples = [];
+  const remaining = [...eligible];
+  while (examples.length < 2 && remaining.length) {
+    const unused = remaining.filter(song => !usedCommissionExamples.has(song));
+    const song = pickCommissionExample(unused.length ? unused : remaining, service);
+    remaining.splice(remaining.indexOf(song), 1);
+    examples.push(song);
+    usedCommissionExamples.add(song);
+  }
+
+  const box = document.createElement("aside");
+  box.className = "commission-examples";
+  const heading = document.createElement("h3");
+  heading.textContent = "Portfolio examples";
+  box.append(heading);
+
+  if (!examples.length) {
+    const message = document.createElement("p");
+    message.textContent = "No examples listed yet.";
+    box.append(message);
+  }
+
+  if (examples.length) {
+    const list = document.createElement("div");
+    list.className = "commission-example-list";
+    list.tabIndex = 0;
+    list.setAttribute("role", "region");
+    list.setAttribute("aria-label", "Portfolio examples");
+    const visibilityObserver = observePortfolioEdges(list);
+    for (const song of [...examples, ...remaining]) {
+      const card = createPortfolioCard(song);
+      list.append(card);
+      visibilityObserver.observe(card);
+    }
+    box.append(list);
+  }
+
+  details.after(box);
 }

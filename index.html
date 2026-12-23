@@ -118,234 +118,327 @@
       <button class="work-panel-back" type="button" aria-label="Close tab">
         ← Back
       </button>
-      <h1>Details of Available Services</h1>
-      <p><strong>All prices in USD.</strong></p>
-      <h2>Song Mastering — $150</h2>
-      <ul>
-        <li>Hybrid analogue and digital mastering chain</li>
-        <li>Final master delivered in 48 kHz, 32-bit WAV</li>
-        <li>Lead time up to 1 week</li>
-      </ul>
-      <h2>Song Mixing — $300</h2>
-      <ul>
-        <li>Full mix using a hybrid analogue and digital chain</li>
-        <li>Any stems accepted, including vocals and instruments</li>
-        <li>Lead time up to 1 week</li>
-      </ul>
-      <h2>Mix &amp; Master Bundle — $350</h2>
-      <ul>
-        <li>Complete mix and master with full deliverables</li>
-        <li>Ideal for release-ready tracks</li>
-        <li>Lead time up to 1 week</li>
-      </ul>
-      <h2>Atmos Mixing &amp; Master — Coming Soon</h2>
-      <ul>
-        <li>Dolby Atmos workflow with spatial mixing suite</li>
-        <li>Multi-format exports: ADM, stereo fold-down, and binaural</li>
-      </ul>
-      <h2>Song Production - Contact For Pricing and Orders</h2>
-      <ul>
-        <li>Full Song Instrumental Writing and Production</li>
-        <li>Vocal Engineering Optional</li>
-        <li>Mixing/Mastering Optional</li>
-      </ul>
-      <h1>Commission Requirements</h1>
-      <h2>Mastering Commissions</h2>
-      <ul>
-        <li>Rendered mixdown or mixed stems; 48 kHz, 32-bit WAV preferred</li>
-        <li>Email address and contact information</li>
-        <li>Reference tracks</li>
-        <li>Requested deliverables; default is 48 kHz, 32-bit WAV</li>
-      </ul>
-      <h2>Mixing Commissions</h2>
-      <ul>
-        <li>Full rendered stems; 48 kHz, 32-bit WAV preferred</li>
-        <li>Email address and contact information</li>
-        <li>Reference tracks</li>
-        <li>Requested deliverables; default is 48 kHz, 32-bit WAV</li>
-      </ul>
-      <h2>Mixing &amp; Mastering Commissions</h2>
-      <ul>
-        <li>Full rendered stems; 48 kHz, 32-bit WAV preferred</li>
-        <li>Email address and contact information</li>
-        <li>Reference tracks</li>
-        <li>Requested deliverables; default is 48 kHz, 32-bit WAV</li>
-      </ul>
-      <h2>Dolby Atmos Mix &amp; Master</h2>
-      <ul>
-        <li>
-          Fully rendered stems, including dry versions of vocals and tracks with
-          reverb; 48 kHz, 32-bit WAV preferred
-        </li>
-        <li>Email address and contact information</li>
-        <li>Reference tracks</li>
-        <li>Requested deliverables; default is 48 kHz, 32-bit WAV</li>
-      </ul>
-      <h2>Song Production</h2>
-      <ul>
-        <li>Contact for discussion about details</li>
-      </ul>
-      <h1>Equipment</h1>
-      <h2>Mixing &amp; Mastering Equipment</h2>
-      <ul>
-        <li>Monitoring: Genelec 8040B ×2 + Genelec 7050C</li>
-        <li>Calibration: Sonarworks</li>
-        <li>Headphones: DT 1990 Pro</li>
-        <li>Conversion: Universal Audio Apollo x6, Apollo 8, Apollo Twin X</li>
-        <li>Mastering compression: Elysia Xpressor</li>
-        <li>Mastering saturator: Singular Audio Tubedrve</li>
-        <li>Bus compressor: Warm Audio BUS-COMP</li>
-        <li>Microphone preamp: Warm Audio WA73</li>
-      </ul>
-      <h2>Mixing &amp; Mastering Software</h2>
-      <ul>
-        <li>DAW: Ableton Live 12</li>
-        <li>iZotope RX 11</li>
-        <li>FabFilter Plugin Suite</li>
-        <li>oeksound Spiff, Soothe, Bloom</li>
-        <li>Cradle: The God Particle, The Spirit</li>
-        <li>
-          Sonnox: Oxford Inflator, Oxford Dynamics, Oxford Envolution, Oxford
-          Repair Bundle
-        </li>
-        <li>Soundtoys Plugin Suite</li>
-        <li>Goodhertz Plugin Suite</li>
-        <li>Kilohearts Plugin Suite</li>
-        <li>Sonible Plugin Suite</li>
-        <li>Celemony Melodyne</li>
-        <li>Dolby Atmos Renderer</li>
-      </ul>
+      <header class="commission-header">
+        <h1 id="commission-heading" tabindex="-1">Available Services</h1>
+        <button class="commission-back-button" type="button" hidden>← Back</button>
+      </header>
+      <p class="commission-price" hidden></p>
+      <div class="commission-grid">
+        <div class="commission-card">
+          <button type="button" aria-expanded="false" aria-controls="commission-mastering-details">
+            <strong>Mastering</strong>
+            <span>$100–$150 USD</span>
+          </button>
+
+        </div>
+        <div class="commission-card">
+          <button type="button" aria-expanded="false" aria-controls="commission-mixing-details">
+            <strong>Mixing</strong>
+            <span>$300 USD</span>
+          </button>
+
+        </div>
+        <div class="commission-card">
+          <button type="button" aria-expanded="false" aria-controls="commission-bundle-details">
+            <strong>Mix/Master Bundle</strong>
+            <span>$350 USD</span>
+          </button>
+
+        </div>
+        <div class="commission-card">
+          <button type="button" aria-expanded="false" aria-controls="commission-atmos-details">
+            <strong>Atmos</strong>
+            <span>Coming soon</span>
+          </button>
+
+        </div>
+        <div class="commission-card">
+          <button type="button" aria-expanded="false" aria-controls="commission-production-details">
+            <strong>Production</strong>
+            <span>Contact for pricing</span>
+          </button>
+
+        </div>
+      </div>
+      <div class="commission-reveal" id="commission-mastering-details" aria-hidden="true" inert>
+        <div>
+          <div class="commission-details">
+            <div class="mastering-options">
+              <section>
+                <h3>Stereo Mastering</h3>
+                <p><strong>$100 USD</strong></p>
+                <p>Send a single rendered stereo mix.</p>
+              </section>
+              <section>
+                <h3>Stem Mastering</h3>
+                <p><strong>$150 USD</strong></p>
+                <p>Send separate rendered stems from your mix.</p>
+              </section>
+            </div>
+            <h3>Details</h3>
+            <ul>
+              <li>Hybrid analogue and digital mastering chain</li>
+              <li>Final master delivered in 48 kHz, 32-bit WAV</li>
+              <li>Lead time up to 1 week</li>
+            </ul>
+            <h3>Requirements</h3>
+            <ul>
+              <li>48 kHz, 32-bit WAV files preferred</li>
+              <li>Email address and contact information</li>
+              <li>Reference tracks</li>
+              <li>Requested deliverables; default is 48 kHz, 32-bit WAV</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="commission-reveal" id="commission-mixing-details" aria-hidden="true" inert>
+        <div>
+          <div class="commission-details">
+            <h3>Details</h3>
+            <ul>
+              <li>Full mix using a hybrid analogue and digital chain</li>
+              <li>Any stems accepted, including vocals and instruments</li>
+              <li>Lead time up to 1 week</li>
+            </ul>
+            <h3>Requirements</h3>
+            <ul>
+              <li>Full rendered stems; 48 kHz, 32-bit WAV preferred</li>
+              <li>Email address and contact information</li>
+              <li>Reference tracks</li>
+              <li>Requested deliverables; default is 48 kHz, 32-bit WAV</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="commission-reveal" id="commission-bundle-details" aria-hidden="true" inert>
+        <div>
+          <div class="commission-details">
+            <h3>Details</h3>
+            <ul>
+              <li>Complete mix and master with full deliverables</li>
+              <li>Ideal for release-ready tracks</li>
+              <li>Lead time up to 1 week</li>
+            </ul>
+            <h3>Requirements</h3>
+            <ul>
+              <li>Full rendered stems; 48 kHz, 32-bit WAV preferred</li>
+              <li>Email address and contact information</li>
+              <li>Reference tracks</li>
+              <li>Requested deliverables; default is 48 kHz, 32-bit WAV</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="commission-reveal" id="commission-atmos-details" aria-hidden="true" inert>
+        <div>
+          <div class="commission-details">
+            <h3>Details</h3>
+            <ul>
+              <li>Dolby Atmos workflow with spatial mixing suite</li>
+              <li>Multi-format exports: ADM, stereo fold-down, and binaural</li>
+            </ul>
+            <h3>Requirements</h3>
+            <ul>
+              <li>
+                Fully rendered stems, including dry versions of vocals and tracks with
+                reverb; 48 kHz, 32-bit WAV preferred
+              </li>
+              <li>Email address and contact information</li>
+              <li>Reference tracks</li>
+              <li>Requested deliverables; default is 48 kHz, 32-bit WAV</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="commission-reveal" id="commission-production-details" aria-hidden="true" inert>
+        <div>
+          <div class="commission-details">
+            <h3>Details</h3>
+            <ul>
+              <li>Full Song Instrumental Writing and Production</li>
+              <li>Vocal Engineering Optional</li>
+              <li>Mixing/Mastering Optional</li>
+            </ul>
+            <h3>Requirements</h3>
+            <ul>
+                  <li>Email to discuss pricing and orders</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="commission-actions">
+        <div class="commission-equipment">
+          <button type="button" aria-expanded="false" aria-controls="commission-equipment-details">Equipment and software <span aria-hidden="true"></span></button>
+          <div class="commission-reveal" id="commission-equipment-details" aria-hidden="true" inert>
+            <div>
+              <h2>Equipment</h2>
+              <ul>
+                <li>Monitoring: Genelec 8040B ×2 + Genelec 7050C</li>
+                <li>Calibration: Sonarworks</li>
+                <li>Headphones: DT 1990 Pro</li>
+                <li>Conversion: Universal Audio Apollo x6, Apollo 8, Apollo Twin X</li>
+                <li>Mastering compression: Elysia Xpressor</li>
+                <li>Mastering saturator: Singular Audio Tubedrve</li>
+                <li>Bus compressor: Warm Audio BUS-COMP</li>
+                <li>Microphone preamp: Warm Audio WA73</li>
+              </ul>
+              <h2>Software</h2>
+              <ul>
+                <li>DAW: Ableton Live 12</li>
+                <li>iZotope RX 11</li>
+                <li>FabFilter Plugin Suite</li>
+                <li>oeksound Spiff, Soothe, Bloom</li>
+                <li>Cradle: The God Particle, The Spirit</li>
+                <li>
+                  Sonnox: Oxford Inflator, Oxford Dynamics, Oxford Envolution, Oxford
+                  Repair Bundle
+                </li>
+                <li>Soundtoys Plugin Suite</li>
+                <li>Goodhertz Plugin Suite</li>
+                <li>Kilohearts Plugin Suite</li>
+                <li>Sonible Plugin Suite</li>
+                <li>Celemony Melodyne</li>
+                <li>Dolby Atmos Renderer</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <button class="commission-order-button" type="button">Order</button>
+      </div>
     </section>
     <section
       class="work-tos-page"
       aria-label="Terms of Service"
       aria-hidden="true"
     >
-      <button class="work-panel-back" type="button" aria-label="Close tab">
-        ← Back
-      </button>
-      <header class="work-tos-brand">
-        <img src="logo-black.png" alt="" />
-        <h1>Doda</h1>
-      </header>
-      <h1>Terms of Service</h1>
-      <p>
-        <strong>Effective Date: 22/07/2025</strong><br /><strong
-          >Last Updated: 22/07/2025</strong
-        >
-      </p>
-      <h2>1. Services Offered</h2>
-      <p>We provide professional audio post-production services, including:</p>
-      <ul>
-        <li>Music Mixing</li>
-        <li>Music Mastering</li>
-        <li>Music Mixing + Mastering</li>
-        <li>Dolby Atmos Mixing + Mastering</li>
-      </ul>
-      <p>
-        All services are delivered digitally and customized to each client’s
-        creative needs and technical requirements.
-      </p>
-      <h2>2. Payment Terms</h2>
-      <ul>
-        <li>
-          Full payment must be made before work begins, unless otherwise agreed
-          in writing (for example, Gumroad 50% deposits).
-        </li>
-        <li>Prices are listed in USD and may vary based on project scope.</li>
-        <li>
-          Payments are accepted through PayPal. Alternative arrangements can be
-          discussed.
-        </li>
-        <li>All sales are final unless otherwise stated.</li>
-      </ul>
-      <h2>3. Turnaround Time</h2>
-      <ul>
-        <li>
-          Typical delivery is within 7 business days after receiving all
-          necessary files and payment.
-        </li>
-        <li>Rush services may be available for an additional fee.</li>
-        <li>
-          We are not responsible for delays caused by incomplete or incorrect
-          client submissions.
-        </li>
-      </ul>
-      <h2>4. Revisions</h2>
-      <ul>
-        <li>
-          All packages include 5 rounds of minor revisions, such as volume
-          changes and EQ tweaks.
-        </li>
-        <li>Additional revisions may incur extra charges.</li>
-        <li>
-          Major changes, such as replacing stems, arrangement changes, or new
-          mixes, are considered a new project and billed accordingly.
-        </li>
-      </ul>
-      <h2>5. File Delivery &amp; Backup</h2>
-      <ul>
-        <li>
-          Final masters and mixdowns will be delivered in the client’s requested
-          format. Otherwise, the default is 48 kHz, 32-bit WAV. Dolby Atmos
-          mixes are delivered in ADM or other approved formats as discussed.
-        </li>
-        <li>
-          You are responsible for downloading and backing up your files upon
-          delivery.
-        </li>
-        <li>
-          Deliverables will remain uploaded for at least 30 days. After that,
-          recovery may not be possible.
-        </li>
-      </ul>
-      <h2>6. Client Responsibilities</h2>
-      <ul>
-        <li>
-          You agree to provide high-quality, properly labeled audio files.
-        </li>
-        <li>
-          You confirm that you have the legal right to use and distribute all
-          audio submitted for mixing or mastering.
-        </li>
-      </ul>
-      <h2>7. Intellectual Property</h2>
-      <ul>
-        <li>You retain full ownership of your original audio content.</li>
-        <li>
-          Payment in full is required before you may distribute or monetize the
-          final masters.
-        </li>
-      </ul>
-      <h2>8. Cancellation &amp; Refund Policy</h2>
-      <ul>
-        <li>You may cancel a project before work begins for a full refund.</li>
-        <li>
-          If we cannot complete your project, a partial or full refund may be
-          issued depending on the progress made.
-        </li>
-      </ul>
-      <h2>9. Limitation of Liability</h2>
-      <ul>
-        <li>
-          We strive to provide high-quality professional services, but are not
-          liable for damages resulting from use or inability to use the
-          delivered material.
-        </li>
-        <li>
-          Our total liability will not exceed the amount paid for the specific
-          service in question.
-        </li>
-      </ul>
-      <h2>10. Changes to These Terms</h2>
-      <p>
-        We reserve the right to modify these Terms at any time. Updates will be
-        posted on this page with the effective date. Continued use of the
-        Services after changes constitutes acceptance.
-      </p>
-      <h2>11. Contact</h2>
-      <p>For questions or concerns, contact:</p>
-      <p><strong>Email: mgmt@dodamusic.com</strong></p>
+      <div class="work-tos-scroll">
+        <button class="work-panel-back" type="button" aria-label="Close tab">
+          ← Back
+        </button>
+        <header class="work-tos-brand">
+          <img src="logo-black.png" alt="" />
+          <h1>Doda</h1>
+        </header>
+        <h1>Terms of Service</h1>
+        <p>
+          <strong>Effective Date: 23/12/2026</strong><br /><strong
+            >Last Updated: 23/12/2026</strong
+          >
+        </p>
+        <h2>1. Services Offered</h2>
+        <p>We provide professional audio post-production services, including:</p>
+        <ul>
+          <li>Music Mixing</li>
+          <li>Music Mastering</li>
+          <li>Music Mixing + Mastering</li>
+          <li>Dolby Atmos Mixing + Mastering</li>
+          <li>Song Production</li>
+        </ul>
+        <p>
+          All services are delivered digitally and customized to each client’s
+          creative needs and technical requirements.
+        </p>
+        <h2>2. Payment Terms</h2>
+        <ul>
+          <li>
+            Full payment must be made before work begins, unless otherwise agreed
+            in writing (for example, Gumroad 50% deposits).
+          </li>
+          <li>Prices are listed in USD and may vary based on project scope.</li>
+          <li>
+            Payments are accepted through PayPal. Alternative arrangements can be
+            discussed.
+          </li>
+          <li>All sales are final unless otherwise stated.</li>
+        </ul>
+        <h2>3. Turnaround Time</h2>
+        <ul>
+          <li>
+            Typical delivery is within 7 business days after receiving all
+            necessary files and payment.
+          </li>
+          <li>Rush services may be available for an additional fee.</li>
+          <li>
+            We are not responsible for delays caused by incomplete or incorrect
+            client submissions.
+          </li>
+        </ul>
+        <h2>4. Revisions</h2>
+        <ul>
+          <li>
+            All packages include 5 rounds of minor revisions, such as volume
+            changes and EQ tweaks.
+          </li>
+          <li>Additional revisions may incur extra charges.</li>
+          <li>
+            Major changes, such as replacing stems, arrangement changes, or new
+            mixes, are considered a new project and billed accordingly.
+          </li>
+        </ul>
+        <h2>5. File Delivery &amp; Backup</h2>
+        <ul>
+          <li>
+            Final masters and mixdowns will be delivered in the client’s requested
+            format. Otherwise, the default is 48 kHz, 32-bit WAV. Dolby Atmos
+            mixes are delivered in ADM or other approved formats as discussed.
+          </li>
+          <li>
+            You are responsible for downloading and backing up your files upon
+            delivery.
+          </li>
+          <li>
+            Deliverables will remain uploaded for at least 30 days. After that,
+            recovery may not be possible.
+          </li>
+        </ul>
+        <h2>6. Client Responsibilities</h2>
+        <ul>
+          <li>
+            You agree to provide high-quality, properly labeled audio files.
+          </li>
+          <li>
+            You confirm that you have the legal right to use and distribute all
+            audio submitted for mixing or mastering.
+          </li>
+        </ul>
+        <h2>7. Intellectual Property</h2>
+        <ul>
+          <li>You retain full ownership of your original audio content.</li>
+          <li>
+            Payment in full is required before you may distribute or monetize the
+            final masters.
+          </li>
+        </ul>
+        <h2>8. Cancellation &amp; Refund Policy</h2>
+        <ul>
+          <li>You may cancel a project before work begins for a full refund.</li>
+          <li>
+            If we cannot complete your project, a partial or full refund may be
+            issued depending on the progress made.
+          </li>
+        </ul>
+        <h2>9. Limitation of Liability</h2>
+        <ul>
+          <li>
+            We strive to provide high-quality professional services, but are not
+            liable for damages resulting from use or inability to use the
+            delivered material.
+          </li>
+          <li>
+            Our total liability will not exceed the amount paid for the specific
+            service in question.
+          </li>
+        </ul>
+        <h2>10. Changes to These Terms</h2>
+        <p>
+          We reserve the right to modify these Terms at any time. Updates will be
+          posted on this page with the effective date. Continued use of the
+          Services after changes constitutes acceptance.
+        </p>
+        <h2>11. Contact</h2>
+        <p>For questions or concerns, contact:</p>
+        <p><strong>Email: mgmt@dodamusic.com</strong></p>
+      </div>
     </section>
     <section
       class="work-portfolio-page"
@@ -363,6 +456,7 @@
           <option value="mix">Mix</option>
           <option value="master">Master</option>
           <option value="production">Production</option>
+          <option value="atmos">Atmos</option>
         </select>
       </div>
       <template id="portfolio-card-template">
@@ -389,6 +483,7 @@
         </article>
       </template>
       <div class="work-portfolio-grid" aria-label="Selected songs"></div>
+      <p class="portfolio-empty" role="status" hidden>No tracks listed yet.</p>
     </section>
     <section
       class="work-orders-page"
@@ -398,7 +493,7 @@
       <button class="work-panel-back" type="button" aria-label="Close tab">
         ← Back
       </button>
-      <h1>Commission Form</h1>
+      <h1>Order Form</h1>
       <form class="orders-form" id="orders-form" novalidate>
         <label
           >Email address *<input
@@ -424,6 +519,10 @@
               value="Twitter"
             />Twitter</label
           >
+          <label>
+            <input type="radio" name="contactMethod" value="Instagram" />
+            Instagram
+          </label>
           <label
             ><input
               type="radio"
@@ -446,28 +545,43 @@
               name="commissionType"
               value="Song Mastering"
               required
-            />Song Mastering</label
+            />Song Mastering ($100–$150 USD)</label
           >
           <label
             ><input
               type="radio"
               name="commissionType"
               value="Album / EP Mastering"
-            />Album / EP Mastering</label
+            />Album / EP Mastering (Contact for pricing)</label
           >
           <label
             ><input
               type="radio"
               name="commissionType"
               value="Mixing + Mastering"
-            />Mixing + Mastering</label
+            />Mixing + Mastering ($350 USD)</label
           >
+          <label>
+            <input type="radio" name="commissionType" value="Song Production" />
+            Song Production (Contact for pricing)
+          </label>
         </fieldset>
         <section
           class="orders-section"
           data-commission-section="Song Mastering"
           hidden
         >
+          <fieldset>
+            <legend>Mastering Type *</legend>
+            <label>
+              <input type="radio" name="masteringType" value="Stereo Mastering" />
+              Stereo Mastering ($100 USD)
+            </label>
+            <label>
+              <input type="radio" name="masteringType" value="Stem Mastering" />
+              Stem Mastering ($150 USD)
+            </label>
+          </fieldset>
           <h2>File Submission — Song Mastering</h2>
           <p class="orders-instructions">
             All tracks must be in WAV 24-bit format. Upload your files to
@@ -532,8 +646,15 @@
             clean) *<input type="text" name="mixMasterDescription"
           /></label>
         </section>
+        <section class="orders-section" data-commission-section="Song Production" hidden>
+          <h2>Song Production Brief</h2>
+          <label>
+            Tell me about your project *
+            <textarea name="productionDescription" rows="4"></textarea>
+          </label>
+        </section>
         <input name="requestId" type="hidden" value="" />
-        <button type="submit">Submit commission</button>
+        <button type="submit">Submit Order</button>
         <p
           class="orders-form-status"
           id="orders-form-status"
@@ -1407,127 +1528,6 @@
         <p class="playground-error" aria-live="polite"></p>
       </form>
     </section>
-    <button
-      class="sidequest-guestform-route"
-      type="button"
-      hidden
-      aria-hidden="true"
-      tabindex="-1"
-    ></button>
-    <!-- Sidequest guest list -->
-    <section
-      class="sidequest-guestform-page"
-      aria-label="Sidequest Guest List Form"
-      aria-hidden="true"
-    >
-      <div class="guestform-lock-card" id="guestform-lock-card">
-        <h1>Sidequest Guest List Form</h1>
-        <p>Enter the password to continue.</p>
-        <form class="guestform-password-form" id="guestform-password-form">
-          <label for="guestform-password-input">Password</label>
-          <input
-            id="guestform-password-input"
-            name="password"
-            type="password"
-            autocomplete="off"
-            required
-          />
-          <button type="submit">Enter</button>
-          <p
-            class="guestform-password-error"
-            id="guestform-password-error"
-            aria-live="polite"
-          ></p>
-        </form>
-      </div>
-      <div
-        class="guestform-unlocked-content"
-        id="guestform-unlocked-content"
-        hidden
-      >
-        <h1>Sidequest Guest List Form</h1>
-        <form class="guest-signup-form" id="guest-signup-form">
-          <label for="guest-signup-performer"
-            >Which performer are you?
-            <select disabled id="guest-signup-performer" name="performer" required>
-              <option value="" selected disabled>Select a performer</option>
-              <option>djdancer</option>
-              <option>SYSTEM ghost</option>
-              <option>Calum X</option>
-              <option>purityleech</option>
-              <option>44</option>
-              <option>SLEEPYHEVD</option>
-              <option>Doda</option>
-              <option>IQYU</option>
-              <option>Echo</option>
-              <option>N33T</option>
-              <option>Steffen yoshiki</option>
-              <option>Levi</option>
-            </select>
-          </label>
-          <fieldset class="guest-list-type">
-            <legend>Guest List Type Submission</legend>
-            <p class="guest-list-reminder">
-              Each performer is allowed 1 free guest and unlimited discount
-              guests.
-            </p>
-            <label
-              ><input disabled
-                type="radio"
-                name="guestType"
-                value="Free Guest"
-                required
-              />Free Guest (one guest)</label
-            >
-            <label
-              ><input disabled
-                type="radio"
-                name="guestType"
-                value="Discount Guests"
-              />Discount Guests (unlimited)</label
-            >
-          </fieldset>
-          <label for="guest-signup-names"
-            >Guest names
-            <textarea disabled
-              id="guest-signup-names"
-              name="guestNames"
-              placeholder="Enter one guest name per line"
-              required
-            ></textarea>
-          </label>
-          <input disabled
-            name="website"
-            tabindex="-1"
-            autocomplete="off"
-            aria-hidden="true"
-            style="position: absolute; left: -10000px; width: 1px; height: 1px"
-          />
-          <button disabled type="submit">Submissions closed</button>
-          <p
-            class="guest-signup-status"
-            id="guest-signup-status"
-            aria-live="polite"
-          >Guest list submissions are now closed.</p>
-        </form>
-      </div>
-    </section>
-    <div
-      class="guestform-thanks"
-      id="guestform-thanks"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="guestform-thanks-title"
-      hidden
-    >
-      <div class="guestform-thanks-card">
-        <h1 id="guestform-thanks-title">Thanks for submitting!</h1>
-        <p>Feel free to submit more guests at any time.</p>
-        <button type="button" id="guestform-submit-more">
-          Submit more guests
-        </button>
-      </div>
-    </div>
     <div class="crazy-fanart-overlay" aria-hidden="true">
       <div
         class="crazy-fanart-dialog"

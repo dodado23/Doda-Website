@@ -376,9 +376,6 @@ siteAudioToggle.addEventListener('click',()=>{
   siteAudioMuted=!siteAudioMuted;
   try{localStorage.setItem('doda-site-audio-muted',String(siteAudioMuted));}catch{}
   applySiteAudioMute();
-  if(document.body.classList.contains('sidequest-guestform-screen')&&!siteAudioMuted){
-    forYouAudio.play().catch(error=>console.warn('For You audio could not start:',error));
-  }
 });
 function playInterfaceClickSound(){
   interfaceClickAudio.pause();
@@ -387,7 +384,7 @@ function playInterfaceClickSound(){
 }
 document.addEventListener('click',event=>{
   if(event.target.closest('.track-list'))return;
-  if(!event.target.closest('.brand-logo, .social-links .social-link, .track-list button, .track-links a, .for-you-streaming a, .event-ticket, .guest-signup-form button[type="submit"], #guestform-submit-more'))return;
+  if(!event.target.closest('.brand-logo, .social-links .social-link, .track-list button, .track-links a, .for-you-streaming a, .event-ticket'))return;
   playInterfaceClickSound();
 },true);
 const homeButtonAudio=document.querySelector('#home-button-audio');
@@ -503,11 +500,89 @@ document.querySelector('.work-button').addEventListener('click',()=>{
   if(paused){leftProgress=1;camera.zoom=8.1*3.2;camera.updateProjectionMatrix();group.position.set(modelXAtProgress(leftProgress),modelYForCurrentPage(innerWidth/innerHeight<.8),0);}
 });
 const workInfoPage=document.querySelector('.work-info-page');
+const commissionToggles=workInfoPage.querySelectorAll('.commission-card button, .commission-equipment button');
+const commissionGrid=workInfoPage.querySelector('.commission-grid');
+const commissionHeading=document.getElementById('commission-heading');
+const commissionPrice=workInfoPage.querySelector('.commission-price');
+const commissionBack=workInfoPage.querySelector('.commission-back-button');
+let activeCommission=null;
+const workPopupResizeAnimations=new WeakMap();
+const commissionTransition={duration:598,easing:'cubic-bezier(0.22, 0.61, 0.36, 1)'};
+
+function resizeWorkPopup(popup,previousHeight){
+  workPopupResizeAnimations.get(popup)?.cancel();
+  const nextHeight=popup.offsetHeight;
+  if(previousHeight!==nextHeight){
+    const animation=popup.animate(
+      [
+        {height: `${previousHeight}px`, overflow: 'hidden'},
+        {height: `${nextHeight}px`, overflow: 'hidden'},
+      ],
+      commissionTransition
+    );
+    workPopupResizeAnimations.set(popup,animation);
+  }
+}
+
+function resetCommissionView(restoreFocus=false){
+  const previousCommission=activeCommission;
+  activeCommission=null;
+  commissionGrid.hidden=false;
+  commissionBack.hidden=true;
+  commissionPrice.hidden=true;
+  commissionHeading.textContent='Available Services';
+  commissionToggles.forEach(toggle=>{
+    const details=document.getElementById(toggle.getAttribute('aria-controls'));
+    toggle.setAttribute('aria-expanded','false');
+    details.setAttribute('aria-hidden','true');
+    details.inert=true;
+  });
+  if(restoreFocus)previousCommission?.focus();
+}
+
+commissionBack.addEventListener('click',()=>{
+  const previousHeight=workInfoPage.offsetHeight;
+  resetCommissionView(true);
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)resizeWorkPopup(workInfoPage,previousHeight);
+});
+commissionToggles.forEach(button=>button.addEventListener('click',()=>{
+  const shouldOpen=button.getAttribute('aria-expanded')==='false';
+  const switchingFromEquipment=shouldOpen&&button.closest('.commission-card')
+    &&workInfoPage.querySelector('.commission-equipment button[aria-expanded="true"]')
+    &&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const previousHeight=switchingFromEquipment?workInfoPage.offsetHeight:0;
+  commissionToggles.forEach(toggle=>{
+    const open=toggle===button&&shouldOpen;
+    const details=document.getElementById(toggle.getAttribute('aria-controls'));
+    toggle.setAttribute('aria-expanded',String(open));
+    details.setAttribute('aria-hidden',String(!open));
+    details.inert=!open;
+  });
+  if(shouldOpen&&button.closest('.commission-card')){
+    activeCommission=button;
+    commissionHeading.textContent=button.querySelector('strong').textContent;
+    commissionPrice.textContent=button.querySelector('span').textContent;
+    const serviceDetails=document.getElementById(button.getAttribute('aria-controls'));
+    serviceDetails.querySelector('.commission-details').prepend(commissionPrice);
+    commissionPrice.hidden=false;
+    commissionGrid.hidden=true;
+    commissionBack.hidden=false;
+    commissionHeading.focus({preventScroll:true});
+    workInfoPage.scrollTop=0;
+    if(switchingFromEquipment){
+      serviceDetails.style.transition='none';
+      resizeWorkPopup(workInfoPage,previousHeight);
+      serviceDetails.animate([{opacity:0},{opacity:1}],commissionTransition);
+      serviceDetails.style.removeProperty('transition');
+    }
+  }
+}));
 const workTosPage=document.querySelector('.work-tos-page');
 const workPortfolioPage=document.querySelector('.work-portfolio-page');
 const workOrdersPage=document.querySelector('.work-orders-page');
 document.querySelector('.work-info-button').addEventListener('click',event=>{
   event.stopPropagation();
+  resetCommissionView();
   document.body.classList.add('work-info-screen');
   workInfoPage.setAttribute('aria-hidden','false');
 });
@@ -539,9 +614,11 @@ document.querySelector('.work-portfolio-button').addEventListener('click',event=
 });
 const workPortfolioCreditFilter=document.querySelector('#work-portfolio-credit-filter');
 const workPortfolioCards=[...workPortfolioPage.querySelectorAll('.work-portfolio-card')];
+const portfolioEmpty=workPortfolioPage.querySelector('.portfolio-empty');
 const workPortfolioReducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 workPortfolioCreditFilter.addEventListener('change',()=>{
   const selectedCredit=workPortfolioCreditFilter.value;
+  portfolioEmpty.hidden=selectedCredit==='all'||workPortfolioCards.some(card=>card.dataset.credits.split(/\s+/).includes(selectedCredit));
   workPortfolioCards.forEach(card=>{
     const matches=selectedCredit==='all'||card.dataset.credits.split(/\s+/).includes(selectedCredit);
     clearTimeout(card.portfolioFilterTimer);
@@ -569,11 +646,13 @@ workPortfolioCreditFilter.addEventListener('change',()=>{
     }
   });
 });
-document.querySelector('.work-orders-button').addEventListener('click',event=>{
+document.querySelectorAll('.work-orders-button, .commission-order-button').forEach(button=>button.addEventListener('click',event=>{
   event.stopPropagation();
+  closeWorkPanel();
   document.body.classList.add('work-orders-screen');
   workOrdersPage.setAttribute('aria-hidden','false');
-});
+  if(button.matches('.commission-order-button'))workOrdersPage.querySelector('input[type="email"]').focus();
+}));
 const ordersForm=document.querySelector('#orders-form');
 const ordersFormStatus=document.querySelector('#orders-form-status');
 const ordersSubmissionEndpoint='https://script.google.com/macros/s/AKfycby0P-cjfnx9Mqf3ROzeloFRJ9DfCUtILLeGyQPjjMr5nTjArC8cs0B5ME6zl4b3Gn8DOg/exec';
@@ -584,11 +663,24 @@ function syncOrderCommissionSections(){
   orderCommissionSections.forEach(section=>{
     const active=section.dataset.commissionSection===selected;
     section.hidden=!active;
-    section.querySelectorAll('input').forEach(input=>{input.disabled=!active;input.required=active;});
+    section.querySelectorAll('input, textarea').forEach(input=>{input.disabled=!active;input.required=active;});
   });
 }
-orderCommissionInputs.forEach(input=>input.addEventListener('change',syncOrderCommissionSections));
+orderCommissionInputs.forEach(input=>input.addEventListener('change',()=>{
+  const previousHeight=workOrdersPage.offsetHeight;
+  syncOrderCommissionSections();
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    resizeWorkPopup(workOrdersPage,previousHeight);
+  }
+}));
 syncOrderCommissionSections();
+ordersForm.addEventListener('formdata',event=>{
+  const masteringType=event.formData.get('masteringType');
+  if(event.formData.get('commissionType')==='Song Mastering'&&masteringType){
+    const description=event.formData.get('songMasteringDescription');
+    event.formData.set('songMasteringDescription',`${masteringType}\n${description}`);
+  }
+});
 ordersForm.addEventListener('submit',event=>{
   event.preventDefault();
   if(!ordersForm.checkValidity()){
@@ -633,8 +725,7 @@ ordersForm.addEventListener('submit',event=>{
   HTMLFormElement.prototype.submit.call(ordersForm);
 });
 document.querySelector('.brand-logo').addEventListener('click',event=>{
-  if(document.body.classList.contains('sidequest-guestform-screen'))return;
-  if(document.body.classList.contains('white-screen')||document.body.classList.contains('socials-screen')||document.body.classList.contains('work-screen')||document.body.classList.contains('for-you-screen')||document.body.classList.contains('events-screen')||document.body.classList.contains('releases-screen')||document.body.classList.contains('sidequest-guestform-screen')){
+  if(document.body.classList.contains('white-screen')||document.body.classList.contains('socials-screen')||document.body.classList.contains('work-screen')||document.body.classList.contains('for-you-screen')||document.body.classList.contains('events-screen')||document.body.classList.contains('releases-screen')){
     transitionRumble.pause();
     socialsMotionActive=document.body.classList.contains('socials-screen')||document.body.classList.contains('work-screen');
     forYouMotionActive=document.body.classList.contains('for-you-screen');
@@ -665,11 +756,9 @@ document.querySelector('.brand-logo').addEventListener('click',event=>{
     document.body.classList.remove('events-screen');
     collapseReleaseCards();
     document.body.classList.remove('releases-screen');
-    document.body.classList.remove('sidequest-guestform-screen');
-    sidequestGuestPage.setAttribute('aria-hidden','true');
     document.title='\u200B';
     clearTimeout(forYouArtworkTimer);
-    if(document.body.classList.contains('for-you-screen')||document.body.classList.contains('sidequest-guestform-screen'))fadeOutForYouAudio();
+    if(document.body.classList.contains('for-you-screen'))fadeOutForYouAudio();
     document.body.classList.remove('for-you-screen','for-you-artwork-visible');
     setForYouWireframe(false);
     document.body.classList.remove('for-you-hover');
@@ -780,70 +869,6 @@ trackList.addEventListener('click',event=>{
   });
   updateTrackBackgrounds();
 });
-const sidequestGuestRouteButton=document.querySelector('.sidequest-guestform-route');
-const sidequestGuestPage=document.querySelector('.sidequest-guestform-page');
-const sidequestGuestLockCard=document.querySelector('#guestform-lock-card');
-const sidequestGuestUnlockedContent=document.querySelector('#guestform-unlocked-content');
-const sidequestGuestPasswordForm=document.querySelector('#guestform-password-form');
-const sidequestGuestPasswordInput=document.querySelector('#guestform-password-input');
-const sidequestGuestPasswordError=document.querySelector('#guestform-password-error');
-const guestSignupForm=document.querySelector('#guest-signup-form');
-const guestSignupStatus=document.querySelector('#guest-signup-status');
-const guestformThanks=document.querySelector('#guestform-thanks');
-const guestformSubmitMore=document.querySelector('#guestform-submit-more');
-const sidequestGuestPasswordHash='5fe42d64fe53e1fadecc6a868f260640de07bf1276462cfc147e5f542989a8fb';
-function syncSidequestGuestAccess(){
-  let unlocked=false;
-  try{unlocked=sessionStorage.getItem('doda-sidequest-guestform-unlocked')==='yes';}catch{}
-  sidequestGuestLockCard.hidden=unlocked;
-  sidequestGuestUnlockedContent.hidden=!unlocked;
-  sidequestGuestPasswordError.textContent='';
-}
-sidequestGuestRouteButton.addEventListener('click',()=>{
-  socialsMotionActive=false;
-  forYouMotionActive=false;
-  eventsMotionActive=false;
-  document.body.classList.add('sidequest-guestform-screen');
-  document.title='\u200B';
-  sidequestGuestPage.setAttribute('aria-hidden','false');
-  setForYouWireframe(false);
-  syncSidequestGuestAccess();
-  cancelAnimationFrame(forYouAudioFadeFrame);
-  forYouAudioFadeFrame=0;
-  forYouAudio.volume=forYouAudioVolume;
-  forYouAudio.play().catch(error=>console.warn('For You audio could not start:',error));
-});
-sidequestGuestPasswordForm.addEventListener('submit',async event=>{
-  event.preventDefault();
-  playInterfaceClickSound();
-  sidequestGuestPasswordError.textContent='';
-  forYouAudio.play().catch(error=>console.warn('For You audio could not start:',error));
-  try{
-    const bytes=new TextEncoder().encode(sidequestGuestPasswordInput.value);
-    const digest=await crypto.subtle.digest('SHA-256',bytes);
-    const enteredHash=Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,'0')).join('');
-    if(enteredHash===sidequestGuestPasswordHash){
-      try{sessionStorage.setItem('doda-sidequest-guestform-unlocked','yes');}catch{}
-      sidequestGuestPasswordInput.value='';
-      syncSidequestGuestAccess();
-      return;
-    }
-    sidequestGuestPasswordError.textContent='Incorrect password. Try again.';
-    sidequestGuestPasswordInput.select();
-  }catch{
-    sidequestGuestPasswordError.textContent='Password check unavailable in this browser.';
-  }
-});
-guestformSubmitMore.addEventListener('click',()=>{
-  guestformThanks.hidden=true;
-  guestSignupForm.hidden=false;
-  guestSignupForm.querySelector('select').focus();
-});
-guestSignupForm.addEventListener('submit',event=>{
-  event.preventDefault();
-  guestSignupStatus.textContent='Guest list submissions are now closed.';
-});
-
 let hashRouteTransition=false;
 let hashRouteTimer=0;
 const homeRoutes={
@@ -853,7 +878,6 @@ const homeRoutes={
   events:'.events-button',
   links:'.socials-button',
   work:'.work-button',
-  sidequest_guestform:'.sidequest-guestform-route',
   playground:'.playground-route'
 };
 const pageHashButtons=Object.fromEntries(Object.entries(homeRoutes).map(([key,selector])=>[key,document.querySelector(selector)]));
@@ -864,7 +888,6 @@ function activeHomeRoute(){
   if(document.body.classList.contains('events-screen'))return 'events';
   if(document.body.classList.contains('socials-screen'))return 'links';
   if(document.body.classList.contains('work-screen'))return 'work';
-  if(document.body.classList.contains('sidequest-guestform-screen'))return 'sidequest_guestform';
   if(document.body.classList.contains('playground-screen'))return 'playground';
   return '';
 }
@@ -900,7 +923,6 @@ Object.entries(pageHashButtons).forEach(([route,button])=>{
   });
 });
 document.querySelector('.brand-logo').addEventListener('click',()=>{
-  if(document.body.classList.contains('sidequest-guestform-screen'))return;
   if(!hashRouteTransition&&location.hash)history.replaceState(null,'',`${location.pathname}${location.search}`);
 });
 window.addEventListener('hashchange',syncPageFromHash);
@@ -951,7 +973,7 @@ function applyHomePageAudioMix(){
   homePageAudioDecks.forEach((audio,index)=>audio.volume=homePageAudioMasterVolume*homePageAudioMix[index]);
 }
 function isMainHomeScreen(){
-  return !['white-screen','socials-screen','work-screen','for-you-screen','events-screen','sidequest-guestform-screen','playground-screen'].some(screen=>document.body.classList.contains(screen));
+  return !['white-screen','socials-screen','work-screen','for-you-screen','events-screen','playground-screen'].some(screen=>document.body.classList.contains(screen));
 }
 const homeControlSections=[document.querySelector('.home-intro-row'),document.querySelector('.home-actions')];
 function syncHomeControlAvailability(){
