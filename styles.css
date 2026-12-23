@@ -3341,14 +3341,8 @@ body.work-screen :is(.work-info-page, .work-tos-page, .work-portfolio-page, .wor
   }
 }
 
-/* Keep service details and controls in view, with scrolling in the examples. */
+/* Compact service layouts on mobile. */
 @media (max-width: 900px) and (min-height: 700px) {
-  .work-info-page:has(.commission-grid[hidden]) {
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-  }
-
   .work-info-page:has(.commission-grid[hidden]) .commission-header {
     flex: 0 0 auto;
     margin-bottom: 8px;
@@ -3372,11 +3366,6 @@ body.work-screen :is(.work-info-page, .work-tos-page, .work-portfolio-page, .wor
     flex-direction: column;
     align-self: stretch;
     padding-bottom: 0;
-  }
-
-  .commission-example-list {
-    min-height: 0;
-    overscroll-behavior-y: contain;
   }
 
   .work-info-page:has(.commission-grid[hidden]) .commission-order-button {
@@ -3405,6 +3394,17 @@ body.work-screen :is(.work-info-page, .work-tos-page, .work-portfolio-page, .wor
 
   .mastering-options section {
     padding: 8px;
+  }
+}
+
+@media (max-width: 900px) {
+  .work-info-page .commission-example-list {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .work-info-page .commission-examples .work-portfolio-card {
+    opacity: 1;
   }
 }
 
