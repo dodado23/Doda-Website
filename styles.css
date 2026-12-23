@@ -1566,6 +1566,24 @@ body.white-screen.song-hover .brand-logo .logo-light {
 body.white-screen.song-hover .brand-logo .logo-dark {
   opacity: 0;
 }
+@media (hover: none) {
+  .brand-logo:hover .logo-light {
+    opacity: 1;
+  }
+  .brand-logo:hover .logo-dark {
+    opacity: 0;
+  }
+  body.white-screen .brand-logo:hover .logo-light,
+  body.releases-screen .brand-logo:hover .logo-light,
+  body.sidequest-guestform-screen .brand-logo:hover .logo-light {
+    opacity: 0;
+  }
+  body.white-screen .brand-logo:hover .logo-dark,
+  body.releases-screen .brand-logo:hover .logo-dark,
+  body.sidequest-guestform-screen .brand-logo:hover .logo-dark {
+    opacity: 1;
+  }
+}
 h1 {
   position: relative;
   left: -2px;
@@ -1711,9 +1729,6 @@ body.white-screen.track-list-ready .track-list {
   font-size: clamp(1.5rem, 3vw, 2.25rem);
   line-height: 1;
   letter-spacing: -0.04em;
-}
-body.white-screen.track-heading-hover .track-list h2 {
-  color: #fff;
 }
 .track-list button {
   min-height: 48px;
@@ -2110,14 +2125,14 @@ body.events-screen.sidequest-expanded .sidequest-poster {
   color: #111;
 }
 /* Mobile layouts */
-@media (max-width: 650px) {
+@media (max-width: 900px) {
   .copy {
     width: 70vw;
     justify-content: flex-start;
     padding-top: 15vh;
   }
 }
-@media (max-width: 650px) {
+@media (max-width: 900px) {
   .track-list {
     right: 16px;
     width: min(42vw, 200px);
@@ -2129,7 +2144,7 @@ body.events-screen.sidequest-expanded .sidequest-poster {
     font-size: 12px;
   }
 }
-@media (max-width: 650px) {
+@media (max-width: 900px) {
   .releases-page {
     width: 94vw;
     height: 80vh;
@@ -2170,12 +2185,12 @@ body.events-screen.sidequest-expanded .sidequest-poster {
     padding-bottom: 12px;
   }
 }
-@media (max-width: 650px) {
+@media (max-width: 900px) {
   .releases-page {
     padding-top: clamp(76px, 20vw, 96px);
   }
 }
-@media (max-width: 650px) {
+@media (max-width: 900px) {
   .for-you-artwork {
     z-index: 5;
   }
@@ -2275,9 +2290,13 @@ body.events-screen.sidequest-expanded .sidequest-poster {
     bottom: 12px;
     left: 0;
     display: flex;
+    align-items: center;
     justify-content: center;
     gap: 14px;
     transform: translateY(12px);
+  }
+  .for-you-streaming a[aria-label="Listen on Bandcamp"] img {
+    transform: scale(1.05);
   }
   body.for-you-screen .for-you-streaming {
     transform: translateY(0);
@@ -2493,7 +2512,7 @@ body.playground-screen .site-audio-toggle {
   display: none;
 }
 /* Keep mobile panels within the visible viewport and allow text to wrap. */
-@media (max-width: 650px) {
+@media (max-width: 900px) {
   html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
@@ -2710,4 +2729,146 @@ body.playground-screen.playground-unlocked .playground-controls {
   border: 1px solid rgba(255, 255, 255, 0.45);
   border-radius: 6px;
   background: #111;
+}
+/* Compact screens: safe spacing and reachable controls across pages. */
+@media (max-width: 900px) {
+  .work-info-page,
+  .work-tos-page,
+  .work-orders-page,
+  .work-portfolio-page,
+  .sidequest-guestform-page,
+  .playground-controls {
+    overscroll-behavior: contain;
+  }
+  .work-nav a,
+  .work-nav button,
+  .work-panel-back {
+    min-height: 44px;
+  }
+  .work-nav {
+    max-width: 100%;
+  }
+  .work-nav a,
+  .work-nav button {
+    max-width: 100%;
+  }
+  .orders-form fieldset,
+  .guest-signup-form fieldset {
+    min-width: 0;
+  }
+  .for-you-title {
+    top: calc(100px + env(safe-area-inset-top, 0px));
+    white-space: nowrap;
+  }
+  .for-you-subtitle {
+    top: calc(110px + env(safe-area-inset-top, 0px) + clamp(2.4rem, 5vw, 4rem));
+    white-space: nowrap;
+  }
+  .playground-controls {
+    top: max(16px, env(safe-area-inset-top, 0px));
+    right: 16px;
+    max-height: calc(100dvh - 32px);
+  }
+}
+
+/* Narrow phones retain two portfolio columns and four Links columns. */
+@media (max-width: 380px) {
+  .home-intro-row {
+    flex-wrap: wrap;
+  }
+  .release-title {
+    font-size: 17px;
+  }
+  .release-artists {
+    font-size: 12px;
+  }
+  .social-links {
+    grid-template-columns: repeat(4, minmax(0, 60px));
+    gap: 6px;
+  }
+  .social-link[aria-label="Bandcamp"] {
+    width: 60px;
+  }
+  .work-portfolio-page {
+    padding-inline: 12px;
+  }
+  .work-portfolio-grid {
+    gap: 8px;
+  }
+  .work-portfolio-page .work-portfolio-platforms a {
+    font-size: 0.65rem;
+  }
+  .work-brandline h2 {
+    font-size: 3.5rem;
+  }
+  .demo-password-card {
+    padding-inline: 16px;
+  }
+}
+
+/* Short landscape screens keep long content scrollable. */
+@media (max-width: 900px) and (max-height: 520px) {
+  .copy {
+    padding-top: 72px;
+    padding-bottom: 16px;
+    transform: none;
+    overflow-y: auto;
+  }
+  .home-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .copy h1 {
+    font-size: 2.8rem;
+  }
+  .brand-logo {
+    width: 52px;
+  }
+  .releases-page {
+    top: 80px;
+    height: calc(100dvh - 96px);
+  }
+  .work-header {
+    gap: 10px;
+  }
+  .work-brandline img {
+    width: 48px;
+  }
+  .work-brandline h2 {
+    font-size: 3.5rem;
+  }
+  .work-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: grid;
+  }
+  .for-you-title {
+    top: 16px;
+  }
+  .for-you-subtitle {
+    top: 66px;
+  }
+  .for-you-artwork {
+    max-height: calc(100dvh - 150px);
+  }
+  body.white-screen .track-list {
+    left: auto;
+    width: 48vw;
+    max-height: calc(100dvh - 90px);
+  }
+  .events-page {
+    top: 52%;
+    max-height: 65dvh;
+  }
+  body.events-screen.sidequest-expanded .events-page {
+    left: 4vw;
+    width: 50vw;
+    max-height: 65dvh;
+  }
+  .sidequest-poster {
+    left: 78%;
+    width: auto;
+    height: 60dvh;
+    max-height: 60dvh;
+    bottom: 12px;
+  }
 }
