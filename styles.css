@@ -3398,6 +3398,24 @@ body.work-screen :is(.work-info-page, .work-tos-page, .work-portfolio-page, .wor
 }
 
 @media (max-width: 900px) {
+  .work-info-page,
+  .work-portfolio-page {
+    overflow-x: hidden;
+    overflow-y: auto;
+    touch-action: pan-y pinch-zoom;
+    overscroll-behavior-y: contain;
+  }
+
+  .work-info-page .commission-reveal > div {
+    overflow: clip;
+  }
+
+  .work-portfolio-page .work-portfolio-grid {
+    flex: 0 0 auto;
+    overflow: visible;
+    scrollbar-gutter: auto;
+  }
+
   .work-info-page .commission-example-list {
     max-height: none;
     overflow: visible;

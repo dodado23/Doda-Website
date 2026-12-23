@@ -216,7 +216,10 @@ function observePortfolioEdges(root, fadeThreshold = 0.85) {
   });
 }
 
-const portfolioVisibility = observePortfolioEdges(portfolioGrid, 0.25);
+const portfolioScrollArea = matchMedia("(max-width: 900px)").matches
+  ? portfolioGrid.closest(".work-portfolio-page")
+  : portfolioGrid;
+const portfolioVisibility = observePortfolioEdges(portfolioScrollArea, 0.25);
 for (const song of portfolioSongs) {
   const card = createPortfolioCard(song);
   portfolioGrid.append(card);
