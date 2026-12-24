@@ -663,7 +663,7 @@ function syncOrderCommissionSections(){
   orderCommissionSections.forEach(section=>{
     const active=section.dataset.commissionSection===selected;
     section.hidden=!active;
-    section.querySelectorAll('input, textarea').forEach(input=>{input.disabled=!active;input.required=active;});
+    section.querySelectorAll('input, textarea').forEach(input=>{input.disabled=!active;input.required=active&&!input.hasAttribute('data-optional');});
   });
 }
 orderCommissionInputs.forEach(input=>input.addEventListener('change',()=>{
