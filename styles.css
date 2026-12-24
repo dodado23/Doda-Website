@@ -3122,6 +3122,8 @@ body.playground-screen.playground-unlocked .playground-controls {
 }
 
 .mastering-options section {
+  display: flex;
+  flex-direction: column;
   padding: 12px;
   border: 1px solid #d3d3d3;
   border-radius: 12px;
@@ -3129,6 +3131,25 @@ body.playground-screen.playground-unlocked .playground-controls {
 
 .work-info-page .mastering-options p {
   margin: 0;
+}
+
+.work-info-page .mastering-options .mastering-lead-time {
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+@supports (grid-template-rows: subgrid) {
+  .mastering-options section {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    align-items: start;
+  }
+
+  .work-info-page .mastering-options .mastering-lead-time {
+    margin-top: 0;
+  }
 }
 
 .work-info-page .commission-reveal ul {
