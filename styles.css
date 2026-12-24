@@ -3490,3 +3490,111 @@ body.work-screen .work-tos-page {
     padding: 4px 10px 14px;
   }
 }
+
+.site-loader:not([hidden]) {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  color: #111;
+}
+
+body.site-logo-handoff .brand-logo,
+body.site-logo-handoff .site-loader-brand span,
+body.site-logo-handoff .site-loader-progress {
+  visibility: hidden;
+}
+
+body.site-logo-handoff .site-loader {
+  pointer-events: none;
+}
+
+body.site-logo-handoff .site-loader-brand img {
+  transform-origin: top left;
+}
+
+.site-loader-progress {
+  width: min(360px, 68vw);
+  height: 24px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid #111;
+  border-radius: 9px;
+  padding: 2px;
+  background: #fff;
+}
+
+.site-loader-progress::before {
+  content: "";
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+  background: #111;
+  animation: site-loader-progress-fill 3s cubic-bezier(0.28, 0.1, 0.35, 1) both;
+}
+
+@keyframes site-loader-progress-fill {
+  from { clip-path: inset(0 100% 0 0 round 6px); }
+  to { clip-path: inset(0 0 0 0 round 6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-loader-progress::before {
+    animation: none;
+    width: 40%;
+  }
+}
+
+body.site-intro,
+body.site-intro .model-copy-stage {
+  background: #fff;
+}
+
+body.site-intro .brand-logo {
+  visibility: hidden;
+}
+
+body.site-intro > :not(.site-loader, .model-copy-stage, .brand-logo),
+body.site-intro .model-copy-stage .copy {
+  opacity: 0 !important;
+}
+
+body.site-intro #scene {
+  filter: invert(1) blur(15px);
+  opacity: 0.55;
+}
+
+.site-loader img {
+  display: block;
+  width: min(180px, 25vw);
+  height: auto;
+  object-fit: contain;
+}
+
+.site-loader-brand {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  font-size: min(10.5rem, 23.333vw);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+
+.site-loader-brand span {
+  margin-inline-start: max(-16px, -2.2vw);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body.site-intro #scene {
+    animation: site-loader-model-fade 2.5s ease-out both;
+  }
+}
+
+@keyframes site-loader-model-fade {
+  from { opacity: 0; }
+  to { opacity: 0.55; }
+}

@@ -1,7 +1,6 @@
 const canvas=document.querySelector('#scene');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
-renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2.5));
-renderer.setSize(innerWidth,innerHeight);
+const compactRenderViewport=matchMedia('(max-width: 900px)');
 renderer.outputEncoding=THREE.sRGBEncoding;
 renderer.setClearColor(0x000000,0);
 const scene=new THREE.Scene();
@@ -109,7 +108,6 @@ if (location.protocol === 'file:') {
 
 const transitionRumble = document.querySelector('#ep-rumble');
 const paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
-requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.remove('home-model-booting')));
 let groupBaseX=0,viewportModelStartX=0,leftProgress=0,leftTarget=0,leftStartProgress=0,leftElapsed=0,socialsMotionActive=false,forYouMotionActive=false,eventsMotionActive=false,eventsSpinElapsed=0,frostedGlassProgress=0,frostedGlassBlending=false;
 function modelXAtProgress(progress){
   const pixelsPerWorld=innerHeight*camera.zoom/(2*camera.position.z*Math.tan(camera.fov*Math.PI/360));
@@ -133,6 +131,8 @@ function modelYForCurrentPage(mobile){
 }
 function layout(){
   const w=innerWidth,h=innerHeight,aspect=w/h;
+  const pixelRatio=Math.min(window.devicePixelRatio||1,compactRenderViewport.matches?1.5:2.5);
+  if(renderer.getPixelRatio()!==pixelRatio)renderer.setPixelRatio(pixelRatio);
   renderer.setSize(w,h);camera.aspect=aspect;camera.updateProjectionMatrix();
   const mobile=aspect<.8;
   camera.position.z=mobile?13:12;
@@ -147,6 +147,34 @@ function layout(){
   group.scale.setScalar((epMobile?0.58:(document.body.classList.contains('work-screen')&&mobile?0.56:(mobile ? 0.9 : 1.0)))*(forYouMotionActive ? 1-0.5515*leftProgress : (eventsMotionActive ? 1+0.12*leftProgress : 1)));
 }
 addEventListener('resize',layout);layout();
+
+const epPreviewVideos=[
+  [document.getElementById('for-you-video'),'for-you-hover'],
+  [document.getElementById('real-life-background'),'real-life-hover'],
+];
+
+function syncEpPreviewVideos(){
+  const epOpen=document.body.classList.contains('white-screen');
+  for(const [video,previewClass] of epPreviewVideos){
+    if(epOpen){
+      const source=video.querySelector('source[data-src]');
+      if(source){
+        video.preload='auto';
+        source.src=source.dataset.src;
+        source.removeAttribute('data-src');
+        video.load();
+      }
+    }
+    if(epOpen&&document.body.classList.contains(previewClass)){
+      if(video.paused)video.play().catch(()=>{});
+    }else if(!video.paused){
+      video.pause();
+    }
+  }
+}
+new MutationObserver(syncEpPreviewVideos).observe(document.body,{
+  attributes:true,attributeFilter:['class'],
+});
 function frame(){
   requestAnimationFrame(frame);
   const delta=clock.getDelta();

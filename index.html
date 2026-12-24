@@ -17,7 +17,62 @@
     <title>&#8203;</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
-  <body class="home-booting home-model-booting">
+  <body>
+    <div class="site-loader" id="site-loader" role="status" hidden>
+      <div class="site-loader-brand">
+        <img src="logo-black.png" width="60" height="60" alt="" />
+        <span>Doda</span>
+      </div>
+      <div class="site-loader-progress" aria-hidden="true"></div>
+    </div>
+    <script>
+      (() => {
+        try {
+          const introKey = "doda-intro-seen";
+          if (sessionStorage.getItem(introKey)) return;
+          sessionStorage.setItem(introKey, "1");
+        } catch {
+          // Keep the intro available when session storage is blocked.
+        }
+
+        const loader = document.getElementById("site-loader");
+        document.body.classList.add("site-intro");
+        loader.hidden = false;
+        setTimeout(() => {
+          const introLogo = loader.querySelector("img");
+          const cornerLogo = document.querySelector(".brand-logo");
+          document.body.classList.remove("site-intro");
+
+          if (!cornerLogo || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            loader.hidden = true;
+            return;
+          }
+
+          const start = introLogo.getBoundingClientRect();
+          const end = cornerLogo.getBoundingClientRect();
+          const usesLightLogo = Number(getComputedStyle(cornerLogo.querySelector(".logo-light")).opacity) > 0.5;
+
+          document.body.classList.add("site-logo-handoff");
+          const movement = introLogo.animate(
+            [
+              { transform: "none", filter: "invert(0)" },
+              {
+                transform: `translate(${end.left - start.left}px, ${end.top - start.top}px) scale(${end.width / start.width}, ${end.height / start.height})`,
+                filter: usesLightLogo ? "invert(1)" : "invert(0)",
+              },
+            ],
+            { duration: 1000, easing: "cubic-bezier(0.45, 0, 0.25, 1)", fill: "forwards" },
+          );
+
+          function finishHandoff() {
+            loader.hidden = true;
+            document.body.classList.remove("site-logo-handoff");
+          }
+
+          movement.finished.then(finishHandoff, finishHandoff);
+        }, 3000);
+      })();
+    </script>
     <video
       id="background-video"
       autoplay
@@ -31,33 +86,31 @@
     </video>
     <video
       id="for-you-video"
-      autoplay
       muted
       loop
       playsinline
-      preload="auto"
+      preload="none"
       aria-hidden="true"
     >
-      <source src="for-you-background.mp4" type="video/mp4" />
+      <source data-src="for-you-background.mp4" type="video/mp4" />
     </video>
     <video
       id="real-life-background"
-      autoplay
       muted
       loop
       playsinline
-      preload="auto"
+      preload="none"
       aria-hidden="true"
     >
-      <source src="real-life-hover-background.mp4" type="video/mp4" />
+      <source data-src="real-life-hover-background.mp4" type="video/mp4" />
     </video>
-    <audio id="for-you-audio" loop preload="auto" aria-hidden="true">
+    <audio id="for-you-audio" loop preload="none" aria-hidden="true">
       <source src="for-you-teaser-audio.mp3" type="audio/mpeg" />
     </audio>
     <audio id="home-page-audio" autoplay preload="auto" aria-hidden="true">
       <source src="home-page-audio.mp3?v=c824dfabb34e" type="audio/mpeg" />
     </audio>
-    <audio id="home-page-audio-secondary" preload="auto" aria-hidden="true">
+    <audio id="home-page-audio-secondary" preload="metadata" aria-hidden="true">
       <source src="home-page-audio.mp3?v=c824dfabb34e" type="audio/mpeg" />
     </audio>
     <script>
@@ -67,10 +120,10 @@
           audio.volume = 0;
         });
     </script>
-    <audio id="for-you-track-audio" preload="auto" aria-hidden="true">
+    <audio id="for-you-track-audio" preload="none" aria-hidden="true">
       <source src="for-you-song-v2.mp3" type="audio/mpeg" />
     </audio>
-    <audio id="real-life-track-audio" preload="auto" aria-hidden="true">
+    <audio id="real-life-track-audio" preload="none" aria-hidden="true">
       <source src="real-life-track-audio.mp3" type="audio/mpeg" />
     </audio>
     <audio
