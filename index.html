@@ -255,7 +255,7 @@
             <ul>
               <li>Full mix using a hybrid analogue and digital chain</li>
               <li>Any stems accepted, including vocals and instruments</li>
-              <li>Lead time up to 1 week</li>
+              <li>Lead time: 3–4 days</li>
             </ul>
             <h3>Requirements</h3>
             <ul>
@@ -274,7 +274,7 @@
             <ul>
               <li>Complete mix and master with full deliverables</li>
               <li>Ideal for release-ready tracks</li>
-              <li>Lead time up to 1 week</li>
+              <li>Lead time: 3–4 days</li>
             </ul>
             <h3>Requirements</h3>
             <ul>
@@ -604,19 +604,23 @@
               required
             />Song Mastering ($100–$150 USD)</label
           >
-          <label
-            ><input
-              type="radio"
-              name="commissionType"
-              value="Multi-Song Projects"
-            />Multi-Song Projects (Contact for pricing)</label
-          >
+          <label>
+            <input type="radio" name="commissionType" value="Song Mixing" />
+            Song Mixing ($300 USD)
+          </label>
           <label
             ><input
               type="radio"
               name="commissionType"
               value="Mixing + Mastering"
             />Mixing/Mastering Bundle ($350 USD)</label
+          >
+          <label
+            ><input
+              type="radio"
+              name="commissionType"
+              value="Multi-Song Projects"
+            />Multi-Song Projects (Contact for pricing)</label
           >
           <label>
             <input type="radio" name="commissionType" value="Song Production" />
@@ -681,13 +685,24 @@
             >Short description of your project and the services you need *<input type="text" name="albumMasteringDescription"
           /></label>
         </section>
+        <section class="orders-section" data-commission-section="Song Mixing" hidden>
+          <h2>File Submission — Song Mixing</h2>
+          <p class="orders-instructions"><strong>Lead time:</strong> 3–4 days.</p>
+          <p class="orders-instructions">
+            Upload your rendered WAV stems to
+            <a href="https://wetransfer.com/" target="_blank" rel="noopener noreferrer">WeTransfer</a>,
+            then paste the download link below.
+          </p>
+          <label>Download Link *<input type="text" name="mixMasterDownloadLink" /></label>
+          <label>Short description of the mix required *<input type="text" name="mixMasterDescription" /></label>
+        </section>
         <section
           class="orders-section"
           data-commission-section="Mixing + Mastering"
           hidden
         >
           <h2>File Submission — Mixing/Mastering Bundle</h2>
-          <p class="orders-instructions"><strong>Lead time:</strong> Up to 1 week.</p>
+          <p class="orders-instructions"><strong>Lead time:</strong> 3–4 days.</p>
           <p class="orders-instructions">
             All tracks must be in WAV 24-bit format. Upload your files to
             <a
