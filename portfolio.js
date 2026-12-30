@@ -1,5 +1,13 @@
 const portfolioSongs = [
   {
+    "title": "Moshimo..",
+    "artist": "NAKANO-DENNOU & DENONBU feat. INUKAI LULU (CV:YURICO)",
+    "credit": "Production/Mix/Master",
+    "artwork": "portfolio-moshimo.jpg",
+    "spotify": "https://open.spotify.com/album/5ft7t3Z97bCqxf7dO4QiG4?si=sUezmn30QqqoYdZPsghWFQ",
+    "appleMusic": "https://music.apple.com/au/album/moshimo-feat-inukai-lulu-cv-yurico-single/6840226792"
+  },
+  {
     "title": "U&Me",
     "artist": "STARKIDS",
     "credit": "Mix/Master",
