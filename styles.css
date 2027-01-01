@@ -100,19 +100,17 @@ body {
   border-radius: 50%;
   background: transparent;
   color: #fff;
-  cursor: pointer;
-  transition:
-    transform 0.2s ease,
-    opacity 0.2s ease,
-    filter 0.2s ease;
-}
-.site-audio-toggle.model-behind-light {
-  filter: grayscale(1) invert(1);
-}
-body.work-screen .site-audio-toggle {
-  color: #fff;
-  filter: none;
   mix-blend-mode: difference;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+body:not([class*="-screen"]) .site-audio-toggle {
+  mix-blend-mode: normal;
+  color: #fff;
+}
+body:not([class*="-screen"]) .site-audio-toggle.model-behind-mute {
+  mix-blend-mode: normal;
+  color: #000;
 }
 .site-audio-toggle:hover {
   transform: scale(1.12);
